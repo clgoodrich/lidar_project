@@ -852,4 +852,4 @@ Background reading. PDFs in `data/_source/reference/related_work/methane/` (git-
 - **Source:** https://arxiv.org/abs/1708.02002 — cite-only (no local copy retained).
 
 ### Poster credits added 2026-11-27
-- USGS 2020 (3DEP Lidar Base Specification, Tech. Methods 11-B4), Chiba et al. 2008 and Yokoyama et al. 2002 are now cited in the poster text and reference list. Planet Labs PBC PlanetScope scene 20230410_154649_17_2490 is credited in the Acknowledgements.
+- Heidemann 2020 (USGS Lidar Base Specification, Tech. Methods 11-B4), Chiba et al. 2008 and Yokoyama et al. 2002 are now cited in the poster text and reference list. Planet Labs PBC PlanetScope scene 20230410_154649_17_2490 is credited in the Acknowledgements.

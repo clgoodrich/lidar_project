@@ -50,8 +50,8 @@ X0, X1, GAP = 1.0, 43.0, 0.8
 CW = (X1 - X0 - 2 * GAP) / 3
 C1, C2, C3 = X0, X0 + CW + GAP, X0 + 2 * (CW + GAP)
 HEAD = (0.8, 5.6)          # header band top, height (the one solid block of UH red)
-BODY_TOP, BODY_BOT = 7.2, 40.0
-FOOT_TOP, FOOT_BOT = 40.9, 43.2
+BODY_TOP, BODY_BOT = 7.2, 39.6
+FOOT_TOP, FOOT_BOT = 40.5, 43.6
 HERO_H = 8.0               # hero figure height, figure is 27.6 x 9.4 in
 LOWER = BODY_TOP + 3.6 + HERO_H + 0.9     # top of the col 2 / col 3 sections under the hero
 
@@ -97,13 +97,13 @@ SECTIONS = [
                  "and legacy well coordinates can be off by tens to hundreds of metres.|"
                  "Prior lidar work. NETL traces trails and access roads to well sites from free state lidar across Pennsylvania, New York, "
                  "Kentucky, West Virginia and Ohio (Gorantla et al. 2024). A 2017 drone survey of 1860s wells at Pioneer Run "
-                 "found an open well bore from an unnatural depression in the relief image (Sams et al. 2018).|"
+                 "found an open well bore from an unnatural depression in the relief image (Sams et al., n.d.).|"
                  "Approach. Map the pit, pad and access road that every well leaves, from leaf-off USGS 3DEP lidar, "
                  "with trained U-Nets, and test on ground they have not seen."),
     ]),
     ("Data", C1, None, [
         ("fig", "signs", 3.0, "Pit, pad, road on RRIM"),
-        ("text", "USGS 3DEP lidar (USGS 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. Area A (4.5 km square, tile block 17TPF619593) holds all training and cross-validation. Tile B (1.5 km, tile 17TPF616591, 1.5 km west of Area A) is used only for testing.|"
+        ("text", "USGS 3DEP lidar (Heidemann 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. Area A (4.5 km square, tile block 17TPF619593) holds all training and cross-validation. Tile B (1.5 km, tile 17TPF616591, 1.5 km west of Area A) is used only for testing.|"
                  "Ground returns are triangulated (Delaunay) and gridded to a 0.5 m bare-earth model. Seven layers are derived: relief in 12.5 m "
                  "and 2.5 m windows, slope, topographic position, positive and negative openness (Yokoyama et al. 2002), and roughness.|"
                  "We outlined 503 pits and 650 pads by hand in Area A (712 and 995 across all areas), without the DEP well records."),
@@ -111,7 +111,7 @@ SECTIONS = [
     ("Testing Area", C1, None, [
         ("text", "Tile B shares no ground with Area A. All five fold models run on it with Area A cutoffs and nothing retuned. "
                  "It is the tile with the most hand-drawn pads in that region (86 pads, 62 pits). Scores are in Results."),
-        ("fig", "transfer", 2.9, "Predictions on Tile B"),
+        ("fig", "transfer", 2.5, "Predictions on Tile B"),
     ]),
     ("Methods", C2, LOWER, [
         ("spec", None, 1.7, None),
@@ -120,7 +120,7 @@ SECTIONS = [
                  "A 26 million parameter U-Net++ scored no better on pits (pixel IoU 0.561 against 0.559), so data and labels limit accuracy."),
     ]),
     ("Validation and transfer", C2, None, [
-        ("fig", "valid", 2.2, "Five test sets of 375 m blocks"),
+        ("fig", "valid", 1.8, "Five test sets of 375 m blocks"),
         ("text", "Five-fold cross-validation on 375 m blocks, split by block and never by well. An inner validation set picks the epoch and the F2 cutoff, "
                  "which weights recall four times as heavily as precision. The held-out fold never tunes either."),
     ]),
@@ -376,25 +376,30 @@ def main() -> None:
             print(f"WARNING: section '{head}' runs to y {top:.1f} in, past the body bottom {BODY_BOT}")
 
     # footer
-    REFS = ("Chiba, Kaneta & Suzuki 2008, Red Relief Image Map, Int. Arch. Photogramm. Remote Sens. 37(B2), 1071-1076. "
-            "Gorantla, Sams, Reeder & Pekney 2024, Extended application of state LiDAR datasets in locating orphaned wells in the Appalachian region, NETL poster, AGU Fall Meeting. "
-            "Lin, Goyal, Girshick, He & Dollar 2017, Focal loss for dense object detection, ICCV, 2980-2988. "
-            "Ramachandran et al. 2024, Nat. Commun. 15, 7036. "
-            "Ronneberger, Fischer & Brox 2015, U-Net, MICCAI, LNCS 9351, 234-241. "
-            "Sams, Mundia-Howe, Veloski & Hammack 2018, LiDAR mapping of 1860s oil fields along Pioneer Run, Oil Creek State Park, PA, NETL poster (OSTI 1569995). "
-            "Saint-Vincent et al. 2021, J. Environ. Manage. 280, 111856. "
-            "USGS 2020, 3D Elevation Program Lidar Base Specification, Tech. Methods 11-B4. "
-            "Yokoyama, Shirasawa & Pike 2002, Visualizing topography by openness, Photogramm. Eng. Remote Sens. 68(3), 257-265.")
+    REFS = [
+        "Chiba, T., Kaneta, S., & Suzuki, Y. (2008). Red relief image map: New visualization method for three-dimensional data. International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences, 37(B2), 1071–1076.",
+        "Gorantla, V. R., Sams, J., Reeder, M., & Pekney, N. (2024). Extended application of state LiDAR datasets in locating orphaned wells in the Appalachian region [Poster]. AGU Fall Meeting. NETL.",
+        "Heidemann, H. K. (2018, rev. 2020). Lidar base specification. U.S. Geological Survey Techniques and Methods, book 11, chap. B4. https://doi.org/10.3133/tm11B4",
+        "Lin, T.-Y., Goyal, P., Girshick, R., He, K., & Dollár, P. (2017). Focal loss for dense object detection. Proceedings of the IEEE International Conference on Computer Vision, 2980–2988.",
+        "Ramachandran, N., Irvin, J., Omara, M., Gautam, R., Meisenhelder, K., Rostami, E., et al. (2024). Deep learning for detecting and characterizing oil and gas well pads in satellite imagery. Nature Communications, 15, 7036. https://doi.org/10.1038/s41467-024-50334-9",
+        "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In Medical Image Computing and Computer-Assisted Intervention (MICCAI 2015), Lecture Notes in Computer Science (Vol. 9351, pp. 234–241)..",
+        "Saint-Vincent, P. M. B., Sams, J. I., Mundia-Howe, M., Reeder, M. D., Veloski, G. A., & Pekney, N. J. (2021). Historic and modern approaches for discovery of abandoned wells for methane emissions mitigation in Oil Creek State Park, Pennsylvania. Journal of Environmental Management, 280, 111856.",
+        "Sams, J. I., Mundia-Howe, M., Veloski, G. A., & Hammack, R. W. (n.d.). LiDAR mapping of 1860s’ oil fields along Pioneer Run, Oil Creek State Park, Titusville, Pennsylvania [Poster]. NETL. https://www.osti.gov/biblio/1569995",
+        "Yokoyama, R., Shirasawa, M., & Pike, R. J. (2002). Visualizing topography by openness: A new application of image processing to digital elevation models. Photogrammetric Engineering & Remote Sensing, 68(3), 257–265.",
+    ]
     ACK = ("Lidar from the USGS 3D Elevation Program, project PA_WesternPA_2019_D20. Well records from the Pennsylvania Department of Environmental Protection. "
            "Aerial photograph in Figure 1: Planet Labs PBC, PlanetScope scene 20230410_154649_17_2490, 10 April 2023.")
-    RW = 26.0
-    for head, x, w, note in (("References", X0, RW, REFS), ("Acknowledgements", X0 + RW + 0.8, X1 - X0 - RW - 0.8, ACK)):
+    RW = 32.6
+    for head, x, w, note in (("References", X0, RW, None), ("Acknowledgements", X0 + RW + 0.8, X1 - X0 - RW - 0.8, ACK)):
         text_box(s, x, FOOT_TOP - 0.1, w, 0.8, head, 40, INK)
         rect(x, FOOT_TOP + 0.75, w, 0.05, UH_RED)
-        ref = head == "References"
-        if outline:
-            note = "[References here]" if ref else "[Data credits here]"
-        text_box(s, x, FOOT_TOP + 1.0, w, FOOT_BOT - FOOT_TOP - 0.95, note, 20 if ref else 24, INK)
+        if head == "References":
+            cw = (w - 1.8) / 4
+            for ci, grp in enumerate((REFS[0:3], REFS[3:5], REFS[5:7], REFS[7:9])):
+                text_box(s, x + ci * (cw + 0.6), FOOT_TOP + 1.0, cw, FOOT_BOT - FOOT_TOP - 0.95,
+                         "[References here]" if outline else "|".join(grp), 14, INK)
+        else:
+            text_box(s, x, FOOT_TOP + 1.0, w, FOOT_BOT - FOOT_TOP - 0.95, "[Data credits here]" if outline else note, 22, INK)
 
     out = OUT_OUTLINE if outline else OUT_MOCK if mock else OUT_WIRE
     prs.save(str(out))
