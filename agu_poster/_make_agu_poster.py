@@ -137,7 +137,7 @@ SECTIONS = [
                  "Recall at IoU 0.5 is 94% for pits and 67% for pads. Where a pad ends and a wide road begins is an arbitrary line, "
                  "so pad edges differ from ours even when the pad is found.|"
                  "Precision is a lower bound: Tile 616591 may not be fully drawn, so some unmatched detections may be real features we did not draw.|"
-                 "In cross-validation on the training block, with every 375 m block held out once, recall was 93% for pits and 91% for pads. "
+                 "In cross-validation on the training block, with every fold held out once, recall was 93% for pits and 91% for pads. "
                  "Average precision was 0.82 and 0.75.|"
                  "Roads were not labelled on Tile 616591. On 735 held-out road segments the model recovers 98% and flags 5.0% of ground.|"
                  "Pits are the best target: sharpest outlines and the smallest search area."),
