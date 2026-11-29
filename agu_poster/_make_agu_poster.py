@@ -61,7 +61,7 @@ LINE = BODY_PT * 1.2 / 72  # body line height, in
 CHARS = 74                 # body characters per line across one column at 44 pt (Calibri, measured)
 
 TITLE = "Detecting orphaned oil and gas wells under forest canopy with airborne lidar and U-Nets"
-TAKEAWAY = "Airborne lidar finds 98% of well pits under forest canopy while flagging 0.14% of the ground"
+TAKEAWAY = "Lidar finds 93% of well pits under forest while flagging 0.13% of ground (98% on an unseen tile)"
 
 FIG_FILES = {
     "intro": FIGS / "poster_pa_wells_locator.png",
@@ -85,7 +85,7 @@ CAPS = {
     "transfer": ("Figure 4.", "Northern 750 m of Tile B, unseen in training. (a) Red relief image map with hand-drawn pads (yellow dashed) "
                  "and pits (blue). (b) Pads and pits predicted by the five fold models at the Area A cutoffs. Bar 250 m."),
     "errors": ("Figure 6.", "Three 50 m windows from a held-out block of Area A. (a) Found pit. (b) Missed pit. "
-               "(c) Model pit with no hand label, which counts against precision. Bars 10 m."),
+               "(c) Model pit with no hand label, which counts against precision. Blue fill is the model pit, blue outline the hand-drawn pit floor. Bars 10 m."),
 }
 
 
@@ -102,20 +102,20 @@ SECTIONS = [
                  "with trained U-Nets, and test on ground they have not seen."),
     ]),
     ("Data", C1, None, [
-        ("fig", "signs", 3.0, "Pit, pad, road on RRIM"),
+        ("fig", "signs", 2.7, "Pit, pad, road on RRIM"),
         ("text", "USGS 3DEP lidar (Heidemann 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. Area A (4.5 km square, tile block 17TPF619593) holds all training and cross-validation. Tile B (1.5 km, tile 17TPF616591, 1.5 km west of Area A) is used only for testing.|"
                  "Ground returns are triangulated (Delaunay) and gridded to a 0.5 m bare-earth model. Seven layers are derived: relief in 12.5 m "
                  "and 2.5 m windows, slope, topographic position, positive and negative openness (Yokoyama et al. 2002), and roughness.|"
-                 "We outlined 503 pits and 650 pads by hand in Area A (712 and 995 across all areas), without the DEP well records."),
+                 "We outlined 503 pits and 650 pads by hand in Area A and 62 pits and 86 pads in Tile B, without the DEP well records."),
     ]),
     ("Testing Area", C1, None, [
         ("text", "Tile B shares no ground with Area A. All five fold models run on it with Area A cutoffs and nothing retuned. "
                  "It is the tile with the most hand-drawn pads in that region (86 pads, 62 pits). Scores are in Results."),
-        ("fig", "transfer", 2.5, "Predictions on Tile B"),
+        ("fig", "transfer", 3.0, "Predictions on Tile B"),
     ]),
     ("Methods", C2, LOWER, [
         ("spec", None, 1.7, None),
-        ("text", "One four-level U-Net (Ronneberger et al. 2015) per sign, 7.8 million parameters, focal cross-entropy (Lin et al. 2017, gamma 2), flips and rotations, AdamW at 1e-3, 40 epochs, batch 16. "
+        ("text", "One four-level U-Net (Ronneberger et al. 2015) per sign, 7.8 million parameters, focal cross-entropy (Lin et al. 2017, gamma 2), flips and rotations, AdamW at 1e-3, 40 epochs, batch 16 (8 for pads). "
                  "Roads carry drainage as a negative class.|"
                  "A 26 million parameter U-Net++ scored no better on pits (pixel IoU 0.561 against 0.559), so data and labels limit accuracy."),
     ]),
@@ -131,25 +131,30 @@ SECTIONS = [
                  "Next. Field-check candidates, extend the method to other oil and gas fields, and tie detections to methane emissions."),
     ]),
     ("Results", C3, LOWER, [
-        ("table", None, 3.9, None),
-        ("fig", "errors", 4.5, "Found, missed, unlabelled"),
+        ("table", None, 4.3, None),
+        ("fig", "errors", 3.7, "Found, missed, unlabelled"),
         ("text", "On Tile B the five-model ensemble finds 98% of the 62 drawn pits and 88% of the 86 drawn pads (61 and 76).|"
                  "Recall at IoU 0.5 is 94% for pits and 67% for pads. Where a pad ends and a wide road begins is an arbitrary line, "
                  "so pad edges differ from ours even when the pad is found.|"
-                 "Precision is at least 52% for pits and 54% for pads. Tile B may not be fully drawn, so some unmatched detections may be real features we did not draw.|"
+                 "Precision is a lower bound: Tile B may not be fully drawn, so some unmatched detections may be real features we did not draw.|"
                  "In cross-validation on Area A, with every block held out once, recall was 93% for pits and 91% for pads. "
                  "Average precision at IoU 0.3 was 0.82 and 0.75.|"
+                 "Roads were not labelled on Tile B. On 735 held-out Area A segments the road model recovers 98% and flags 5.0% of ground.|"
                  "Pits are the best target: sharpest outlines and the smallest search area."),
     ]),
 ]
 # Results table: ann712 CV5, F2 threshold per fold, IoU 0.3 (docs/iterations/LEADERBOARD.md, 2026-09-17).
 # Roads: recall_clean at thr 0.20 on 735 held-out segments; road precision is not object-scored, so it is left blank.
 TABLE = [("", "Recall", "Precision", "IoU 0.5 recall", "Flagged"),
-         ("Pits", "98%", "≥52%", "94%", "0.14%"),
-         ("Pads", "88%", "≥54%", "67%", "11%")]
-TABLE_NOTE = ("Table 1. Results on Tile B, unseen in training: five-model ensemble, IoU 0.3 and F2 cutoff unless stated. A detection matches a hand outline "
-              "when intersection over union (IoU) is at least 0.3. Ground flagged is the share of Tile B above the cutoff. "
-              "Precision is a lower bound, because the tile may not be fully drawn.")
+         ("Pits, Area A", "93%", "63%", "82%", "0.13%"),
+         ("Pads, Area A", "91%", "59%", "77%", "10%"),
+         ("Roads, Area A", "98%", "\u2014", "\u2014", "5.0%"),
+         ("Pits, Tile B", "98%", "\u226552%", "94%", "0.14%"),
+         ("Pads, Tile B", "88%", "\u226554%", "67%", "11%")]
+TABLE_NOTE = ("Table 1. Area A: five-fold cross-validation (503 pits, 650 pads, 735 road segments). Tile B: unseen in training, "
+              "five-model ensemble (62 pits, 86 pads). F2 cutoff. A detection matches a hand outline when intersection over union (IoU) "
+              "is at least 0.3. Flagged is the share of scored ground above the cutoff. Precision is a lower bound. "
+              "Roads: 40 m segments, cutoff 0.20, no precision.")
 SPEC_NOTE = ("Model settings for each sign: cell size, training patch width, network classes and focal loss weight of each class.")
 SPEC = [("Sign", "Grid, patch", "Classes", "Focal weights"),
         ("Pits", "0.5 m, 128 m", "background, floor, rim", "0.05, 0.475, 0.475"),
@@ -360,11 +365,11 @@ def main() -> None:
             elif kind == "table":
                 nc = len(TABLE[0])
                 rh = (h - 0.9) / len(TABLE)
-                real_table(x, top, OUTLINE_TABLE if outline else TABLE, [2.3] + [(CW - 2.3) / (nc - 1)] * (nc - 1), rh, 40, 28)
+                real_table(x, top, OUTLINE_TABLE if outline else TABLE, [4.1] + [(CW - 4.1) / (nc - 1)] * (nc - 1), rh, 34, 28)
                 text_box(s, x, top + h + 0.2, CW, 2.4,
                          "[Table note: define each column]" if outline else TABLE_NOTE[9:], 24, GREY,
                          lead=None if outline else "Table 2.")
-                top += h + 1.9
+                top += h + 2.45
             else:
                 th = text_height(key_or_text)
                 text_box(s, x, top, CW, th + 0.2, next(stand_texts) if outline else key_or_text, BODY_PT,
@@ -382,7 +387,7 @@ def main() -> None:
         "Heidemann, H. K. (2018, rev. 2020). Lidar base specification. U.S. Geological Survey Techniques and Methods, book 11, chap. B4. https://doi.org/10.3133/tm11B4",
         "Lin, T.-Y., Goyal, P., Girshick, R., He, K., & Dollár, P. (2017). Focal loss for dense object detection. Proceedings of the IEEE International Conference on Computer Vision, 2980–2988.",
         "Ramachandran, N., Irvin, J., Omara, M., Gautam, R., Meisenhelder, K., Rostami, E., et al. (2024). Deep learning for detecting and characterizing oil and gas well pads in satellite imagery. Nature Communications, 15, 7036. https://doi.org/10.1038/s41467-024-50334-9",
-        "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In Medical Image Computing and Computer-Assisted Intervention (MICCAI 2015), Lecture Notes in Computer Science (Vol. 9351, pp. 234–241)..",
+        "Ronneberger, O., Fischer, P., & Brox, T. (2015). U-Net: Convolutional networks for biomedical image segmentation. In Medical Image Computing and Computer-Assisted Intervention (MICCAI 2015), Lecture Notes in Computer Science (Vol. 9351, pp. 234–241).",
         "Saint-Vincent, P. M. B., Sams, J. I., Mundia-Howe, M., Reeder, M. D., Veloski, G. A., & Pekney, N. J. (2021). Historic and modern approaches for discovery of abandoned wells for methane emissions mitigation in Oil Creek State Park, Pennsylvania. Journal of Environmental Management, 280, 111856.",
         "Sams, J. I., Mundia-Howe, M., Veloski, G. A., & Hammack, R. W. (n.d.). LiDAR mapping of 1860s’ oil fields along Pioneer Run, Oil Creek State Park, Titusville, Pennsylvania [Poster]. NETL. https://www.osti.gov/biblio/1569995",
         "Yokoyama, R., Shirasawa, M., & Pike, R. J. (2002). Visualizing topography by openness: A new application of image processing to digital elevation models. Photogrammetric Engineering & Remote Sensing, 68(3), 257–265.",

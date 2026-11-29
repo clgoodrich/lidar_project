@@ -82,3 +82,29 @@ Later on 2026-11-26: Figure 5 replaced by grey-scale probability maps, `agu_post
 Naming 2026-11-27: on the poster tile 9t is "Area A" (tile block 17TPF619593, 619500-624000 E, 4593000-4597500 N) and tile 613590 is "Area B" (17TPF613590, 613500-618000 E, 4590000-4594500 N). Official names are the 1.5 km USGS tile files USGS_LPC_PA_WesternPA_2019_D20_17TPF<XXXYYY>, project PA_WesternPA_2019_D20. Repo and scripts keep 9t and 613590.
 
 Prior work added 2026-11-27: Gorantla et al. 2024 (NETL AGU poster) and Sams et al. 2018 (NETL Pioneer Run poster) now in the Introduction and References. CITATIONS.md years corrected (Sams 2018, Gorantla 2024).
+
+## Revision 2026-11-29, outside review
+
+Applied after a pasted review of the rendered poster. Each point was checked against the builder before changing anything.
+
+Changed:
+- Headline now leads with the larger benchmark: "Lidar finds 93% of well pits under forest while flagging 0.13% of ground (98% on an unseen tile)". The first version of the longer wording wrapped to three lines and hit the hero figure, so it was shortened.
+- Table 2 now shows Area A (five-fold cross-validation: pits 93% / 63% / 82% / 0.13%, pads 91% / 59% / 77% / 10%, roads 98% / none / none / 5.0%) above Tile B (pits 98% / at least 52% / 94% / 0.14%, pads 88% / at least 54% / 67% / 11%). Note rewritten with the counts (503 pits, 650 pads, 735 road segments; 62 pits, 86 pads). First column widened so labels stay on one line.
+- Roads: one Results sentence (not labelled on Tile B; 735 held-out Area A segments, 98% recovered, 5.0% of ground flagged).
+- Data text no longer quotes the all-area counts (712 and 995); it gives Area A and Tile B counts.
+- Methods: "batch 16 (8 for pads)". The pad trainer defaults to batch 8 (`_pad_unet_cv5.py` line 218); the pit trainer to 16.
+- Reference typo: double period after Ronneberger removed.
+- Figure 1(d): pit outlines lighter blue (#5FB4E0, width 1.5) so they show on the black probability map. Figure 1(b): north arrow is black on a white box, like the scale bar.
+- Figure 2: study-area box and label added. The box position is estimated from Area A's latitude and longitude relative to Erie, because the source export has no georeference; confirm it by eye.
+- Figure 4: type, scale bar and outline widths enlarged and the figure given more height. The panels are still side by side: stacking them needs about 5 more inches in column 1, which is full.
+- Figure 6 caption: blue fill is the model pit, blue outline is the hand-drawn pit floor.
+
+Not changed, and why:
+- The review said Figure 2 lacks a scale bar. It already has a 100 km bar.
+- The review said the blue outline in Figure 6 is the hand-drawn pit rim. The code draws `pit_inside`, the pit floor, so the caption says floor.
+- The review said the North arrow in Figure 1(b) was black on dark ground. It was already white; it is now black on a white box.
+- Figure 2 base-map credit is still open: the source of the satellite base map is not recorded.
+- The "tile with the most hand-drawn pads in that region" sentence in Testing Area is unchanged. It discloses how Tile B was chosen, which is the selection-bias point; it needs your confirmation that it is accurate.
+- The 98% versus 93% gap (62 pits against 503) is a small-sample caution. The binomial 95% interval for 61 of 62 is roughly 91% to 100%, which includes 93%.
+
+Reproduce: python agu_poster/_make_poster_locator.py; python agu_poster/_fig_tile616591_poster.py; python agu_poster/_fig_hero_tileB_naip.py; python agu_poster/_make_agu_poster.py --mockup; then export the .pdf and preview through PowerPoint.

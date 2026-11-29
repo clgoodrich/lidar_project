@@ -56,7 +56,7 @@ axs[0].imshow(air, extent=ext, interpolation="bicubic")
 axs[1].imshow(rrim, extent=ext, interpolation="bilinear")
 im = axs[2].imshow(pad_p, cmap="gray", vmin=0, vmax=1, extent=ext, interpolation="nearest")
 im2 = axs[3].imshow(pit_p, cmap="gray", norm=PowerNorm(1.0, vmin=0, vmax=0.5), extent=ext, interpolation="nearest")
-for g, ax, col, ls, lw in ((padT, axs[2], "#F2C500", "--", 2.0), (pitT, axs[3], "#1F5FA8", "-", 0.9)):
+for g, ax, col, ls, lw in ((padT, axs[2], "#F2C500", "--", 2.0), (pitT, axs[3], "#5FB4E0", "-", 1.5)):
     gg = g.cx[x0:x1, y0:y1]
     if len(gg): gg.boundary.plot(ax=ax, color=col, linewidth=lw, linestyle=ls)
 for i, ax in enumerate(axs):
@@ -72,8 +72,9 @@ a = axs[1]; sx, sy = x0 + 20, y0 + 20
 a.add_patch(Rectangle((sx - 10, sy - 10), 170, 55, fc="white", ec="none", zorder=5))
 a.add_patch(Rectangle((sx, sy), 50, 8, fc="black", ec="black", zorder=6)); a.add_patch(Rectangle((sx + 50, sy), 50, 8, fc="white", ec="black", zorder=6))
 a.text(sx, sy + 14, "0", fontsize=20, zorder=6); a.text(sx + 100, sy + 14, "100 m", fontsize=20, zorder=6, ha="center")
-a.annotate("", xy=(x1 - 25, y1 - 22), xytext=(x1 - 25, y1 - 75), arrowprops=dict(arrowstyle="-|>", color="white", lw=3, mutation_scale=30))
-a.text(x1 - 25, y1 - 82, "N", ha="center", va="top", fontsize=28, color="white")
+a.add_patch(Rectangle((x1 - 62, y1 - 125), 52, 115, fc="white", ec="none", zorder=5))
+a.annotate("", xy=(x1 - 36, y1 - 22), xytext=(x1 - 36, y1 - 70), arrowprops=dict(arrowstyle="-|>", color="black", lw=3, mutation_scale=30), zorder=6)
+a.text(x1 - 36, y1 - 76, "N", ha="center", va="top", fontsize=26, color="black", zorder=6)
 for i, (imx, lab) in ((2, (im, "Pad probability")), (3, (im2, "Pit probability (white at 0.5 and above)"))):
     cax = fig.add_axes([(left + i * (side + gap) + 0.4) / W, 0.75 / H, (side - 0.8) / W, 0.2 / H])
     cb = fig.colorbar(imx, cax=cax, orientation="horizontal", ticks=[0, 0.25, 0.5] if i == 3 else [0, 0.5, 1], extend="max" if i == 3 else "neither")

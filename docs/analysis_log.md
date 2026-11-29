@@ -10,6 +10,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-11-29 — AGU poster revised after outside review
+
+- Headline leads with Area A (93%, 0.13% flagged) and notes 98% on Tile B; Table 2 shows Area A and Tile B; roads sentence added; counts, batch size and reference typo fixed; Figures 1, 2, 4 and 6 improved. Details and the points not adopted: docs/iterations/agu_poster_filled.md (Revision 2026-11-29).
+
 ## 2026-11-29 — README rewritten, stale docs bannered, readout expanded
 
 - `README.md` rewritten to the current state (Area A and Tile B results, names, pipeline, data table, NISAR summary, deliverables, limits). STATUS banners added to `docs/ROADMAP.md`, `docs/methodology.md`, `docs/development_history.md`. Readout section 9 expanded with the outcomes of the SMRF, scan-angle, drainage, morphology, ICP and negative studies.
