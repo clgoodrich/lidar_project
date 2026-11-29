@@ -1,0 +1,32 @@
+{
+ "26": {
+  "n_post_dates": 8,
+  "sbt_pixels": 139
+ },
+ "90": {
+  "n_post_dates": 12,
+  "sbt_pixels": 594
+ },
+ "162": {
+  "n_post_dates": 12,
+  "sbt_pixels": 392
+ },
+ "by_kind_median": {
+  "sbt_disp_median": {
+   "2026_vs_12d_later": 0.095,
+   "beta_vs_year_later": 0.352
+  },
+  "ground_disp_median": {
+   "2026_vs_12d_later": 0.242,
+   "beta_vs_year_later": 0.272
+  },
+  "sbt_share_under_0p125": {
+   "2026_vs_12d_later": 0.629,
+   "beta_vs_year_later": 0.187
+  },
+  "sbt_ratio_db_median": {
+   "2026_vs_12d_later": -0.05,
+   "beta_vs_year_later": 6.362
+  }
+ }
+}

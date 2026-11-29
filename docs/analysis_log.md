@@ -7,6 +7,15 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR beta vs year-later pairs: steel targets are shifted, not lost
+
+- Why: user asked to compare beta only against dates a year later (same track, <= 5 days of day-of-year; 5 pairs) so season cancels.
+- Post-June steady bright pixels (139/594/392 on t026/t090/t162): across beta-to-year-later pairs their pair dispersion is 0.35 (median) vs 0.095 across 12-day 2026 pairs; at the same pixel 2026 reads 5.5-7.7 dB brighter than beta.
+- Check (t162, 2 pairs): take the beta maximum within a 15 m window instead of the same pixel. Steel then matches (2026/beta +0.16 and -0.08 dB) while ordinary ground drops to -5.9 dB from the max effect alone, so the targets are present in beta about one pixel away.
+- Reading: the steel failure is beta placement (NASA geocoding of beta), not season and not calibration. Fixable by placing beta dates on the lidar like the post-June stack (beta RSLC windows are on disk; _nisar_regeocode_lidar_9t.py skips them only because of DATE_FLOOR).
+- Files: nisar/code/s7_analysis/_nisar_beta_year_pairs_9t.py, nisar/results/9t/nisar_beta_year_pairs_steel_9t.{csv,json}
+
+
 ## 2026-11-29 — NISAR relaxed-rule run: steel screen with beta dates (--beta)
 
 - `_nisar_steel_9t.py --beta` on the GSLC stack: 11/14/18 dates (t026/t090/t162) vs 6/10/9 post-June.
