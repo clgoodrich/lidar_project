@@ -14,7 +14,7 @@ Every radar image is covered in speckle, a random grain from the many small refl
 
 This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. The PA DEP well records are a poor guide to these features. On tile 9t, only 25% of DEP well points fall inside a drawn pad, and the median point sits 36 meters from the nearest pad edge.
 
-So we drew pits and pads by hand in QGIS from shaded-relief and slope images. The 506 drawn pits on 9t are shallow: the median outline is about 15 meters across and its dip about 0.4 meters deep. Our current detectors are U-Net neural networks that outline pits and pads directly on lidar terrain images. Tested by five-fold spatial cross-validation on tile 9t, they found 86% of drawn pits at 69% precision and 89% of drawn pads at 60% precision. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
+So we drew pits and pads by hand in QGIS from shaded-relief and slope images. The 506 drawn pits on 9t are shallow: the median outline is about 15 meters across and its dip about 0.4 meters deep. Our current detectors are U-Net neural networks that outline pits and pads directly on lidar terrain images. Tested by five-fold spatial cross-validation on tile 9t and allowing 10 false alarms per square kilometer, they found 90% of drawn pits and 77% of drawn pads. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
 
 ## Data
 

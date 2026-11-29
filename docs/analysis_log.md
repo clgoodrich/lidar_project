@@ -16,6 +16,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t write-up: detector figures from the newest leaderboard table
+
+- User: use the most recent. LEADERBOARD "Threshold-free ranking, pit and pad CV5, ann712 — 2026-09-23" (newer than the 09-17 F1/F2 rows): recall at 10 FP/km2, IoU 0.3, pits 0.903, pads 0.774 (vendor-ground U-Nets). Write-up now reads 90% / 77% at 10 false alarms per km2. Still 3 pages plus references.
+
 ## 2026-11-29 — NISAR 9t write-up: obsolete-source audit, 9t-only figures
 
 - Annotation check: `annotations_proj.gpkg` (radar tests, pit_outside 723) and `annotations_proj_v2.gpkg` (pit_full 841) hold the same 506 pits inside 9t, each touching one in the other; the extra 118 in v2 are outside 9t. Radar results unaffected, no rerun.
