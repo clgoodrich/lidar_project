@@ -89,6 +89,16 @@ BAD_DATES = {("2026-07-22", 26), ("2026-09-08", 26)}
 # fall and winter date was beta, so season and processing level could not be told apart.
 # Applied here so every script that picks dates through usable() or usable_stack() obeys it.
 DATE_FLOOR = "2026-06-01"
+# 2026-11-29 user: "for the moment, relax the rule. I want to see what happens."
+# Opt-in only: --beta (or NISAR_BETA=1) drops the floor and tags every output `_beta`, so the
+# post-June results are never overwritten. Without the flag nothing changes.
+if "--beta" in sys.argv:
+    sys.argv.remove("--beta")
+    os.environ["NISAR_BETA"] = "1"
+BETA = os.environ.get("NISAR_BETA") == "1"
+if BETA:
+    DATE_FLOOR = "2025-01-01"
+    TAG = f"{TAG}_beta"
 
 
 def usable(idx):

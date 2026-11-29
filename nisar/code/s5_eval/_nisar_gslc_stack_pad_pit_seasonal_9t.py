@@ -105,6 +105,8 @@ CRS = "EPSG:32617"
 
 SEASONS = {"leafoff_fall": ("2026-10-21", "2026-11-30"),
            "leafon": ("2026-06-01", "2026-09-30")}
+if A.BETA:   # 2026-11-29 relaxed-rule run: beta seasons, each read only as feature-minus-ring (relative)
+    SEASONS.update({"beta_fall": ("2025-10-21", "2025-11-30"), "beta_winter": ("2025-12-01", "2026-01-31")})
 PAD_CORE_M, PAD_RING, PAD_EXCL = 3.0, (20.0, 60.0), 10.0
 PIT_RING, PIT_EXCL = (10.0, 30.0), 5.0
 DECOY_R = (150.0, 600.0)   # control-spot distance range, m
@@ -156,7 +158,8 @@ def load_stack():
 # Short raster names: polarization, season, track. Values are season-mean dB, as delivered
 # (no shift to the lidar); the change raster is summer mean minus fall mean, in dB.
 RASTER_METRIC_NAME = {"leafoff_fall": "fall_2026",
-                      "leafon": "summer_2026", "change_leafon_vs_fall": "change_summer_minus_fall"}
+                      "leafon": "summer_2026", "change_leafon_vs_fall": "change_summer_minus_fall",
+                      "beta_fall": "fall_2025_beta", "beta_winter": "winter_2025_beta"}
 
 
 def raster_name(metric: str, track: int, direction: str, tag: str) -> str:

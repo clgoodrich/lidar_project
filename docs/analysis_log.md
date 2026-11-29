@@ -7,6 +7,14 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR relaxed-rule run: pit/pad contrasts with beta seasons (--beta)
+
+- User: "for the moment, relax the rule." Opt-in `--beta` flag in nisar/code/_nisar_area.py (floor 2025-01-01, outputs tagged _beta); default unchanged. Seasonal script adds beta_fall (2025-10-21..11-30) and beta_winter (2025-12-01..2026-01-31). Matched decoys.
+- Pads: darker than decoys in every season, beta included (HH excess -0.13 fall25, -0.29 winter; 2026 fall -0.40, summer -0.29).
+- Pits: excess only in beta HH (fall25 +0.23 dB, CI 0.12-0.43, p<0.001; winter +0.20, CI -0.04-0.35, p=0.03); 2026 fall/summer ~0 (p 0.94-0.997). Beta-only pit signal = same non-replication as before.
+- Files: nisar/results/9t/*_matched_9t_beta_5m.{csv,json}, figure nisar/results/9t/figures/nisar_gslc_stack_pad_pit_vs_decoy_leafon_leafoff_seasonal_change_matched_9t_beta_5m.png
+
+
 ## 2026-11-29 — NISAR beta gate: is beta -> 2026 a plain gain on 9t?
 
 - Why: professor suggested beta dates (Oct 2025 - Jan 2026) may serve relative (feature-minus-ring) comparisons, where a uniform gain cancels. Gate checks uniformity first. DATE_FLOOR left unchanged; nothing here is a finding; write-up and slides untouched (user instruction).
