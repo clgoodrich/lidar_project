@@ -93,7 +93,7 @@ Jet Propulsion Laboratory. (2024). *Copernicus DEM for NISAR v1.2* [Data set]. N
 
 Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass to SAR data. *IEEE Transactions on Geoscience and Remote Sensing*, 30(2), 403–411. https://doi.org/10.1109/36.134089
 
-NASA Jet Propulsion Laboratory. (2025). *NASA-ISRO SAR (NISAR) mission science users' handbook* (2nd ed.). NASA/JPL-Caltech. https://science.nasa.gov/mission/nisar-handbook/
+NASA Jet Propulsion Laboratory. (2025). *NASA-ISRO SAR (NISAR) mission science users' handbook* (2nd ed.). NASA/JPL-Caltech. https://doi.org/10.48577/jpl.UD4HV3
 
 Pennsylvania Department of Environmental Protection. (2026). *Oil Gas Locations - Conventional Unconventional* [Data set, April 2026 release]. Pennsylvania Spatial Data Access (PASDA). https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1088
 

@@ -862,7 +862,7 @@ Background reading. PDFs in `data/_source/reference/related_work/methane/` (git-
 - **Source:** cite-only (paywalled IEEE).
 
 ### NASA JPL 2025 — NISAR Science Users' Handbook, 2nd ed.
-- **Citation:** NASA Jet Propulsion Laboratory. (2025, October). *NASA-ISRO SAR (NISAR) Mission Science Users' Handbook* (2nd ed.). NASA/JPL-Caltech. PDF: https://dataverse.jpl.nasa.gov/api/access/datafile/97405 (JPL D-number not checked).
+- **Citation:** NASA Jet Propulsion Laboratory. (2025, October). *NASA-ISRO SAR (NISAR) Mission Science Users' Handbook* (2nd ed.). NASA/JPL-Caltech. doi:10.48577/jpl.UD4HV3 (resolved 2026-11-29: DataCite title "NASA-ISRO SAR (NISAR) Mission Science Users' Handbook - second edition", 2025). First edition: JPL 400-1707, 2019 (from the user, not checked).
 - **About:** Mission design: L-band 24 cm, 12-day repeat, left-looking, open data, polarization modes by region.
 - **Used for (2026-11-29):** mission facts in the 9t write-up.
 - **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md`.
