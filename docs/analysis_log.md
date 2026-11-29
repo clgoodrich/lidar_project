@@ -8,6 +8,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 ---
 
 
+## 2026-11-28 — Talk v21: shortened deck in the RemoteSensing_option2 format, numbers updated to the poster
+
+- Built `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx` (45 slides) from the shortened deck and the option-2 format. Test area is now Tile B (616591); Area A replaces "9t"; lidar 2.7 ground pts/m2, 0.5 m, seven layers. Pipeline and Tile B figures rebuilt. Roads and drainage test-tile slides dropped. Details: docs/iterations/talk_v21_remotesensing.md.
+
 ## 2026-11-28 — NISAR 9t write-up: technical review fixes and report formatting
 
 - Checked an outside review of `nisar/writeup/nisar_secondary_writeup_9t.md` against our records and applied it.
