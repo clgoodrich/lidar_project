@@ -83,7 +83,7 @@ NISAR does not see well hardware on tile 9t. What first looked like steel at pad
 
 ## References
 
-Alaska Satellite Facility. (2026). *NISAR data products and processing versions*. NASA ASF DAAC. https://asf.alaska.edu/
+Alaska Satellite Facility. (2026). *NISAR Level-2 geocoded single-look complex (GSLC) products, processing versions P05023 and P05036* [Data set]. NASA Earthdata. https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/nisar
 
 Ferretti, A., Prati, C., & Rocca, F. (2001). Permanent scatterers in SAR interferometry. *IEEE Transactions on Geoscience and Remote Sensing*, 39(1), 8–20. https://doi.org/10.1109/36.898661
 
@@ -95,7 +95,7 @@ Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass
 
 NASA Jet Propulsion Laboratory. (2025). *NASA-ISRO SAR (NISAR) mission science users' handbook* (2nd ed.). NASA/JPL-Caltech. https://science.nasa.gov/mission/nisar-handbook/
 
-Pennsylvania Department of Environmental Protection. (2026). *Oil and gas well inventory, Venango County* [Data set, exported April 2026].
+Pennsylvania Department of Environmental Protection. (2026). *Oil Gas Locations - Conventional Unconventional* [Data set, April 2026 release]. Pennsylvania Spatial Data Access (PASDA). https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1088
 
 Richards, J. A. (2009). *Remote sensing with imaging radar*. Springer. https://doi.org/10.1007/978-3-642-02020-9
 
@@ -103,4 +103,4 @@ Small, D. (2011). Flattening gamma: Radiometric terrain correction for SAR image
 
 Touzi, R., Lopes, A., Bruniquel, J., & Vachon, P. W. (1999). Coherence estimation for SAR imagery. *IEEE Transactions on Geoscience and Remote Sensing*, 37(1), 135–149. https://doi.org/10.1109/36.739146
 
-U.S. Geological Survey. (2020). *PA Western Pennsylvania 2019 D20 lidar point cloud* [Data set]. 3D Elevation Program.
+U.S. Geological Survey. (2020). *PA_WesternPA_2019_D20* [Lidar point cloud]. 3D Elevation Program. https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_WesternPA_2019_D20/

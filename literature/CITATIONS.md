@@ -878,3 +878,5 @@ Background reading. PDFs in `data/_source/reference/related_work/methane/` (git-
 - **Citation:** Pennsylvania Department of Environmental Protection. (2026). *Oil and gas well inventory, Venango County* [exported April 2026]. U.S. Geological Survey. (2020). *PA Western Pennsylvania 2019 D20 lidar point cloud*. 3D Elevation Program.
 - **Used for (2026-11-29):** data citations in the 9t write-up (well records; lidar tile 9t).
 - **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md`.
+
+- **Verified 2026-11-29:** DEP title on PASDA dataset 1088 is "Oil Gas Locations - Conventional Unconventional" (we use the 2026_04 release). USGS project directory PA_WesternPA_2019_D20 exists on rockyweb (formal title not stated). ASF's NISAR page now redirects to NASA Earthdata; processing versions P05023/P05036 come from our granule names. Crossref-checked DOIs: Ferretti, Le Toan, Small, Touzi, Richards, Hanley & McNeil; NISAR DEM DOI resolves to Earthdata.
