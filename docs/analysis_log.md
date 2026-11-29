@@ -7,6 +7,14 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR relaxed-rule run: steel screen with beta dates (--beta)
+
+- `_nisar_steel_9t.py --beta` on the GSLC stack: 11/14/18 dates (t026/t090/t162) vs 6/10/9 post-June.
+- Steady bright pixels collapse: 22/152/43 vs 5638/3449/1333 post-June. Wells with a hit on any track: active 0.3%, plugged and abandoned 0% (post-June 23-26%). The post-June abandoned 2+ track lead (4.0% vs 1.0%, p = 0.0099) disappears.
+- Reading: beta winter dates (freeze, snow, wet ground) and the ~3 m beta placement offset raise amplitude dispersion everywhere, so almost nothing stays under D_A 0.25. Adding beta looks hurts this screen rather than helping it.
+- Files: nisar/results/9t/nisar_steel_{by_status,by_canopy,summary,wells}_9t_beta.*
+
+
 ## 2026-11-29 — NISAR relaxed-rule run: pit/pad contrasts with beta seasons (--beta)
 
 - User: "for the moment, relax the rule." Opt-in `--beta` flag in nisar/code/_nisar_area.py (floor 2025-01-01, outputs tagged _beta); default unchanged. Seasonal script adds beta_fall (2025-10-21..11-30) and beta_winter (2025-12-01..2026-01-31). Matched decoys.
