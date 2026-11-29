@@ -11,6 +11,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t write-up: Previous Work section on the lidar
+
+- New two-paragraph "Previous Work" section so a reader without the lidar background can follow: what lidar and a bare-earth model are; D20 survey, leaf-off, about 4.3 pts/m2 (2.6 ground) on 9t (`docs/03_las_inspection_report.md`), 1 m model; pits, pads and roads hand-drawn in QGIS; why drawn features not DEP points are the targets; lidar also supplies the placement heights.
+- Trimmed six short phrases elsewhere to keep the body at 3 pages (references on page 4).
+
 ## 2026-11-29 — NISAR 9t write-up: sourcing and statistics
 
 - References grow from 1 to 11: ASF, Ferretti 2001, Hanley & McNeil 1982, JPL NISAR DEM v1.2, Le Toan 1992, NISAR handbook, PA DEP 2026, Richards 2009, Small 2011, Touzi 1999, USGS D20 lidar. In-text citations added where each claim is made.
