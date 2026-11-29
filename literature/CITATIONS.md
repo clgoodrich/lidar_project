@@ -853,3 +853,28 @@ Background reading. PDFs in `data/_source/reference/related_work/methane/` (git-
 
 ### Poster credits added 2026-11-27
 - Heidemann 2020 (USGS Lidar Base Specification, Tech. Methods 11-B4), Chiba et al. 2008 and Yokoyama et al. 2002 are now cited in the poster text and reference list. The NAIP aerial photograph (USDA FSA, June 2022, via Microsoft Planetary Computer) in Figure 1 is credited in the Acknowledgements; the Planet scene was dropped 2026-11-28.
+
+### Le Toan et al. 1992 — L-band forest scattering
+- **Citation:** Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass to SAR data. *IEEE Transactions on Geoscience and Remote Sensing*, 30(2), 403–411.
+- **About:** P-, L- and C-band backscatter over pine stands; at longer wavelengths trunks and branches dominate the return, not leaves.
+- **Used for (2026-11-29):** support for "leaves nearly transparent, trunks scatter all year" in the 9t canopy-penetration argument.
+- **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md` (.docx/.pdf).
+- **Source:** cite-only (paywalled IEEE).
+
+### NISAR Science Team 2018 — NISAR Science Users' Handbook
+- **Citation:** NISAR Science Team. (2018). *NASA-ISRO SAR (NISAR) mission science users' handbook*. NASA Jet Propulsion Laboratory.
+- **About:** Mission design: L-band 24 cm, 12-day repeat, left-looking, open data, polarization modes by region.
+- **Used for (2026-11-29):** mission facts in the 9t write-up.
+- **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md`.
+- **Source:** https://nisar.jpl.nasa.gov/ — cite-only.
+
+### ASF 2026 — NISAR products and processing versions
+- **Citation:** Alaska Satellite Facility. (2026). *NISAR data products and processing versions*. NASA ASF DAAC.
+- **Used for (2026-11-29):** data source and the late-October P05023 → P05036 processor change in the 9t write-up.
+- **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md`.
+- **Source:** https://asf.alaska.edu/ — web page.
+
+### PA DEP 2026 and USGS 2020 D20 — data sets
+- **Citation:** Pennsylvania Department of Environmental Protection. (2026). *Oil and gas well inventory, Venango County* [exported April 2026]. U.S. Geological Survey. (2020). *PA Western Pennsylvania 2019 D20 lidar point cloud*. 3D Elevation Program.
+- **Used for (2026-11-29):** data citations in the 9t write-up (well records; lidar tile 9t).
+- **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md`.

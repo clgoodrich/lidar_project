@@ -10,6 +10,14 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t write-up: sourcing and statistics
+
+- References grow from 1 to 11: ASF, Ferretti 2001, Hanley & McNeil 1982, JPL NISAR DEM v1.2, Le Toan 1992, NISAR handbook, PA DEP 2026, Richards 2009, Small 2011, Touzi 1999, USGS D20 lidar. In-text citations added where each claim is made.
+- Tests named: matched swap test (5,000 relabelings, two-sided), 95% bootstrap intervals over features, first-run steel used a pooled Fisher exact test (from `_nisar_gslc_stack_pad_pit_seasonal_9t.py`, `_nisar_steel_pads_v2_9t.py`, iteration doc line 33).
+- Body still ends on page 3. References start on page 4 (page break, hanging indent), at the user's request.
+- New entries in `literature/CITATIONS.md`: Le Toan 1992, NISAR handbook, ASF, PA DEP / USGS D20.
+
 ## 2026-11-29 — AGU poster revised after outside review
 
 - Headline leads with Area A (93%, 0.13% flagged) and notes 98% on Tile B; Table 2 shows Area A and Tile B; roads sentence added; counts, batch size and reference typo fixed; Figures 1, 2, 4 and 6 improved. Details and the points not adopted: docs/iterations/agu_poster_filled.md (Revision 2026-11-29).

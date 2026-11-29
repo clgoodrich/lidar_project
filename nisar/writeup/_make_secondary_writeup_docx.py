@@ -107,7 +107,9 @@ while i < len(lines):
     if ln.startswith("### "):
         d.add_heading(ln[4:], level=2)
     elif ln.startswith("## "):
-        d.add_heading(ln[3:], level=1)
+        h = d.add_heading(ln[3:], level=1)
+        if ln.startswith("## References"):
+            h.paragraph_format.page_break_before = True   # references sit outside the 3-page body
     elif ln.startswith("# "):
         p = d.add_paragraph(ln[2:], style="Title")
         after_title = True
@@ -158,8 +160,10 @@ while i < len(lines):
             p.paragraph_format.keep_with_next = True
             p.paragraph_format.space_after = Pt(2)
         elif refs:
-            add_runs(p, ln, 9)
-            p.paragraph_format.space_after = Pt(1)
+            add_runs(p, ln, 10)
+            p.paragraph_format.space_after = Pt(4)
+            p.paragraph_format.left_indent = Inches(0.4)
+            p.paragraph_format.first_line_indent = Inches(-0.4)
         else:
             add_runs(p, ln)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY

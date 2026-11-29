@@ -4,15 +4,15 @@ Colton Goodrich, University of Houston, November 2026
 
 ## Introduction
 
-Our lidar work showed that old well sites leave clear marks on the ground. Pads, pits, and access roads are all visible once the canopy is stripped away. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free. Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
+Our lidar work showed that old well sites leave clear marks on the ground. Pads, pits, and access roads are all visible once the canopy is stripped away. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NISAR Science Team, 2018). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
 
-We decided to test this at sites we already know before trying to find anything new. If the radar cannot see a marker at a known well, we certainly cannot use that marker to find an unknown one. Our test area is tile 9t in Venango County, a 4.5 × 4.5 km lidar tile with 506 mapped pits, 650 mapped pads, and 1,068 Pennsylvania Department of Environmental Protection (PA DEP) well records.
+We decided to test this at sites we already know before trying to find anything new. If the radar cannot see a marker at a known well, we certainly cannot use that marker to find an unknown one. Our test area is tile 9t in Venango County, a 4.5 × 4.5 km tile of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) with 506 mapped pits, 650 mapped pads, and 1,068 Pennsylvania Department of Environmental Protection (PA DEP) well records (PA DEP, 2026).
 
-Every radar image is covered in speckle, a random grain from the many small reflectors inside each pixel. Even after averaging 8 to 12 dates, ground brightness still varies by about 2.3 dB (one robust standard deviation) around its local median, while a pit or pad is expected to differ from its surroundings by only a few tenths of a dB. In simple terms, the signal we are looking for is about ten times smaller than the background scatter. The only way around this is to pool hundreds of sites and look for a consistent lean. Steel is the exception, since a wellhead, casing, or tank was expected to return a strong, steady echo several dB brighter than the ground around it.
+Every radar image is covered in speckle, a random grain from the many small reflectors inside each pixel (Richards, 2009). Even after averaging 8 to 12 dates, ground brightness still varies by about 2.3 dB (one robust standard deviation) around its local median, while a pit or pad is expected to differ from its surroundings by only a few tenths of a dB. In simple terms, the signal we are looking for is about ten times smaller than the background scatter. The only way around this is to pool hundreds of sites and look for a consistent lean. Steel is the exception, since a wellhead, casing, or tank was expected to return a strong, steady echo several dB brighter than the ground around it.
 
 ## Data
 
-We used every usable NISAR date over the tile from 20 June to 16 November 2026, which comes to 32 acquisitions across three tracks (Table 1). Each has two polarizations at 5-meter spacing. HH is transmitted and received horizontally and favors the ground, while HV is transmitted horizontally and received vertically and favors the canopy. NISAR looks to the left of its flight path, so on the descending track it sits west of the tile and sees slopes from the west, while on the two ascending tracks it sees them from the east. A hillside facing the radar comes back bright, and the same hillside seen from the other side comes back dark. NASA also changed its processor in late October; because every measurement subtracts nearby ground from the same image, a uniform calibration shift cancels.
+We used every usable NISAR date over the tile from 20 June to 16 November 2026, which comes to 32 acquisitions across three tracks (Table 1), downloaded from the Alaska Satellite Facility (ASF, 2026). Each has two polarizations at 5-meter spacing. HH is transmitted and received horizontally and favors the ground, while HV is transmitted horizontally and received vertically and favors the canopy. NISAR looks to the left of its flight path, so on the descending track it sits west of the tile and sees slopes from the west, while on the two ascending tracks it sees them from the east. A hillside facing the radar comes back bright, and the same hillside seen from the other side comes back dark. NASA also changed its processor in late October (ASF, 2026); because every measurement subtracts nearby ground from the same image, a uniform calibration shift cancels.
 
 Table 1. NISAR tracks over tile 9t.
 
@@ -24,25 +24,25 @@ Table 1. NISAR tracks over tile 9t.
 
 ### Can the Radar See the Ground?
 
-We never measured penetration directly, but three things in our data point the same way. When we lined the radar up against the lidar terrain, the hills and valleys matched best with the reflecting surface at about a tenth of canopy height, roughly 2 meters up in these stands. Ground under closed canopy is also barely brighter than open ground (AUC 0.50 to 0.56, where 0.5 means no difference), although most "open" pixels on 9t are small gaps still influenced by surrounding trees. Likewise, the summer-to-fall change under closed canopy was no different from the change over open ground (AUC 0.48 to 0.52). This fits the physics. Leaves are a few centimeters across, so the 24-centimeter wave passes them, while trunks and branches scatter it all year. The radar does reach the ground, but every pixel also carries trunk echo that dilutes a small change on the surface.
+We never measured penetration directly, but three things in our data point the same way. When we lined the radar up against the lidar terrain, the hills and valleys matched best with the reflecting surface at about a tenth of canopy height, roughly 2 meters up in these stands. Ground under closed canopy is also barely brighter than open ground (AUC 0.50 to 0.56, where 0.5 means no difference; Hanley & McNeil, 1982), although most "open" pixels on 9t are small gaps still influenced by surrounding trees. Likewise, the summer-to-fall change under closed canopy was no different from the change over open ground (AUC 0.48 to 0.52). This fits the physics. Leaves are a few centimeters across, so the 24-centimeter wave passes them, while trunks and branches scatter it all year (Le Toan et al., 1992). The radar does reach the ground, but every pixel also carries trunk echo that dilutes a small change on the surface.
 
 ## Methodology
 
 ### Placing the Radar on the Ground
 
-NASA's images did not line up with our lidar; they were off by 8 to 12 meters. NASA places each pixel using a global elevation model that sits partway up the canopy rather than on the ground. Because the radar views the ground from the side, a height error shifts a pixel horizontally by that error divided by the tangent of the incidence angle, on flat ground as well as on slopes. A pit is only a few pixels wide, so at that offset we would have been measuring rims and forest. We wrote our own geocoder that places every image on the lidar ground surface, and a later review caught and fixed a second, 1.3-meter error from a datum mismatch.
+NASA's images did not line up with our lidar; they were off by 8 to 12 meters. NASA places each pixel using a global elevation model built from Copernicus GLO-30 that sits partway up the canopy rather than on the ground (Jet Propulsion Laboratory, 2024). Because the radar views the ground from the side, a height error shifts a pixel horizontally by that error divided by the tangent of the incidence angle, on flat ground as well as on slopes (Richards, 2009). A pit is only a few pixels wide, so at that offset we would have been measuring rims and forest. We wrote our own geocoder that places every image on the lidar ground surface, and a later review caught and fixed a second, 1.3-meter error from a datum mismatch.
 
 ### Measuring a Site
 
-Each feature is compared with a ring of ground around it, 10 to 30 meters out for pits and 20 to 60 meters out for pads. The ring captures the surrounding slope, canopy, and viewing angle, so subtracting it removes most of what is not the feature. We then do the same at five control spots, copies of the outline dropped 150 to 600 meters away on ground with no mapped well features. If pads are really different, they should lean further from their rings than the control spots do. For seasonal effects we scored each date separately, since a single rainy day moves every pad at once.
+Each feature is compared with a ring of ground around it, 10 to 30 meters out for pits and 20 to 60 meters out for pads. The ring captures the surrounding slope, canopy, and viewing angle, so subtracting it removes most of what is not the feature. We then do the same at five control spots, copies of the outline dropped 150 to 600 meters away on ground with no mapped well features. If pads are really different, they should lean further from their rings than the control spots do. For seasonal effects we scored each date separately, since a single rainy day moves every pad at once. Differences are tested with a matched swap test: each feature and its controls are treated as interchangeable, and 5,000 random relabelings give the chance distribution and a two-sided p-value. Intervals are 95% bootstrap intervals over features.
 
-For steel we used the persistent scatterer approach of Ferretti et al. (2001). A persistent scatterer is a pixel whose echo stays bright and steady over many dates, which is how steel behaves and how forest does not. We kept pixels that were steady (amplitude varying by less than a quarter of its mean) and bright (three robust standard deviations above the 250-meter local median). A pad or well counted as a hit if one of these pixels sat within 6 meters of it.
+For steel we used the persistent scatterer approach of Ferretti et al. (2001). A persistent scatterer is a pixel whose echo stays bright and steady over many dates, which is how steel behaves and how forest does not. Ferretti et al. used about 30 dates or more for this screen. We kept pixels that were steady (amplitude varying by less than a quarter of its mean) and bright (three robust standard deviations above the 250-meter local median). A pad or well counted as a hit if one of these pixels sat within 6 meters of it.
 
 ### Tightening the Controls
 
-The first run gave four results worth chasing: pads seemed to hold slightly more steel than control spots, pads lost coherence more often than chance, pads were darker in fall, and pits were brighter in summer. The pad results made us suspicious of our control spots. A well pad is a flat bench cut into a hill, and our control spots were matched on canopy but not on slope, which alone changes how bright the ground looks.
+The first run, which pooled tracks and used a Fisher exact test for steel, gave four results worth chasing: pads seemed to hold slightly more steel than control spots, pads lost coherence more often than chance, pads were darker in fall, and pits were brighter in summer. The pad results made us suspicious of our control spots. A well pad is a flat bench cut into a hill, and our control spots were matched on canopy but not on slope, which alone changes how bright the ground looks.
 
-So we rebuilt the test in three ways. First, we re-picked the control spots to match each pad on both canopy and slope. Second, we used the lidar terrain to predict how brightly each pixel is lit and divided that out, which removes the bright faces of hills. Third, we scored each track on its own, since the tracks differ in look direction and incidence angle. We also tried two filters meant to separate steel from bright forest: the HH/HV ratio, since steel returns mostly like-polarized energy, and sub-look coherence, since a single hard target stays coherent across parts of the radar bandwidth while forest does not.
+So we rebuilt the test in three ways. First, we re-picked the control spots to match each pad on both canopy and slope. Second, we used the lidar terrain to predict how brightly each pixel is lit and divided that out, which removes the bright faces of hills (Small, 2011). Third, we scored each track on its own, since the tracks differ in look direction and incidence angle. We also tried two filters meant to separate steel from bright forest: the HH/HV ratio, since steel returns mostly like-polarized energy, and sub-look coherence, since a single hard target stays coherent across parts of the radar bandwidth while forest does not (Touzi et al., 1999).
 
 The pit result raised its own question. Pits might be brighter in summer simply because they are dips that hold moisture. To check, we searched the lidar for natural hollows of the same size and depth well away from any well, pit, pad, or road, and found 90.
 
@@ -83,4 +83,24 @@ NISAR does not see well hardware on tile 9t. What first looked like steel at pad
 
 ## References
 
-Ferretti, A., Prati, C., & Rocca, F. (2001). Permanent scatterers in SAR interferometry. *IEEE Transactions on Geoscience and Remote Sensing*, 39(1), 8–20.
+Alaska Satellite Facility. (2026). *NISAR data products and processing versions*. NASA ASF DAAC. https://asf.alaska.edu/
+
+Ferretti, A., Prati, C., & Rocca, F. (2001). Permanent scatterers in SAR interferometry. *IEEE Transactions on Geoscience and Remote Sensing*, 39(1), 8–20. https://doi.org/10.1109/36.898661
+
+Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. *Radiology*, 143(1), 29–36.
+
+Jet Propulsion Laboratory. (2024). *Copernicus DEM for NISAR v1.2* [Data set]. NASA ASF DAAC. https://doi.org/10.5067/NIDEM-1
+
+Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass to SAR data. *IEEE Transactions on Geoscience and Remote Sensing*, 30(2), 403–411.
+
+NISAR Science Team. (2018). *NASA-ISRO SAR (NISAR) mission science users' handbook*. NASA Jet Propulsion Laboratory.
+
+Pennsylvania Department of Environmental Protection. (2026). *Oil and gas well inventory, Venango County* [Data set, exported April 2026].
+
+Richards, J. A. (2009). *Remote sensing with imaging radar*. Springer. https://doi.org/10.1007/978-3-642-02020-9
+
+Small, D. (2011). Flattening gamma: Radiometric terrain correction for SAR imagery. *IEEE Transactions on Geoscience and Remote Sensing*, 49(8), 3081–3093. https://doi.org/10.1109/TGRS.2011.2120616
+
+Touzi, R., Lopes, A., Bruniquel, J., & Vachon, P. W. (1999). Coherence estimation for SAR imagery. *IEEE Transactions on Geoscience and Remote Sensing*, 37(1), 135–149. https://doi.org/10.1109/36.739146
+
+U.S. Geological Survey. (2020). *PA Western Pennsylvania 2019 D20 lidar point cloud* [Data set]. 3D Elevation Program.
