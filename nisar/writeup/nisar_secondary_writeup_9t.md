@@ -4,7 +4,7 @@ Colton Goodrich, University of Houston, November 2026
 
 ## Introduction
 
-Our lidar work showed that old well sites leave clear marks on the ground. Pads, pits, and access roads are all visible once the canopy is stripped away. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NISAR Science Team, 2018). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
+Our lidar work showed that old well sites leave clear marks on the ground. Pads, pits, and access roads are all visible once the canopy is stripped away. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NASA Jet Propulsion Laboratory, 2025). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
 
 We decided to test this at sites we already know before trying to find anything new. If the radar cannot see a marker at a known well, we certainly cannot use that marker to find an unknown one. Our test area is tile 9t in Venango County, a 4.5 × 4.5 km tile of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) with 506 mapped pits, 650 mapped pads, and 1,068 Pennsylvania Department of Environmental Protection (PA DEP) well records (PA DEP, 2026).
 
@@ -91,9 +91,9 @@ Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area under a r
 
 Jet Propulsion Laboratory. (2024). *Copernicus DEM for NISAR v1.2* [Data set]. NASA ASF DAAC. https://doi.org/10.5067/NIDEM-1
 
-Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass to SAR data. *IEEE Transactions on Geoscience and Remote Sensing*, 30(2), 403–411.
+Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass to SAR data. *IEEE Transactions on Geoscience and Remote Sensing*, 30(2), 403–411. https://doi.org/10.1109/36.134089
 
-NISAR Science Team. (2018). *NASA-ISRO SAR (NISAR) mission science users' handbook*. NASA Jet Propulsion Laboratory.
+NASA Jet Propulsion Laboratory. (2025). *NASA-ISRO SAR (NISAR) mission science users' handbook* (2nd ed.). NASA/JPL-Caltech. https://science.nasa.gov/mission/nisar-handbook/
 
 Pennsylvania Department of Environmental Protection. (2026). *Oil and gas well inventory, Venango County* [Data set, exported April 2026].
 
