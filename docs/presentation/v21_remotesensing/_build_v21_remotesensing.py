@@ -219,7 +219,7 @@ set_notes(made[8], "The whole method as one diagram, updated to the current data
           "A U-Net per sign, five-fold cross-validation, a cutoff, candidate outlines. Tile 616591 is never trained on.")
 
 d = made[32]
-set_par(d, "TextBox 1", 0, "Testing Area")
+set_par(d, "TextBox 1", 0, "Testing Tile")
 set_par(d, "TextBox 2", 0, "Everything so far was trained and cross-validated on the training block. Tile 616591, 1.5 km west, was never seen by any model.")
 swap_picture(d, FIG / "tileB_locator_areaA.png")
 set_notes(d, "The training block (4.5 km square, nine tiles, 17TPF619593 to 17TPF622596) holds all training and cross-validation. "
@@ -321,9 +321,9 @@ for i, d in made.items():
             for p in tf.paragraphs:
                 for r in p.runs:
                     if re.search(r"\b9t\b", r.text):
-                        r.text = re.sub(r"\b9t\b", "the training block", r.text).replace("the the ", "the ")
+                        r.text = re.sub(r"\b9t\b", "the training block", r.text).replace("the the ", "the ").replace("on 613590", "on the 613590 block").replace("inside the tile", "inside the training block")
     nt = d.notes_slide.notes_text_frame
-    nt.text = re.sub(r"\b9t\b", "the training block", nt.text).replace("the the ", "the ")
+    nt.text = re.sub(r"\b9t\b", "the training block", nt.text).replace("the the ", "the ").replace("on 613590", "on the 613590 block").replace("inside the tile", "inside the training block")
     recolor(d)
     fit(d, all(s.shape_type != 13 and not s.has_table for s in d.shapes), i)
     add_band(d)
