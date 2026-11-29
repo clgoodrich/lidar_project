@@ -7,6 +7,15 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR beta gate: is beta -> 2026 a plain gain on 9t?
+
+- Why: professor suggested beta dates (Oct 2025 - Jan 2026) may serve relative (feature-minus-ring) comparisons, where a uniform gain cancels. Gate checks uniformity first. DATE_FLOOR left unchanged; nothing here is a finding; write-up and slides untouched (user instruction).
+- Method: NASA GSLC 5 m windows. 6 cross pairs (beta date vs same-track 2026 date, 5-17 days apart in day of year). Step = dB of mean intensity, per stratum: open (CHM<2 m) vs forest (>10 m), flat (<5 deg) vs steep (>15 deg), west vs east third. Controls: consecutive same-processing pairs (8 beta-beta, 10 2026-2026 fall).
+- Result: overall step HH +0.93 dB (SD 0.62), HV +2.09 dB (SD 1.19) and it changes date to date -> absolute comparisons ruled out. Forest-open split uniform (HH -0.05, HV -0.02 mean). Track 162 shows an east-west HV gradient on every cross pair (-0.30 to -0.69 dB across ~3 km) and HH steep-flat -0.23 mean; these sit outside the 2026-2026 controls but inside the noisier beta-beta ones.
+- Reading: a gradient of that size is ~0.005 dB over a 30 m ring, so it cancels in feature-minus-ring; the slope term only matters where feature and ring differ in slope. Limits: cross pairs are a year apart (ground change confounded with processing), n = 6.
+- Files: nisar/code/s7_analysis/_nisar_beta_gate_9t.py, nisar/results/9t/nisar_beta_gate_steps_9t.csv, nisar/results/9t/nisar_beta_gate_summary_9t.json
+
+
 
 
 
