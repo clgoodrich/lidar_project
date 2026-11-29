@@ -5,7 +5,7 @@
 Terrain-only feature detection from airborne lidar, with a radar side study, under one toolchain (Python, PDAL, GDAL, WhiteboxTools, PyTorch).
 
 - **Lidar well-signature detection** (the main effort; internal working name "WellSight", which is never used on audience-facing material). Find the surface signs that old oil and gas wells leave under forest in western Pennsylvania: **pits**, **pads** and **access roads**.
-- **NISAR radar side study** (`nisar/`). Does L-band radar carry a repeatable marker at known well pads, pits and equipment? Scoped to tile 9t (Area A).
+- **NISAR radar side study** (`nisar/`). Does L-band radar carry a repeatable marker at known well pads, pits and equipment? Scoped to Block 619593 (repo name `9t`).
 - **Expansion programme** (`expansions/`). Twenty-one planned frameworks for other places, sensors and tasks. Code and synthetic tests exist; nothing confirmatory has run.
 
 The earlier Barlow / FINESST Antarctic stream-change effort was parked and archived on 2026-08-12 (`data/_archive/parked/barlow_finesst/`). It is no longer part of the working tree. Permian (Texas) work was parked at the same time and removed from the worklist.
@@ -30,9 +30,9 @@ Leaf-off airborne lidar sees the bare ground under the trees. We build terrain r
 
 ## 2. Current results (2026-11-29)
 
-All Area A numbers are block-wise 5-fold cross-validation, IoU ≥ 0.3, with the cutoff chosen on inner validation data to weight recall four times as heavily as precision (the "F2 cutoff"). Precision is a **lower bound** because a detection with no hand-drawn match may be a real feature nobody drew.
+All Block 619593 numbers are block-wise 5-fold cross-validation, IoU ≥ 0.3, with the cutoff chosen on inner validation data to weight recall four times as heavily as precision (the "F2 cutoff"). Precision is a **lower bound** because a detection with no hand-drawn match may be a real feature nobody drew.
 
-### Area A (repo name `9t`), 4.5 × 4.5 km, Venango County
+### Block 619593 (repo name `9t`), 4.5 × 4.5 km, Venango County
 
 | | Recall | Precision (lower bound) | Recall at IoU 0.5 | Ground flagged |
 |---|---|---|---|---|
@@ -42,14 +42,14 @@ All Area A numbers are block-wise 5-fold cross-validation, IoU ≥ 0.3, with the
 
 Threshold-free ranking (average precision at IoU 0.3, 95% block-bootstrap interval): pits 0.818 [0.778, 0.857], pads 0.745 [0.703, 0.789].
 
-### Tile B (17TPF616591, 1.5 km, never seen in training)
+### Tile 616591 (17TPF616591, 1.5 km, never seen in training)
 
 | | Drawn | Recall | Recall at IoU 0.5 | Precision (lower bound) | Ground flagged |
 |---|---|---|---|---|---|
 | Pits | 62 | **98%** (61 of 62) | 94% | at least 52% | 0.14% |
 | Pads | 86 | **88%** (76 of 86) | 67% | at least 54% | 11% |
 
-Source: `data/613590/results/tile616591/summary_tile616591.json` (mean of the five fold models, thresholds frozen from Area A). Tile B is one small tile and its drawn set may favour obvious features, so treat it as a transfer check, not a guarantee.
+Source: `data/613590/results/tile616591/summary_tile616591.json` (mean of the five fold models, thresholds frozen from Block 619593). Tile 616591 is one small tile and its drawn set may favour obvious features, so treat it as a transfer check, not a guarantee.
 
 ### What these mean
 - Recall is high and stable. The weak number is precision, and it never exceeds about 0.65 at any threshold.
@@ -63,9 +63,9 @@ History note: until 2026-07-27 this README quoted precision of 3–6%. That was 
 
 | Poster and talk | Repo | Meaning |
 |---|---|---|
-| Area A | `9t` | 4.5 km block, x 619,500–624,000, y 4,593,000–4,597,500 (EPSG:6346). Training, validation, cross-validation |
-| Tile B | `tile616591` inside `data/613590/results/` | 1.5 km tile, x 616,500–618,000, y 4,591,500–4,593,000. Unseen in training |
-| (parent block of Tile B) | `613590` | 4.5 km block west of Area A; out-of-domain tests |
+| Block 619593 | `9t` | 4.5 km block, x 619,500–624,000, y 4,593,000–4,597,500 (EPSG:6346). Training, validation, cross-validation |
+| Tile 616591 | `tile616591` inside `data/613590/results/` | 1.5 km tile, x 616,500–618,000, y 4,591,500–4,593,000. Unseen in training |
+| (parent block of Tile 616591) | `613590` | 4.5 km block west of Block 619593; out-of-domain tests |
 
 ## 4. Pipeline
 
@@ -133,7 +133,7 @@ Question: at known sites, does NISAR show a repeatable marker tied to a well pad
 
 ## 8. Deliverables
 
-- **AGU poster, 44 × 44 in:** `agu_poster/agu_poster_filled_44in.pptx` and `.pdf`. Figure 1 is a four-panel Tile B window (NAIP aerial, red relief map, pad probability, pit probability). Rules: Georgia only, no bold, colourblind-safe. Notes: `docs/iterations/agu_poster_filled.md`.
+- **AGU poster, 44 × 44 in:** `agu_poster/agu_poster_filled_44in.pptx` and `.pdf`. Figure 1 is a four-panel Tile 616591 window (NAIP aerial, red relief map, pad probability, pit probability). Rules: Georgia only, no bold, colourblind-safe. Notes: `docs/iterations/agu_poster_filled.md`.
 - **Talk decks:** `docs/presentation/` (versions v2–v18, the 15-minute v20, and v21 in the RemoteSensing_option2 format at `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx`, 45 slides).
 - **Methodology brief and appendix:** `docs/lidar_methodology_brief.md`; `docs/lidar_methodology_appendix.md` (generated, every script and result file).
 - **Tools:** Roads Studio (`Roads Studio.bat`), control UI (`wellsight_ui.bat`).
@@ -162,7 +162,7 @@ Windows 11, Python 3.13 in a repo `.venv`, miniconda GDAL/OGR on PATH. Libraries
 
 ## 12. Limits you should know
 
-1. One 4.5 km training area, one survey, one annotator style. Tile B (62 pits, 86 pads) is the only transfer measure, and only for recall and a lower-bound precision.
+1. One 4.5 km training area, one survey, one annotator style. Tile 616591 (62 pits, 86 pads) is the only transfer measure, and only for recall and a lower-bound precision.
 2. Precision is a lower bound everywhere and invalid where annotation is incomplete (the full 613590 block is about 70% annotated).
 3. Roads are scored at threshold 0.20, on a clean subset of chunks, with no object-level precision.
 4. Deployed cutoffs in `s4_infer/_postfilter_tile_candidates.py` disagree with the cross-validated ones and have not been replaced (an operating-point policy decision is pending).

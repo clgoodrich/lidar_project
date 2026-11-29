@@ -1,5 +1,5 @@
-"""Poster Figure 1 on Tile B (616500,4591500 - 618000,4593000): (a) Planet 2023-04-10 aerial, (b) RRIM, (c) pad probability, (d) pit probability.
-Probabilities are the five-fold-model mean (Tile B unseen in training). 400 m window with the most hand-drawn pads and pits."""
+"""Poster Figure 1 on Tile 616591 (616500,4591500 - 618000,4593000): (a) Planet 2023-04-10 aerial, (b) RRIM, (c) pad probability, (d) pit probability.
+Probabilities are the five-fold-model mean (Tile 616591 unseen in training). 400 m window with the most hand-drawn pads and pits."""
 import geopandas as gpd, rasterio, numpy as np, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt

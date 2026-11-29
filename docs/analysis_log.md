@@ -18,6 +18,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-11-29 (later) - Poster and talk renamed: Block 619593 and Tile 616591
+
+"Area A" and "Tile B" were relative names. They now read **Block 619593** (repo `9t`; nine 1.5 km tiles, 17TPF619593 to 17TPF622596, x 619,500-624,000, y 4,593,000-4,597,500) and **Tile 616591** (17TPF616591, one tile inside the 613590 block, x 616,500-618,000, y 4,591,500-4,593,000, 1.5 km west of the block). Changed in the poster builder, three figure scripts, the three v21 deck scripts, README and the full readout; poster, v21 deck and figures re-rendered. Both 9t and 613590 are nine-tile blocks. Older iteration docs and log entries keep the old names (append-only). Poster heading "Testing Area" is now "Testing Tile". Results text trimmed to fit.
+
 ## 2026-11-29 — NISAR 9t deck: slide 2 matches the write-up's Previous Work
 
 - Deck https://claude.ai/artifact/6eM6yqY4S2TejLbTEFc68F version 46, slide 2: U-Net detectors 90% pits / 77% pads at 10 FP/km2 (LEADERBOARD 2026-09-23), footer and notes add 506 / 650 hand-drawn on 9t and DEP points 25% inside a pad, median 36 m.

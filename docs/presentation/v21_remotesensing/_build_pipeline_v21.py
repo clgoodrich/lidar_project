@@ -166,7 +166,7 @@ def main() -> int:
             "5-fold cross-validation\n40 epochs",
             "one model each:\npit, pad,\nroad, drainage",
             "probability raster per class\n→ threshold sweep\n→ candidate polygons",
-            "QA: centroid precision,\nrim containment,\nTile B never trained on",
+            "QA: centroid precision,\nrim containment,\nTile 616591 never trained on",
         ]),
     ]
     # The derivative list, the annotation-layer list, the in-figure title and

@@ -53,8 +53,8 @@ Leaf-off airborne lidar sees the bare ground under the trees. We turn the ground
 ### 1.3 The central question and its honest form
 "How well does a small U-Net find pits, pads and roads in leaf-off lidar, on ground it has never seen?"
 Two tests answer it:
-- **Spatial cross-validation** on Area A (block-wise, so a jittered patch of one well cannot leak into a held-out block).
-- **Transfer** to a separate tile (Tile B) the models never trained on.
+- **Spatial cross-validation** on Block 619593 (block-wise, so a jittered patch of one well cannot leak into a held-out block).
+- **Transfer** to a separate tile (Tile 616591) the models never trained on.
 
 ### 1.4 What the project does not claim
 - No field visits. Detections are candidates.
@@ -77,9 +77,9 @@ This is the single biggest source of confusion in the records. The same ground h
 
 | Poster / talk name | Repo name | What it is | Bounds (EPSG:6346) | Role |
 |---|---|---|---|---|
-| **Area A** | `9t` | 4.5 × 4.5 km block, Venango County, PA. Nine 1.5 km lidar tiles, block code 17TPF619593 | x 619,500–624,000, y 4,593,000–4,597,500 | training, validation, cross-validation, every headline number |
-| (parent of Tile B) | `613590` | 4.5 × 4.5 km block west of Area A. Eight source tiles | x 613,500–618,000, y 4,590,000–4,594,500 | out-of-domain tests; no overlap with Area A |
-| **Tile B** | `tile616591` (inside `data/613590/results/tile616591/`), LAZ tile 17TPF616591 | 1.5 km tile inside the 613590 block, 1.5 km west of Area A | x 616,500–618,000, y 4,591,500–4,593,000 | the transfer test on the poster and talk: unseen in training, annotated for pits and pads (2026-11-27) |
+| **Block 619593** | `9t` | 4.5 × 4.5 km block, Venango County, PA. Nine 1.5 km lidar tiles, tiles 17TPF619593 to 17TPF622596 (block named by its southwest tile) | x 619,500–624,000, y 4,593,000–4,597,500 | training, validation, cross-validation, every headline number |
+| (parent of Tile 616591) | `613590` | 4.5 × 4.5 km block west of Block 619593. Eight source tiles | x 613,500–618,000, y 4,590,000–4,594,500 | out-of-domain tests; no overlap with Block 619593 |
+| **Tile 616591** | `tile616591` (inside `data/613590/results/tile616591/`), LAZ tile 17TPF616591 | 1.5 km tile inside the 613590 block, 1.5 km west of Block 619593 | x 616,500–618,000, y 4,591,500–4,593,000 | the transfer test on the poster and talk: unseen in training, annotated for pits and pads (2026-11-27) |
 
 Other vocabulary:
 - **IoU** (intersection over union): overlap of a predicted shape with a hand-drawn one. A detection "matches" when IoU ≥ 0.3 (headline) or ≥ 0.5 (strict).
@@ -114,8 +114,8 @@ Other vocabulary:
 | 2026-09-23 | Threshold-free ranked-list analysis (AP, FROC, calibration) and operating-point policy sweep. |
 | 2026-10 | NISAR work built out; pumpjack-in-lidar pilot (negative); NISAR review fixes. |
 | 2026-11-04 to 06 | Expansion programme planned, reviewed adversarially, then scaffolded (21 frameworks, 38 test files, 238 synthetic tests). Several association results **withdrawn** after an input bug was found. |
-| 2026-11-08 to 11-28 | AGU poster built and iterated (44 × 44 in). Four-panel hero figure with NAIP aerial. Tile B annotated and scored. NISAR 9t write-up, three-page report, and talk deck through two outside reviews. |
-| 2026-11-28 | Talk v21 built in the RemoteSensing_option2 format (45 slides) with Tile B numbers. |
+| 2026-11-08 to 11-28 | AGU poster built and iterated (44 × 44 in). Four-panel hero figure with NAIP aerial. Tile 616591 annotated and scored. NISAR 9t write-up, three-page report, and talk deck through two outside reviews. |
+| 2026-11-28 | Talk v21 built in the RemoteSensing_option2 format (45 slides) with Tile 616591 numbers. |
 | 2026-11-29 | This readout. |
 
 ---
@@ -153,7 +153,7 @@ Other lidar held but not used in any headline number:
 | Dataset | Where | Notes |
 |---|---|---|
 | PA DEP orphan list, release 2022-05-09 | `data/_source/reference/legacy_data/US_Documented_Orphan_Wells.csv` (named national, but PA-only per project memory) | 84 rows in the original 1.5 km tile; `Status == Orphan`; EPSG:4326 |
-| PA DEP oil and gas locations, export 2026-04 | `data/_source/reference/dep_wells/venango_wells_all.gpkg` | 20,108 Venango rows; 1,068 inside Area A (171 orphan/abandoned, 271 plugged, 616 active) |
+| PA DEP oil and gas locations, export 2026-04 | `data/_source/reference/dep_wells/venango_wells_all.gpkg` | 20,108 Venango rows; 1,068 inside Block 619593 (171 orphan/abandoned, 271 plugged, 616 active) |
 | `wells_in_tile.gpkg`, `dep_wells_snapped_9tile.gpkg` | same folder | 107 rows each; the snapped file carries distance to the nearest annotated pit |
 | Other states | `data/_source/reference/wells_{il_isgs,ks_kgs,ky_kgs,ny_dec,oh_odnr,ok_occ,wv_dep}`, `wells_us_orphan_2022`, `wells_us_orphan_2026` | downloaded 2026-11-04; ledger `data/_source/_download_ledger.csv` (folder, file, MB, rows, access date, SHA, path) |
 | Texas RRC orphan layer | confirmed Permian orphans (ArcGIS layer 2) | parked with the Permian work |
@@ -191,19 +191,19 @@ DEP coordinates are documentary, not survey grade. 92% of Venango orphan-list we
 ### 5.1 Annotations (the ground truth)
 File: `qgis/annotations/annotations_proj.gpkg` (EPSG:6346) plus shapefiles beside it. Hand-drawn in QGIS by the project owner on terrain renders, **without the DEP records visible**.
 
-| Layer | Geometry | Total | Area A | 613590 block | Notes |
+| Layer | Geometry | Total | Block 619593 | 613590 block | Notes |
 |---|---|---|---|---|---|
-| `pit_inside` | MultiPolygon | 712 | 503 | 153 | pit floor; Tile B holds 62 of the 153 |
+| `pit_inside` | MultiPolygon | 712 | 503 | 153 | pit floor; Tile 616591 holds 62 of the 153 |
 | `pit_outside` | Polygon | 723 | 506 | 36 | pit rim outline |
 | `pit_wall` | MultiPolygon | 586 | 503 | 36 | rim ring (outside minus inside); class 2 in the pit label raster |
-| `plat` | MultiPolygon | 995 | 650 | 0 | pad. A newer `pad.shp` (saved 2026-10-28, then 2026-11-27) holds 1,085 rows including pads in 613590/Tile B (Tile B: 86) and 90 pads not in `plat`; **not yet exported to the gpkg or scored on the full set** |
+| `plat` | MultiPolygon | 995 | 650 | 0 | pad. A newer `pad.shp` (saved 2026-10-28, then 2026-11-27) holds 1,085 rows including pads in 613590/Tile 616591 (Tile 616591: 86) and 90 pads not in `plat`; **not yet exported to the gpkg or scored on the full set** |
 | `roads` | LineString | 3,690 | 1,358 | 1,490 | `src` column: `613590_review_r2` (138.23 km, a previous model's output vetted by hand) and `613590_added_r2` (48.87 km, drawn from scratch) |
 | `not_roads` | LineString | 112 | 61 | 0 | decoys |
-| `drainage` | LineString | 1,791 | 1,791 | 0 | Area A only; extracted from the DEM then hand-reviewed |
+| `drainage` | LineString | 1,791 | 1,791 | 0 | Block 619593 only; extracted from the DEM then hand-reviewed |
 
-Annotation history: ann426 → ann527 → ann712 (the 2026-09-04 split reassignment). Only `ann712` numbers are current. Area A is annotated over 99% of the tile. The 613590 block is annotated over only about 70% of its extent (36 rims against 153 floors; largest blank region 63%), which is why precision is not computable on the full 613590 block and why Tile B was annotated fully for pits and pads on 2026-11-27.
+Annotation history: ann426 → ann527 → ann712 (the 2026-09-04 split reassignment). Only `ann712` numbers are current. Block 619593 is annotated over 99% of the tile. The 613590 block is annotated over only about 70% of its extent (36 rims against 153 floors; largest blank region 63%), which is why precision is not computable on the full 613590 block and why Tile 616591 was annotated fully for pits and pads on 2026-11-27.
 
-Counts you will see on the poster: "712 pits and 995 pads" is the total over all areas. The scored counts in Area A are **503 pits and 650 pads**.
+Counts you will see on the poster: "712 pits and 995 pads" is the total over all areas. The scored counts in Block 619593 are **503 pits and 650 pads**.
 
 ### 5.2 Terrain derivatives (per area, 0.5 m, 9,000 × 9,000 px per 4.5 km block)
 
@@ -233,7 +233,7 @@ Extra channels tried for roads and not in the stack: slope residual, Frangi/Sato
 - Pit labels `labels_pit_9t_05.tif` (uint8): 0 background, 1 floor, 2 wall, 255 nodata. Walls burned first, floors over them.
 - Pad labels `labels_pad_9t_05.tif`: 0/1.
 - Road labels 1 m: 0 background, 1 road, 2 drainage (the original 1 m stack was lost 2026-08-12; the rebuild is not byte-identical).
-- **Blocks:** a 12 × 12 grid of 375 m blocks over Area A (144 blocks; 115 contain pits, 129 contain pads).
+- **Blocks:** a 12 × 12 grid of 375 m blocks over Block 619593 (144 blocks; 115 contain pits, 129 contain pads).
 - **Folds:** block-wise, never by well, balanced on feature count with greedy deficit assignment, `CV_SEED = 20260727`.
   - Pit folds (blocks/pits): 25/103, 26/100, 20/99, 23/100, 21/101 = 503.
   - Pad folds (blocks/pads): 24/130, 27/129, 26/129, 27/132, 25/130 = 650.
@@ -302,7 +302,7 @@ LAZ tiles
 | Road | background, road, drainage | 256 px at 1 m | roads chunked ~40 m, each chunk a patch centre | 0.10, 0.72, 0.25 |
 
 - **Inference:** sliding window over the tile (pit patch 256 overlap 64; pad patch 384 overlap 96), softmax probability for the class of interest, threshold, polygonise (rasterio shapes), drop blobs under 4 m². `_dl.predict_array` adds a Hann-weighted window on an in-memory array (used for poster figures); `predict_full_tile` is unchanged, so no earlier raster moved. Seams remain only where adjacent blocks belong to different folds.
-- **Tile B inference:** the mean of the five fold models' class-1 probability, thresholds frozen from Area A's out-of-fold work (script `notebooks/wellsight_v2/s5_eval/_tile616591_model_613590.py`; output `data/613590/results/tile616591/summary_tile616591.json`).
+- **Tile 616591 inference:** the mean of the five fold models' class-1 probability, thresholds frozen from Block 619593's out-of-fold work (script `notebooks/wellsight_v2/s5_eval/_tile616591_model_613590.py`; output `data/613590/results/tile616591/summary_tile616591.json`).
 
 ### 6.3 Evaluation protocol
 - **Match:** greedy 1:1 by score, predicted polygon against annotated polygon, IoU ≥ 0.3 (selection and headline), ≥ 0.5 (strict). Pit match: predicted floor vs `pit_inside`. Pad match: predicted pad vs `plat`.
@@ -311,7 +311,7 @@ LAZ tiles
 - **Containment** (pits): predicted floor centroid inside the annotated rim. **Locate** (pads): an annotated pad contains a predicted centroid.
 - **Threshold-free:** candidates are blobs at a recall-driven proposal cutoff (0.35 for pits), ranked by score, fitted leave-one-fold-out. Average precision (AP) is the area under the held-out precision-recall curve (VOC envelope). 2,000 block bootstraps (resample 375 m blocks within a fold) give the 95% intervals. FROC gives recall against false positives per km². Calibration is measured by expected calibration error.
 - **Roads:** line-level. `recall_clean` is recall on 40 m chunks whose entire parent road was held out (735 of 1,220 chunks, 221 of 344 parent roads, 43.07 km) at threshold 0.20. About 39.8% of all held-out chunks share a parent road with training chunks, so the clean subset is a workaround, not a fix. Out-of-domain road scoring uses Wiedemann et al. 1998 completeness, correctness and quality with a 5 m buffer.
-- **Ground flagged:** the share of scored ground above the cutoff, computed from out-of-fold rasters over 1,547 ha of Area A's 2,025 ha that carry both pit and pad out-of-fold coverage.
+- **Ground flagged:** the share of scored ground above the cutoff, computed from out-of-fold rasters over 1,547 ha of Block 619593's 2,025 ha that carry both pit and pad out-of-fold coverage.
 
 ### 6.4 The review and correction loop
 `s6_review/` builds review packages (road, pit, drainage). The owner corrects in QGIS; the diff comes back as new labels and as **hard negatives** (rejected detections become negative examples). Used for road active learning on 613590. A blinded multi-class confuser review (hearths, quarries, mine features, road cuts, hydrology, buildings; `docs/iterations/confuser_codebook.md`) is designed but not run. Budget: about 2 hours per 20 candidates per reviewer.
@@ -354,7 +354,7 @@ Python 3.13 in a repo `.venv`, miniconda GDAL/OGR on PATH. Libraries: rasterio, 
 
 ## 8. Results (current)
 
-All Area A numbers are block-wise 5-fold cross-validation on `ann712`, IoU 0.3 and the F2 cutoff unless stated.
+All Block 619593 numbers are block-wise 5-fold cross-validation on `ann712`, IoU 0.3 and the F2 cutoff unless stated.
 
 ### 8.1 Headline table (poster Table 1)
 
@@ -390,24 +390,24 @@ SMRF versus vendor ground: no difference at IoU 0.3; at IoU 0.5 SMRF is 0.143 lo
 
 Calibration: raw blob expected calibration error is 0.17–0.20; after a leave-one-fold-out Platt fit it is 0.03–0.04. Isotonic had worse log loss on every model.
 
-### 8.3 Tile B: the unseen-tile test (poster and talk v21)
-Source: `data/613590/results/tile616591/summary_tile616591.json`. Annotated 2026-11-27 from `qgis/annotations/{pad,pit_inside}.shp`. Ensemble of five fold models, thresholds frozen from Area A.
+### 8.3 Tile 616591: the unseen-tile test (poster and talk v21)
+Source: `data/613590/results/tile616591/summary_tile616591.json`. Annotated 2026-11-27 from `qgis/annotations/{pad,pit_inside}.shp`. Ensemble of five fold models, thresholds frozen from Block 619593.
 
 | | Drawn | Predicted | Recall @0.3 | Recall @0.5 | Precision (lower bound) | Cutoff | Mean of five folds (sd) |
 |---|---|---|---|---|---|---|---|
 | Pits | 62 | 118 | **98%** (61 of 62) | 94% | at least 52% | 0.41 | 0.961 (0.022) |
 | Pads | 86 | 142 | **88%** (76 of 86) | 67% | at least 54% | 0.54 | 0.863 (0.014) |
 
-Ground flagged on Tile B: 0.14% pits, 11% pads. Before Tile B, pit transfer to the whole 613590 block was scored from the older single-annotation set: recall 0.911 (sd 0.045) on 153 drawn floors under F2 (0.792, sd 0.100, under F1), against 0.928 on Area A, containment 0.906. That figure is still in `lidar_methodology_brief.md` and in older notes; the poster and talk now use Tile B.
+Ground flagged on Tile 616591: 0.14% pits, 11% pads. Before Tile 616591, pit transfer to the whole 613590 block was scored from the older single-annotation set: recall 0.911 (sd 0.045) on 153 drawn floors under F2 (0.792, sd 0.100, under F1), against 0.928 on Block 619593, containment 0.906. That figure is still in `lidar_methodology_brief.md` and in older notes; the poster and talk now use Tile 616591.
 
-Caveats for Tile B: it is one 1.5 km tile; the drawn set may be biased toward obvious pits (which would flatter recall); both numbers are recall-and-lower-bound-precision only.
+Caveats for Tile 616591: it is one 1.5 km tile; the drawn set may be biased toward obvious pits (which would flatter recall); both numbers are recall-and-lower-bound-precision only.
 
 ### 8.4 Roads
-- Area A: `road_unet_1m_recall` pixel IoU 0.581, line average precision 0.999, mean P(road) 0.778 on road and 0.004 on drainage. `recall_clean` 0.982 at threshold 0.20 (735 chunks).
+- Block 619593: `road_unet_1m_recall` pixel IoU 0.581, line average precision 0.999, mean P(road) 0.778 on road and 0.004 on drainage. `recall_clean` 0.982 at threshold 0.20 (735 chunks).
 - Chunk leakage on the full held-out set is 39.8% (measured cost about 1.5 recall points).
 - Out of domain, 613590 "added" subset (48.87 km drawn from scratch where an earlier model missed): non-trained models reach completeness 0.69–0.82 and quality 0.58–0.69; the best untrained `sweep_orient` quality is 0.686. Correctness is a lower bound. The `review_r2` subset (138.23 km) is a previous model's own output vetted by hand and cannot rank anything.
-- The poster's Table 1 footnote (an earlier draft) quoted roads on the 613590 block at completeness 0.76 and correctness 0.83 at probability 0.50, from the older single-split model. Tile B has no road labels.
-- What worked: raising road focal alpha 0.60 → 0.72 on clean Area A data. What did not: multi-block training across six outside blocks (191 km of drawn road) overfit and was under-confident (mean P(road) 0.508), diluting the trusted dense core.
+- The poster's Table 1 footnote (an earlier draft) quoted roads on the 613590 block at completeness 0.76 and correctness 0.83 at probability 0.50, from the older single-split model. Tile 616591 has no road labels.
+- What worked: raising road focal alpha 0.60 → 0.72 on clean Block 619593 data. What did not: multi-block training across six outside blocks (191 km of drawn road) overfit and was under-confident (mean P(road) 0.508), diluting the trusted dense core.
 - Road sweep of July 2026 (clDice, boundary loss, alpha, orientation head, 0.5 m, linear-feature channels): two poles, connectivity versus precision, no runaway winner. Label recovery (+19 km of faint road) gained more than any architecture change.
 
 ### 8.5 Does the network matter? (2026-09-19)
@@ -444,7 +444,7 @@ Each study below has a write-up in `docs/iterations/` (name in brackets). Outcom
 
 ### 9.1 Ground classification and the 18-degree scan-angle cut (2026-09-18)
 - **Finding** [`nonground_classification_and_scan_angle_cut.md`]: 43.7% of all returns sit in class 1 (unassigned). The vendor's ground class stops at 18 degrees off nadir. About 1 M returns per tile that measure 0.065 to 0.067 m RMSE against neighbouring flight lines (inside the USGS QL2 bar of 0.10 m) are left out. The McKean acquisition does not apply this cut, so it is not a standard. Fixing it is a reprocessing job, not a flag.
-- **Recovered ground maps** [`recovered_ground_maps_9t.md`]: over Area A, 13.79% of 0.5 m cells the laser reached have no ground return as delivered, 8.24% with the discarded points added (2,857,002 cells closed, 13,746,698 points added). A 300 m section at bearing 010 degrees has 32% of its length without ground as delivered and 2% after. The loss runs in three hard vertical stripes across the whole 4.5 km (swath edges, a processing rule), plus diffuse speckle under dense canopy (real occlusion no method can invent).
+- **Recovered ground maps** [`recovered_ground_maps_9t.md`]: over Block 619593, 13.79% of 0.5 m cells the laser reached have no ground return as delivered, 8.24% with the discarded points added (2,857,002 cells closed, 13,746,698 points added). A 300 m section at bearing 010 degrees has 32% of its length without ground as delivered and 2% after. The loss runs in three hard vertical stripes across the whole 4.5 km (swath edges, a processing rule), plus diffuse speckle under dense canopy (real occlusion no method can invent).
 - **SMRF re-classification** [`smrf_ground_reclassification.md`]: running our own Simple Morphological Filter with no angle rule on two tiles (616591, 621594) recovered 1,451,879 and 1,615,359 points (class 1 to ground), 73% and 75.5% of them beyond 18 degrees, median height above ground 0.005 m; only 480 and 1,131 points were dropped; per-point agreement with the vendor 84.7% and 82.0%.
 - **Does it help detection?** [`smrf_ground_retrain_pit_cv5.md`] No. Pit CV5 retrained on SMRF ground, paired by fold: F1 recall +0.032 (3 of 5 folds better, t +0.83); F2 recall -0.014 (1 of 5, t -1.19); F2 recall at IoU 0.5 -0.082 (t -1.91). No |t| reaches 2 and the two objectives disagree in sign: a null, with SMRF slightly worse at IoU 0.5. Only 26.8% of 1 m void cells are wide-angle-only; 68.1% hold near-nadir returns and still have no ground because canopy occluded it. **Decision recorded: do not reprocess the remaining 175 map squares.**
 - **Vendor bridging over pits** [`ground_reclassification_pit_depth.md`]: closed. Ground density inside pit floors is 92% of the ring (2.695 vs 2.926 per m2); zero of 216 pit floors contain no class-2 points (median floor holds 84, sparsest 5). The TIN is sitting on real ground inside every pit, not spanning over it.
@@ -463,7 +463,7 @@ See section 8.5. Short answer: for pits no (0.561 vs 0.559 IoU for a 3.4x larger
 [`linear_feature_channels.md`] Visual QC on a 500 m crop: the Savitzky-Golay quadratic residual is the clear winner (the plain local-relief mean residual is contaminated by hillslope curvature, which is the real reason it underperforms on road treads, not slope); `frangi_lrm` and `rough_aniso` also light up roads; `ridge_sato` is strong but shows a cross-hatch scan-pattern artefact; black top-hat traces roads cleanly; `sllac_len` and `curv_doublet` are weak. None of these entered the 7-channel stack.
 
 ### 9.6 Drainage model (2026-06)
-[`drainage_unet_1m.md`] Flipping the road model's focal weights yields a drainage detector: Area A held-out best validation IoU 0.811, test pixel IoU 0.532, average precision for drainage against road 0.990, mean P(drain) 0.696 on drainage and 0.0016 on road. The lower IoU is because drainage lines are narrow, not because of confusion with roads.
+[`drainage_unet_1m.md`] Flipping the road model's focal weights yields a drainage detector: Block 619593 held-out best validation IoU 0.811, test pixel IoU 0.532, average precision for drainage against road 0.990, mean P(drain) 0.696 on drainage and 0.0016 on road. The lower IoU is because drainage lines are narrow, not because of confusion with roads.
 
 ### 9.7 Morphology bins and dating (2026-07)
 - **Well age** [`well_age_morphology.md`]: 92% of Venango orphan-list wells carry the 1800 sentinel date, so can pad or pit shape recover an era? In the annotated area 1,118 wells have real dates and 46 are sentinel; none predates 1956 (when PA permitting began). Within the dated range morphology carries a real but weak era signal (n = 615 pad-matched wells; Spearman against spud year: perimeter -0.273, wells on pad -0.258, compactness +0.232, area -0.203, elongation not significant). Newer wells sit on smaller, rounder, less shared pads. It cannot date the undated orphans, because none are in the calibration range.
@@ -546,16 +546,16 @@ Poster rules (all enforced): Georgia only, no bold, no colour variation in body 
 
 Current state:
 - Takeaway line: airborne lidar finds 93% of well pits under forest canopy while flagging 0.13% of the ground.
-- **Figure 1 (hero):** four panels of one 400 m window of **Tile B** (unseen in training; window chosen as the one with the most hand-drawn pads and pits): (a) NAIP aerial 2022-06-19, (b) RRIM, (c) pad probability with drawn pads (yellow dashed), (d) pit probability with drawn pits (blue). Probabilities are the mean of the five fold models. Builder `agu_poster/_fig_hero_tileB_naip.py`, output `agu_poster/figures/poster_hero_tileB_naip.png`. NAIP replaced the Planet image on 2026-11-28 at the user's preference. (The 2026-11-27 first version of Figure 1 used an Area A window with out-of-fold probabilities; that builder is `poster_hero4_9t.png` and is no longer placed.)
-- **Figure 2:** PA documented-well locator (`poster_pa_wells_locator.png`). **Figure 3:** hand labels on RRIM, pit 60 m, pad 180 m, road 180 m (`poster_signs_gallery_9t.png`). **Figure 4:** northern 750 m of Tile B with predictions (`poster_pred_tile616591.png`). **Figure 5:** CV block grid (`poster_cv_folds_pit_9t.png`). **Figure 6:** error strip, found / missed / unlabelled pit, three 50 m windows from a held-out Area A block (`poster_errors_9t.png`).
+- **Figure 1 (hero):** four panels of one 400 m window of **Tile 616591** (unseen in training; window chosen as the one with the most hand-drawn pads and pits): (a) NAIP aerial 2022-06-19, (b) RRIM, (c) pad probability with drawn pads (yellow dashed), (d) pit probability with drawn pits (blue). Probabilities are the mean of the five fold models. Builder `agu_poster/_fig_hero_tileB_naip.py`, output `agu_poster/figures/poster_hero_tileB_naip.png`. NAIP replaced the Planet image on 2026-11-28 at the user's preference. (The 2026-11-27 first version of Figure 1 used an Block 619593 window with out-of-fold probabilities; that builder is `poster_hero4_9t.png` and is no longer placed.)
+- **Figure 2:** PA documented-well locator (`poster_pa_wells_locator.png`). **Figure 3:** hand labels on RRIM, pit 60 m, pad 180 m, road 180 m (`poster_signs_gallery_9t.png`). **Figure 4:** northern 750 m of Tile 616591 with predictions (`poster_pred_tile616591.png`). **Figure 5:** CV block grid (`poster_cv_folds_pit_9t.png`). **Figure 6:** error strip, found / missed / unlabelled pit, three 50 m windows from a held-out Block 619593 block (`poster_errors_9t.png`).
 - Overlay colours on the red RRIM: pits blue #1A3CFF, pads yellow #FFE000, roads white.
 - Body text about 600 words; Methods is a spec table plus short text.
 
 ### 12.2 Talks
 - Series of decks `docs/presentation/WellSight_Presentation v2 … v18.pptx`, notes PDF, and builder scripts per version.
-- v20 15-minute deck: `docs/presentation/v20_15min/WellSight_Presentation v20 15min.pptx` (commit d6dca5c); `docs/iterations/talk_15min_v20.md`. **Not checked against Tile B numbers.**
+- v20 15-minute deck: `docs/presentation/v20_15min/WellSight_Presentation v20 15min.pptx` (commit d6dca5c); `docs/iterations/talk_15min_v20.md`. **Not checked against Tile 616591 numbers.**
 - `WellSight_Presentation - shortened.pptx` (46 slides).
-- **v21** (2026-11-28): `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx`, 45 slides, 71 MB, in the user's RemoteSensing_option2 format (white slide, red band, UH logo, Calibri). Tile B replaces 613590; Area A replaces "9t"; lidar facts updated (leaf-off Nov 2019–Mar 2020, 2.7 ground points/m², 0.5 m, seven layers); pipeline and Tile B figures rebuilt. Dropped: roads/drainage test-tile slides, the template's slide 3 (merged), the shortened title slide. **Not regenerated:** baked figures (study-area map, annotation maps, split and network diagrams, NISAR slide); references and appendix tables only lightly edited. Notes: `docs/iterations/talk_v21_remotesensing.md`. Commit 94ee71e is local and not pushed.
+- **v21** (2026-11-28): `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx`, 45 slides, 71 MB, in the user's RemoteSensing_option2 format (white slide, red band, UH logo, Calibri). Tile 616591 replaces 613590; Block 619593 replaces "9t"; lidar facts updated (leaf-off Nov 2019–Mar 2020, 2.7 ground points/m², 0.5 m, seven layers); pipeline and Tile 616591 figures rebuilt. Dropped: roads/drainage test-tile slides, the template's slide 3 (merged), the shortened title slide. **Not regenerated:** baked figures (study-area map, annotation maps, split and network diagrams, NISAR slide); references and appendix tables only lightly edited. Notes: `docs/iterations/talk_v21_remotesensing.md`. Commit 94ee71e is local and not pushed.
 - NISAR 12-slide checkpoint deck (claude.ai artifact) and a Sept four-slide deck.
 
 ### 12.3 Written
@@ -616,13 +616,13 @@ Current branch `reorg/phase4`; main branch `main`. The working tree carries many
 | 2026-11-27 | LEADERBOARD 0.21% flagged vs poster 0.13% | Different evaluations (127 rims thr 0.20 vs 503 rims F2); must not be paired |
 | 2026-11-28 | Planet satellite image in Figure 1 | Replaced by NAIP June 2022; credits and CITATIONS updated |
 | 2026-11-28 | NISAR write-up look-direction sentence backwards; 2.3 dB mis-described | Corrected after outside review |
-| 2026-11-28 | Talk v21 first build overflowed the band, small Tile B figure, blue subtitles, tiny pipeline text | Rescaled per slide; recoloured; figure widened |
+| 2026-11-28 | Talk v21 first build overflowed the band, small Tile 616591 figure, blue subtitles, tiny pipeline text | Rescaled per slide; recoloured; figure widened |
 
 ---
 
 ## 15. Limits, caveats and things not established
 
-1. **One tile, one survey, one annotator style.** Cross-validation measures stability. Only Tile B (62 pits, 86 pads) measures transfer, and only for recall and a lower-bound precision. The drawn set on Tile B may favour obvious features.
+1. **One tile, one survey, one annotator style.** Cross-validation measures stability. Only Tile 616591 (62 pits, 86 pads) measures transfer, and only for recall and a lower-bound precision. The drawn set on Tile 616591 may favour obvious features.
 2. **Precision is a lower bound everywhere** and is invalid where annotation is incomplete (613590 block). The unmatched count is emitted as `n_unmatched_pred_NOT_FALSE_POSITIVES`. Phase 5 (blind, score-stratified review of detections) is the biggest bias fix and has not been done.
 3. **Roads:** threshold 0.20, clean-subset recall, no precision, 39.8% chunk leakage on the full set.
 4. **Shared normalisation statistics** leak 14 global numbers into each fold (negligible, not zero).
@@ -643,13 +643,13 @@ Current branch `reorg/phase4`; main branch `main`. The working tree carries many
 - Co-authors, funding text, QR target.
 - Credit for Figure 2's base map provider.
 - Verify the Gorantla and Sams citation years.
-- Figures 3 (labels gallery) and 6 (error strip) still come from Area A; move them to Tile B if the poster should show only unseen ground.
+- Figures 3 (labels gallery) and 6 (error strip) still come from Block 619593; move them to Tile 616591 if the poster should show only unseen ground.
 - Run the colourblind all-pairs validator on the overlays.
 - Consider exporting the newer `pad.shp` (1,085 pads) and scoring pads on the full set.
 
 ### 16.2 Talk
-- Check v20 15-minute deck against Tile B numbers.
-- Regenerate baked figures in v21 (study-area map, annotation maps, split/network diagrams, NISAR slide); enlarge the pipeline and Tile B figures; trim the 71 MB file size.
+- Check v20 15-minute deck against Tile 616591 numbers.
+- Regenerate baked figures in v21 (study-area map, annotation maps, split/network diagrams, NISAR slide); enlarge the pipeline and Tile 616591 figures; trim the 71 MB file size.
 - Push the local commits (983112e, 94ee71e) once you say so.
 
 ### 16.3 Science (from `docs/iterations/BACKLOG.md`, 705 lines; the main live items)
@@ -697,7 +697,7 @@ python notebooks/wellsight_v2/s3_train/_pad_unet_cv5.py
 # 4. threshold-free ranking, calibration, operating-point sweep
 python notebooks/wellsight_v2/s5_eval/_cv5_pr_calibration_pit_pad_9t.py
 python notebooks/wellsight_v2/s5_eval/_operating_point_policy_sweep_pit_pad_9t.py
-# 5. Tile B ensemble
+# 5. Tile 616591 ensemble
 python notebooks/wellsight_v2/s5_eval/_tile616591_model_613590.py
 # 6. poster
 python agu_poster/_make_poster_locator.py
@@ -717,10 +717,10 @@ The full run order is in `docs/lidar_methodology_appendix.md` section 8; check a
 - **README.md, ROADMAP.md, methodology.md and development_history.md were brought current or bannered on 2026-11-29.** The README is rewritten; the other three carry a STATUS banner pointing here. They described, respectively, the pre-correction precision of 3–6%, the 2026-07-06 plan, and the 2026-04–06 template-matching pipeline.
 - **LEADERBOARD** has banners and many STALE rows; only the ann712 CV5 sections are current.
 - **Ground-point density:** 2.62 (header inspection) vs 2.7 (later measurement) vs the old "about 4" (that is all returns, 4.32).
-- **Tile naming:** poster and talk say Area A and Tile B; repo paths still say `9t` and `613590`, and Tile B's results live inside `data/613590/results/tile616591/`.
-- **Transfer figure:** the brief and some notes quote 91% pit recall on 613590 (153 floors, older annotation); the poster and talk now quote 98% on Tile B (62 floors).
-- **Older notes describe an earlier Figure 1** (Area A window, `poster_hero4_9t.png`, out-of-fold probabilities). The placed Figure 1 is now Tile B.
-- **Poster text "712 pits and 995 pads"** is the all-area total; scored Area A counts are 503 and 650.
+- **Tile naming (changed 2026-11-29):** the poster, talk, README and readout say Block 619593 (repo `9t`, nine tiles) and Tile 616591 (one tile inside the 613590 block, results in `data/613590/results/tile616591/`). Repo paths and older iteration docs still say `9t`, `613590`, Area A and Tile B.
+- **Transfer figure:** the brief and some notes quote 91% pit recall on 613590 (153 floors, older annotation); the poster and talk now quote 98% on Tile 616591 (62 floors).
+- **Older notes describe an earlier Figure 1** (Block 619593 window, `poster_hero4_9t.png`, out-of-fold probabilities). The placed Figure 1 is now Tile 616591.
+- **Poster text "712 pits and 995 pads"** is the all-area total; scored Block 619593 counts are 503 and 650.
 - **Duplicate/odd filenames** at the repo root (`Tab 1.md`, `_head.tmp`, `example region.png`, `little_box_thing.jpg`, `image_good_date.jpg`, `RemoteSensing_option2.pptx`, `test_line_cross_section.gpkg`) are untracked or scratch items **[unverified: not checked against git status]**.
 
 ---

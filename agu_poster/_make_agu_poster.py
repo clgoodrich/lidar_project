@@ -74,7 +74,7 @@ FIG_FILES = {
 
 # Numbered captions in reading order. Scale and data source are stated for every map.
 CAPS = {
-    "hero": ("Figure 1.", "One 400 m window of Tile B, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
+    "hero": ("Figure 1.", "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
              "(b) Red relief image map from bare-earth lidar. (c) Pad probability with hand-drawn pads (yellow dashed). "
              "(d) Pit probability with hand-drawn pits (blue), shown from black 0 to white 0.5. Mean of the five fold models. Bar 100 m, north up."),
     "intro": ("Figure 2.", "Documented orphan and abandoned wells (yellow points) in western Pennsylvania, on a "
@@ -82,9 +82,9 @@ CAPS = {
     "signs": ("Figure 3.", "Hand-drawn labels on a red relief image map (Chiba et al. 2008). From left to right: pit (blue), pad (yellow) and road (white). "
               "A pit is a bowl with a raised rim, a pad is the flat work area and a road is the track to it. Panels are 60, 180 and 180 m wide."),
     "valid": ("Figure 5.", "Spatial cross-validation on 375 m blocks. Blue blocks are held out, grey blocks train the model, white blocks are unused."),
-    "transfer": ("Figure 4.", "Northern 750 m of Tile B, unseen in training. (a) Red relief image map with hand-drawn pads (yellow dashed) "
-                 "and pits (blue). (b) Pads and pits predicted by the five fold models at the Area A cutoffs. Bar 250 m."),
-    "errors": ("Figure 6.", "Three 50 m windows from a held-out block of Area A. (a) Found pit. (b) Missed pit. "
+    "transfer": ("Figure 4.", "Northern 750 m of Tile 616591, unseen in training. (a) Red relief image map with hand-drawn pads (yellow dashed) "
+                 "and pits (blue). (b) Pads and pits predicted by the five fold models at the Block 619593 cutoffs. Bar 250 m."),
+    "errors": ("Figure 6.", "Three 50 m windows from held-out ground in Block 619593. (a) Found pit. (b) Missed pit. "
                "(c) Model pit with no hand label, which counts against precision. Blue fill is the model pit, blue outline the hand-drawn pit floor. Bars 10 m."),
 }
 
@@ -103,15 +103,15 @@ SECTIONS = [
     ]),
     ("Data", C1, None, [
         ("fig", "signs", 2.7, "Pit, pad, road on RRIM"),
-        ("text", "USGS 3DEP lidar (Heidemann 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. Area A (4.5 km square, tile block 17TPF619593) holds all training and cross-validation. Tile B (1.5 km, tile 17TPF616591, 1.5 km west of Area A) is used only for testing.|"
+        ("text", "USGS 3DEP lidar (Heidemann 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. Block 619593 (4.5 km square, nine tiles, 17TPF619593 to 17TPF622596) holds all training and cross-validation. Tile 616591 (17TPF616591, 1.5 km square, 1.5 km west of the block) is used only for testing.|"
                  "Ground returns are triangulated (Delaunay) and gridded to a 0.5 m bare-earth model. Seven layers are derived: relief in 12.5 m "
                  "and 2.5 m windows, slope, topographic position, positive and negative openness (Yokoyama et al. 2002), and roughness.|"
-                 "We outlined 503 pits and 650 pads by hand in Area A and 62 pits and 86 pads in Tile B, without the DEP well records."),
+                 "We outlined 503 pits and 650 pads by hand in Block 619593 and 62 pits and 86 pads in Tile 616591, without the DEP well records."),
     ]),
-    ("Testing Area", C1, None, [
-        ("text", "Tile B shares no ground with Area A. All five fold models run on it with Area A cutoffs and nothing retuned. "
+    ("Testing Tile", C1, None, [
+        ("text", "Tile 616591 shares no ground with Block 619593. All five fold models run on it with Block 619593 cutoffs and nothing retuned. "
                  "It is the tile with the most hand-drawn pads in that region (86 pads, 62 pits). Scores are in Results."),
-        ("fig", "transfer", 3.0, "Predictions on Tile B"),
+        ("fig", "transfer", 3.0, "Predictions on Tile 616591"),
     ]),
     ("Methods", C2, LOWER, [
         ("spec", None, 1.7, None),
@@ -126,32 +126,32 @@ SECTIONS = [
     ]),
     ("Conclusions", C2, None, [
         ("text", "Terrain layers from leaf-off lidar let a small U-Net find more than 90% of labelled pits and pads in blocks it never saw, "
-                 "and 98% of pits and 88% of pads on the unseen Tile B.|"
+                 "and 98% of pits and 88% of pads on the unseen Tile 616591.|"
                  "Limits. One survey, one annotator, no field visits.|"
                  "Next. Field-check candidates, extend the method to other oil and gas fields, and tie detections to methane emissions."),
     ]),
     ("Results", C3, LOWER, [
         ("table", None, 4.3, None),
-        ("fig", "errors", 3.7, "Found, missed, unlabelled"),
-        ("text", "On Tile B the five-model ensemble finds 98% of the 62 drawn pits and 88% of the 86 drawn pads (61 and 76).|"
+        ("fig", "errors", 3.4, "Found, missed, unlabelled"),
+        ("text", "On Tile 616591 the five-model ensemble finds 98% of the 62 drawn pits and 88% of the 86 drawn pads (61 and 76).|"
                  "Recall at IoU 0.5 is 94% for pits and 67% for pads. Where a pad ends and a wide road begins is an arbitrary line, "
                  "so pad edges differ from ours even when the pad is found.|"
-                 "Precision is a lower bound: Tile B may not be fully drawn, so some unmatched detections may be real features we did not draw.|"
-                 "In cross-validation on Area A, with every block held out once, recall was 93% for pits and 91% for pads. "
-                 "Average precision at IoU 0.3 was 0.82 and 0.75.|"
-                 "Roads were not labelled on Tile B. On 735 held-out Area A segments the road model recovers 98% and flags 5.0% of ground.|"
+                 "Precision is a lower bound: Tile 616591 may not be fully drawn, so some unmatched detections may be real features we did not draw.|"
+                 "In cross-validation on Block 619593, with every block held out once, recall was 93% for pits and 91% for pads. "
+                 "Average precision was 0.82 and 0.75.|"
+                 "Roads were not labelled on Tile 616591. On 735 held-out road segments the model recovers 98% and flags 5.0% of ground.|"
                  "Pits are the best target: sharpest outlines and the smallest search area."),
     ]),
 ]
 # Results table: ann712 CV5, F2 threshold per fold, IoU 0.3 (docs/iterations/LEADERBOARD.md, 2026-09-17).
 # Roads: recall_clean at thr 0.20 on 735 held-out segments; road precision is not object-scored, so it is left blank.
 TABLE = [("", "Recall", "Precision", "IoU 0.5 recall", "Flagged"),
-         ("Pits, Area A", "93%", "63%", "82%", "0.13%"),
-         ("Pads, Area A", "91%", "59%", "77%", "10%"),
-         ("Roads, Area A", "98%", "\u2014", "\u2014", "5.0%"),
-         ("Pits, Tile B", "98%", "\u226552%", "94%", "0.14%"),
-         ("Pads, Tile B", "88%", "\u226554%", "67%", "11%")]
-TABLE_NOTE = ("Table 1. Area A: five-fold cross-validation (503 pits, 650 pads, 735 road segments). Tile B: unseen in training, "
+         ("Pits, Block 619593", "93%", "63%", "82%", "0.13%"),
+         ("Pads, Block 619593", "91%", "59%", "77%", "10%"),
+         ("Roads, Block 619593", "98%", "\u2014", "\u2014", "5.0%"),
+         ("Pits, Tile 616591", "98%", "\u226552%", "94%", "0.14%"),
+         ("Pads, Tile 616591", "88%", "\u226554%", "67%", "11%")]
+TABLE_NOTE = ("Table 1. Block 619593: five-fold cross-validation (503 pits, 650 pads, 735 road segments). Tile 616591: unseen in training, "
               "five-model ensemble (62 pits, 86 pads). F2 cutoff. A detection matches a hand outline when intersection over union (IoU) "
               "is at least 0.3. Flagged is the share of scored ground above the cutoff. Precision is a lower bound. "
               "Roads: 40 m segments, cutoff 0.20, no precision.")
@@ -365,7 +365,7 @@ def main() -> None:
             elif kind == "table":
                 nc = len(TABLE[0])
                 rh = (h - 0.9) / len(TABLE)
-                real_table(x, top, OUTLINE_TABLE if outline else TABLE, [4.1] + [(CW - 4.1) / (nc - 1)] * (nc - 1), rh, 34, 28)
+                real_table(x, top, OUTLINE_TABLE if outline else TABLE, [5.4] + [(CW - 5.4) / (nc - 1)] * (nc - 1), rh, 34, 28)
                 text_box(s, x, top + h + 0.2, CW, 2.4,
                          "[Table note: define each column]" if outline else TABLE_NOTE[9:], 24, GREY,
                          lead=None if outline else "Table 2.")

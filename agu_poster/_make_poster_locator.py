@@ -32,7 +32,7 @@ for xx, lab in ((x0, "0"), (x0 + km100 // 2, "50"), (x0 + km100, "100 km")):
 ax, ay = im.size[0] - int(110 * f), int(40 * f)
 d.polygon([(ax, ay), (ax - int(26 * f), ay + int(90 * f)), (ax, ay + int(66 * f)), (ax + int(26 * f), ay + int(90 * f))], fill="white", outline="black")
 d.text((ax - int(14 * f), ay + int(98 * f)), "N", fill="white", font=font)
-# study-area box: Area A + Tile B span about 10 km; box about 15 km. Centre estimated from Erie shore + 45 km E, 70 km S.
+# study-area box: Block 619593 + Tile 616591 span about 10 km; box about 15 km. Centre estimated from Erie shore + 45 km E, 70 km S.
 bx, by, bw = int(595 * f), int(660 * f), int(60 * f)
 d.rectangle([bx - bw, by - bw, bx + bw, by + bw], outline="white", width=max(4, int(6 * f)))
 d.text((bx + bw + int(12 * f), by - int(24 * f)), "Study area", fill="white", font=font)
