@@ -7,6 +7,16 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+
+## 2026-11-28 — NISAR 9t write-up: technical review fixes and report formatting
+
+- Checked an outside review of `nisar/writeup/nisar_secondary_writeup_9t.md` against our records and applied it.
+- Fixed: the 2.3 dB figure is the robust SD around the 250 m median after averaging dates, not date-to-date speckle. The look-direction sentence was backwards (descending sees slopes from the west). Track 162 reverses because of incidence angle (47°), not look direction, since 90 and 162 both look west. A DEM height error shifts pixels on flat ground too (Δh/tan θ).
+- Added: names of the two filters (HH/HV ratio, sub-look coherence), DEP median 36 m offset vs 6 m radius, no VV over North America, processor change cancels in ring contrasts, AUC 0.48–0.52 is a seasonal-change contrast, "open" pixels are small gaps.
+- Steel verdict now reads gap shrank 5.5 → 2.5 points, small borderline residual, consistent with coherence p = 0.056.
+- Style: "In simple terms" cut from 3 uses to 1 (the author's phrase); labeled, data are, p =, PA DEP spelled out.
+- Build script now: Times New Roman, black headings, booktabs tables, rows cannot split, page numbers. Still 3 pages.
+
 ## 2026-11-27 - Canopy penetration added to deck and write-up (9t)
 - Why: the user asked whether L-band reaches the ground and how leaf-on vs leaf-off differs.
 - Evidence used, all from existing results: surface-height test (0/10/25/50% of canopy, 10% best); open vs closed canopy AUC 0.50-0.56; HV seasonal change vs canopy AUC 0.48-0.52 (nisar_gslc_stack_open_vs_closed_canopy_control_by_track_*). No direct penetration measurement.
