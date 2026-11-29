@@ -10,6 +10,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-11-29 — README rewritten, stale docs bannered, readout expanded
+
+- `README.md` rewritten to the current state (Area A and Tile B results, names, pipeline, data table, NISAR summary, deliverables, limits). STATUS banners added to `docs/ROADMAP.md`, `docs/methodology.md`, `docs/development_history.md`. Readout section 9 expanded with the outcomes of the SMRF, scan-angle, drainage, morphology, ICP and negative studies.
+
 ## 2026-11-29 — Full project readout
 
 - New `docs/project_readout_full_20261129.md` (about 700 lines): mission, naming (Area A = 9t, Tile B = 616591), data sources and metadata, pipeline and code map, current results (Area A CV, Tile B, roads, architecture comparison), side studies, NISAR, expansions, deliverables, rules, corrections ledger, limits, backlog, and stale-record warnings. Built from existing records only; nothing was rerun. Three items are marked unverified in the file.

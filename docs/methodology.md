@@ -1,5 +1,9 @@
 # WellSight: LiDAR-Based Orphaned Well Pit Detection — Methodology
 
+> **STATUS 2026-11-29 (read first).** This document describes the **2026-04 to 06 pipeline**: template matching and gradient-boosted classifiers on 88 features. It was superseded in June-July 2026 by semantic U-Nets (one per sign) evaluated by block-wise cross-validation. Do not quote its performance numbers.
+> Current method: 7-channel terrain stack at 0.5 m -> four-level U-Net per sign (pit, pad; road at 1 m with drainage as a negative class) -> F2 cutoff chosen on inner validation -> polygons matched to hand outlines at IoU 0.3. See `docs/lidar_methodology_brief.md` (dense brief) and `docs/project_readout_full_20261129.md` (full account). Current results: pits 93% recall (467 of 503), pads 91% (593 of 650), roads 98%; Tile B unseen: pits 98%, pads 88%.
+
+
 ## Table of Contents
 
 1. [Overview](#1-overview)

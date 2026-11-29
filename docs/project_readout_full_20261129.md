@@ -1,6 +1,6 @@
 # Project readout: everything we are doing, why, with what data, how, and what came out
 
-**Written:** 2026-11-29. **Scope:** the whole `lidar_project` repository as it stands on branch `reorg/phase4` (last commits `9ff7f7e`, `46573f1`, `94ee71e`, `983112e`).
+**Written and last updated:** 2026-11-29. **Scope:** the whole `lidar_project` repository as it stands on branch `reorg/phase4` (last commits `9ff7f7e`, `46573f1`, `94ee71e`, `983112e`).
 **Audience:** a collaborator, reviewer or future model who needs the full picture in one place.
 **How this was made:** assembled from the repository's own records (`docs/analysis_log.md`, `docs/iterations/*.md`, `docs/lidar_methodology_brief.md`, `STRUCTURE.md`, `nisar/docs/*`, the poster and talk builders, `literature/CITATIONS.md`) and the session work of 2026-11-26 to 2026-11-29. Where a number comes from a file, the file is named so you can check it. Where I could not verify something against the current disk, it is marked **[unverified]**.
 
@@ -440,23 +440,53 @@ Mask R-CNN (ResNet50-FPN v2, 45.9 M parameters) and YOLOv8-seg were scored on th
 
 ## 9. Side studies that shaped the method
 
-| Study | Date | Finding | File |
+Each study below has a write-up in `docs/iterations/` (name in brackets). Outcomes are quoted from those write-ups.
+
+### 9.1 Ground classification and the 18-degree scan-angle cut (2026-09-18)
+- **Finding** [`nonground_classification_and_scan_angle_cut.md`]: 43.7% of all returns sit in class 1 (unassigned). The vendor's ground class stops at 18 degrees off nadir. About 1 M returns per tile that measure 0.065 to 0.067 m RMSE against neighbouring flight lines (inside the USGS QL2 bar of 0.10 m) are left out. The McKean acquisition does not apply this cut, so it is not a standard. Fixing it is a reprocessing job, not a flag.
+- **Recovered ground maps** [`recovered_ground_maps_9t.md`]: over Area A, 13.79% of 0.5 m cells the laser reached have no ground return as delivered, 8.24% with the discarded points added (2,857,002 cells closed, 13,746,698 points added). A 300 m section at bearing 010 degrees has 32% of its length without ground as delivered and 2% after. The loss runs in three hard vertical stripes across the whole 4.5 km (swath edges, a processing rule), plus diffuse speckle under dense canopy (real occlusion no method can invent).
+- **SMRF re-classification** [`smrf_ground_reclassification.md`]: running our own Simple Morphological Filter with no angle rule on two tiles (616591, 621594) recovered 1,451,879 and 1,615,359 points (class 1 to ground), 73% and 75.5% of them beyond 18 degrees, median height above ground 0.005 m; only 480 and 1,131 points were dropped; per-point agreement with the vendor 84.7% and 82.0%.
+- **Does it help detection?** [`smrf_ground_retrain_pit_cv5.md`] No. Pit CV5 retrained on SMRF ground, paired by fold: F1 recall +0.032 (3 of 5 folds better, t +0.83); F2 recall -0.014 (1 of 5, t -1.19); F2 recall at IoU 0.5 -0.082 (t -1.91). No |t| reaches 2 and the two objectives disagree in sign: a null, with SMRF slightly worse at IoU 0.5. Only 26.8% of 1 m void cells are wide-angle-only; 68.1% hold near-nadir returns and still have no ground because canopy occluded it. **Decision recorded: do not reprocess the remaining 175 map squares.**
+- **Vendor bridging over pits** [`ground_reclassification_pit_depth.md`]: closed. Ground density inside pit floors is 92% of the ring (2.695 vs 2.926 per m2); zero of 216 pit floors contain no class-2 points (median floor holds 84, sparsest 5). The TIN is sitting on real ground inside every pit, not spanning over it.
+- **CHM striping and scan-line tests:** a series of scripts (`s7_analysis/_test_chm_*`, `_test_corduroy_*`, `_scanline_*`) with JSON results in `data/9t/results/chm_striping/`. The saved figure for the corduroy test is named `..._INCONCLUSIVE.png`, so treat the striping-origin question as inconclusive unless the write-up says otherwise.
+
+### 9.2 Does the network matter? (2026-09-19)
+See section 8.5. Short answer: for pits no (0.561 vs 0.559 IoU for a 3.4x larger pretrained U-Net++), for pads pretraining adds about 0.04 to 0.05 IoU.
+
+### 9.3 Why IoU, and the centroid alternative (2026-08-04)
+[`centroid_matching_pit_pad_9t.md`] A reviewer comment on the AGU abstract ("I don't understand this methodology") pointed at sentences reporting recall across a range of IoU thresholds. Fiorucci et al. 2022 and Lidberg et al. 2024 argue IoU is inadequate for small discrete objects (a few pixels of boundary disagreement swamp the ratio). Switching to the centroid criterion, expanding the annotation set and retraining moved pit F1 from 0.716 to 0.809 and pad precision from 0.613 to 0.898. **Most of that precision gain is a corrected measurement, not a better model**; the document says which is which. The poster still reports IoU 0.3 and 0.5 so numbers stay comparable with the rest of the record.
+
+### 9.4 Pit candidate extraction (2026-06-16, re-run 2026-07-02)
+[`pit_optimize.md`] The road post-processing pattern ported to pits: enhance, mask (global, Otsu or hysteresis), connected components, shape filter (area, circularity, eccentricity), polygonise, centroid; centroid match within 6 m. Precision was low and fed the active-learning loop. A point-level row in the LEADERBOARD (recall 0.49, precision 0.092) comes from this and is not comparable with the object-level rows.
+
+### 9.5 Linear-feature channels for roads (2026-06)
+[`linear_feature_channels.md`] Visual QC on a 500 m crop: the Savitzky-Golay quadratic residual is the clear winner (the plain local-relief mean residual is contaminated by hillslope curvature, which is the real reason it underperforms on road treads, not slope); `frangi_lrm` and `rough_aniso` also light up roads; `ridge_sato` is strong but shows a cross-hatch scan-pattern artefact; black top-hat traces roads cleanly; `sllac_len` and `curv_doublet` are weak. None of these entered the 7-channel stack.
+
+### 9.6 Drainage model (2026-06)
+[`drainage_unet_1m.md`] Flipping the road model's focal weights yields a drainage detector: Area A held-out best validation IoU 0.811, test pixel IoU 0.532, average precision for drainage against road 0.990, mean P(drain) 0.696 on drainage and 0.0016 on road. The lower IoU is because drainage lines are narrow, not because of confusion with roads.
+
+### 9.7 Morphology bins and dating (2026-07)
+- **Well age** [`well_age_morphology.md`]: 92% of Venango orphan-list wells carry the 1800 sentinel date, so can pad or pit shape recover an era? In the annotated area 1,118 wells have real dates and 46 are sentinel; none predates 1956 (when PA permitting began). Within the dated range morphology carries a real but weak era signal (n = 615 pad-matched wells; Spearman against spud year: perimeter -0.273, wells on pad -0.258, compactness +0.232, area -0.203, elongation not significant). Newer wells sit on smaller, rounder, less shared pads. It cannot date the undated orphans, because none are in the calibration range.
+- **Pad bins** [`pad_morphology_bins.md`]: four bins from clustering: 0 canopy-gap sites (45; canopy deficit 7.3 m, a recency proxy), 1 sprawling irregular lease clusters (150), 2 flat compact pads on gentle terrain (240), 3 pit-bearing benched sites on steep hillsides (215). The strongest separators are what 2-D outlines lack: canopy deficit, edge slope, terrain context, pit presence. Cross-check against dated wells was deliberately not done ("bins first, meaning second").
+- **Road bins** [`road_morphology_bins.md`]: k = 2 is best (silhouette 0.229) but the premise was half right: the bins differ by incision depth (0.51 m vs 0.86 m), relief amplitude and the hillslope at the crossing (2.85 vs 7.85 degrees), not by width (14.0 vs 15.0 m berm to berm). Model P(road) is the same in both (0.746 vs 0.753).
+
+### 9.8 Surface change between surveys (2026-07-25)
+[`icp_change_9t.md`] The 2006-08 and 2019 surveys were aligned with PDAL ICP (2019 fixed). The clipped difference of DEMs has a median offset of +0.003 m (datum agreement is effectively perfect after the foot-to-metre conversion), robust sigma 0.136 m, raw standard deviation 0.183 m; 1.94% of cells differ by more than 0.5 m and 0.14% by more than 1.0 m. A registration test followed, because a residual shift dx masquerades as an elevation change of dx times tan(slope) on steep ground.
+
+### 9.9 Road work, in order
+Out-of-domain test on 613590 [`road_613590_out_of_domain_test.md`]; the recall fix by focal alpha [`road_unet_1m_recall.md`]; the corrected-label retrain [`road_unet_1m_corrected.md`]; the July sweep [`road_sweep_202607.md`]; bold versus faint roads [`road_bold_vs_faint.md`]; driving-surface watershed width [`road_driving_surface_watershed_9t.md`]; drainage review [`drainage_review_613590.md`]; 9t stream extraction at threshold 5000 [`streams_9t_t5000.md`]. See section 8.4.
+
+### 9.10 Negative or withdrawn results (kept on purpose)
+| Study | Date | Outcome | File |
 |---|---|---|---|
-| Scan-angle cut | 2026-09-18 | Vendor ground stops at 18°; about 1 M accurate returns per tile unassigned (43.7% of all returns sit in class 1). A reprocessing job, not a flag patch | `nonground_classification_and_scan_angle_cut.md` |
-| SMRF re-classification | 2026-09-18 | Our own ground classification with no angle rule fills empty DEM cells; no detection gain at IoU 0.3, worse outlines at 0.5 | `smrf_ground_reclassification.md`, `smrf_ground_retrain_pit_cv5.md` |
-| Vendor bridging over pits | 2026-09 | Checked and closed: the vendor is not bridging over pits | `ground_reclassification_pit_depth.md` |
-| CHM striping / scanline tests | 2026-09 | Scripts test whether the corduroy striping in the CHM comes from scan geometry or the vendor cut (`_test_corduroy_is_scan_geometry_9t.py`, `_test_corduroy_vs_vendor_cut_9t.py`); see the results folder for the outcome, which I did not read for this readout | `s7_analysis/_test_corduroy_*`, `chm_striping/` results |
-| ICP change detection | 2026-07-25 | 2006–08 vs 2019 surveys aligned with PDAL ICP; asks whether elevation change is detectable at wells | `icp_change_9t.md` |
-| Well-age morphology | 2026-07-19 | Can pad/pit geometry recover drilling era (92% of Venango orphans are undated)? Calibrated on the 82 wells with real dates | `well_age_morphology.md` |
-| Centroid matching | 2026-08-04 | Prompted by a reviewer comment on the abstract. Switched to the centroid criterion used by the closest papers. Pit F1 0.716 → 0.809, pad precision 0.613 → 0.898; most of the gain is corrected measurement, not a better model | `centroid_matching_pit_pad_9t.md` |
-| Pit candidate extraction | 2026-06-16 | Road post-processing pattern ported to pits (threshold → components → shape filter → centroid) | `pit_optimize.md` |
-| Record association | 2026-11-04 | **WITHDRAWN as evidence** (loader dropped all 481 matched detections, kept only 204 leftovers). Rerun after the input contract is fixed | `record_assoc_pits_9t.md` |
-| Recall gap, newly documented wells | 2026-11-04 | **WITHDRAWN** for the same reason. Interval for 6 new wells ran 0–0.46, so it was inconclusive anyway | `recall_gap_newly_documented_9t.md` |
-| Pumpjack in raw lidar | 2026-10-22 | Negative. A bright compact object 2–7 m up near the well occurs at 37% of wells and 53–57% of controls (p 0.007 and 0.033). Intensity alone does not find pumpjacks; not ruled out (DEP positions off by tens of metres, no pumpjack truth, intensity not normalised) | `lidar_pumpjack_pilot_warren.md` |
-| Pit/pad/road morphology bins | 2026-07 | Bin features by morphology (scripts `_pad_morphology_bins.py`, `_road_morphology_bins.py`); outcomes in the matching iteration docs, not summarised here | `*_morphology_bins.md` |
-| Road driving-surface watershed | 2026-10-01 | Width estimate from slope break; 15% of transects hit the ring on one side; width truth does not exist | `road_driving_surface_watershed_9t.md` |
+| Pumpjack in raw lidar | 2026-10-22 | **Negative.** A bright compact object 2-7 m up within 40 m of the point occurs at 37% of wells and 53-57% of controls (p 0.007 and 0.033). Intensity alone does not find pumpjacks. Not ruled out: DEP positions are tens of metres off, there is no pumpjack truth, intensity is not normalised for scan angle or range | `lidar_pumpjack_pilot_warren.md` |
+| Record association with a shifted-record null | 2026-11-04 | **Withdrawn as evidence.** The loader dropped every row with `dup_on_pit = 1`, removing all 481 matched detections and keeping 204 leftovers. Rerun after the input contract is fixed | `record_assoc_pits_9t.md` |
+| Recall gap on newly documented wells | 2026-11-04 | **Withdrawn** for the same reason. The interval for the six new wells (0 to 0.46) was inconclusive anyway | `recall_gap_newly_documented_9t.md` |
+| Instance models (Mask R-CNN, YOLO) | 2026-06/07 | Superseded by U-Nets; overfit on small sets; all rows STALE | `pit_07_maskrcnn.md`, `pit_08_yolo.md`, `pad_05_maskrcnn.md`, `pad_06_yolo.md` |
+| Multi-block road training | 2026-06 | Worse (overfit, under-confident) | `road_unet_1m_recall.md` |
 
 ---
+
 ## 10. The NISAR radar subproject
 
 Folder: `nisar/` (start at `nisar/README.md`). Consolidated there 2026-11-13. Scope rule: **tile 9t only** for present work and slides; 613590 is left out of the current NISAR write-ups (2026-11-23). Goal as now stated: identify persistent-scatterer candidates at 9t wells; no change detection or motion claims; pit and pad brightness is one supporting line.
@@ -684,9 +714,7 @@ The full run order is in `docs/lidar_methodology_appendix.md` section 8; check a
 
 ## 18. Inconsistencies in the repo records you should know about
 
-- **README.md is stale.** Its "state of play" table (precision 3–6%, F1 0.10–0.12, "over-detect 12–47×") is the pre-correction 2026-07-02 picture. It still lists the Barlow/FINESST effort that was archived in August. The current numbers are in section 8.
-- **`docs/ROADMAP.md`** (2026-07-06) carries the same stale precision statement.
-- **`docs/development_history.md` and `docs/methodology.md`** describe the 2026-04–06 template-matching and gradient-boosting pipeline.
+- **README.md, ROADMAP.md, methodology.md and development_history.md were brought current or bannered on 2026-11-29.** The README is rewritten; the other three carry a STATUS banner pointing here. They described, respectively, the pre-correction precision of 3–6%, the 2026-07-06 plan, and the 2026-04–06 template-matching pipeline.
 - **LEADERBOARD** has banners and many STALE rows; only the ann712 CV5 sections are current.
 - **Ground-point density:** 2.62 (header inspection) vs 2.7 (later measurement) vs the old "about 4" (that is all returns, 4.32).
 - **Tile naming:** poster and talk say Area A and Tile B; repo paths still say `9t` and `613590`, and Tile B's results live inside `data/613590/results/tile616591/`.

@@ -1,5 +1,13 @@
 # WellSight — Programming & Generation Roadmap
 
+> **STATUS 2026-11-29 (read first).** This roadmap was written 2026-07-06 and is kept as a record of the plan, not of where the project is.
+> - Its "where we are" paragraph (precision 3-6%, models over-detect 12-47x) described a **measurement bug**, corrected 2026-07-27. Real precision was 0.54-0.69, and the current figure is about 0.59-0.63 at the F2 cutoff.
+> - **Done since:** Phase A threshold sweeps and the corrected re-evaluation (2026-07-27); block cross-validation (2026-07-27/28); the ann712 retrain (2026-09-17); a four-architecture comparison (2026-09-19, architecture is not the limit for pits); SMRF ground recovery (2026-09-18, no detection gain); ranked-list and operating-point analysis (2026-09-23); Tile B annotated and scored (2026-11-27: pits 98%, pads 88% recall on unseen ground).
+> - **Current numbers (Area A, 5-fold block CV, IoU 0.3, F2 cutoff):** pits 93% recall (467 of 503), pads 91% (593 of 650), roads 98% (735 held-out chunks).
+> - **Still open:** operating-point policy choice, blind review of detections to remove the precision lower bound, confuser negative classes, deployed-cutoff replacement. Phases D (deployment) and E (Permian transfer) remain paused or parked; Permian was removed from the worklist.
+> - Full current account: `docs/project_readout_full_20261129.md`. Live open items: `docs/iterations/BACKLOG.md`.
+
+
 *Written 2026-07-06. Scope: the PA orphaned-wells work (+ Permian transfer). The
 Barlow/FINESST subproject has its own roadmap at `barlow/docs/ROADMAP.md`. Ordered by
 dependency and by cost: cheap/no-GPU work first, training runs second, deployment third

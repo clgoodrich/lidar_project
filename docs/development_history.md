@@ -1,5 +1,8 @@
 # WellSight Development History — Full Session Report
 
+> **STATUS 2026-11-29 (read first).** This history covers the **2026-03 to 06 era** and is deliberately not rewritten. For what happened afterwards (U-Nets, the 2026-07-27 precision-bug correction, block cross-validation, the area-major reorganisation of 2026-08-12, the ann712 retrain, the architecture and SMRF studies, Tile B, the NISAR side study, the expansion plans, the AGU poster and talk v21) see the timeline in `docs/project_readout_full_20261129.md` section 3 and the newest-first `docs/analysis_log.md`.
+
+
 > **Paths in this document are as-of its date.** The repository moved to an
 > area-major layout on 2026-08-12/13 (`data/<area>/{derived,models,results}/`,
 > ground truth in `qgis/annotations/`). This file is a historical record and is
