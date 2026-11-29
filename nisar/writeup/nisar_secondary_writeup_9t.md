@@ -12,9 +12,9 @@ Every radar image is covered in speckle, a random grain from the many small refl
 
 ## Previous Work
 
-This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. We first checked the PA DEP well records against the terrain and found them badly incomplete. Only 31% of DEP wells landed within 10 meters of a feature we could see, and 87% of the pits we picked had no DEP record within 100 meters.
+This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. The PA DEP well records are a poor guide to these features. On tile 9t, only 25% of DEP well points fall inside a drawn pad, and the median point sits 36 meters from the nearest pad edge.
 
-So we drew pits and pads by hand in QGIS from shaded-relief and slope images. We measured 856 pits and found the typical one is a shallow bowl about 0.7 meters deep and up to 13 meters across. We then built a detector that finds pit-shaped dips by template matching and scores each with an ensemble of gradient-boosted models. At a 0.8 probability threshold it reached 85.5% precision, but at 0.5 it recovered only about a quarter of the drawn pits. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
+So we drew pits and pads by hand in QGIS from shaded-relief and slope images. The 506 drawn pits on 9t are shallow: the median outline is about 15 meters across and its dip about 0.4 meters deep. Our current detectors are U-Net neural networks that outline pits and pads directly on lidar terrain images. Tested by five-fold spatial cross-validation on tile 9t, they found 86% of drawn pits at 69% precision and 89% of drawn pads at 60% precision. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
 
 ## Data
 
@@ -73,7 +73,7 @@ The hollows landed between zero and the pit value, with a 95% confidence interva
 
 ### What Did Not Work
 
-Steel detection did not work at pads or at DEP wells, and neither filter found anything. The DEP-point test could not rule out wellhead steel on its own, because DEP points sit a median 36 meters from the nearest mapped pad edge, far outside the 6-meter hit radius. The building check we hoped would confirm our placement also failed, since 8 of the 9 usable buildings sit outside the lidar coverage.
+Steel detection did not work at pads or at DEP wells, and neither filter found anything. The DEP-point test could not rule out wellhead steel on its own, because DEP points sit far outside the 6-meter hit radius (see Previous Work). The building check we hoped would confirm our placement also failed, since 8 of the 9 usable buildings sit outside the lidar coverage.
 
 ### Limitations
 

@@ -15,6 +15,14 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t write-up: obsolete-source audit, 9t-only figures
+
+- Annotation check: `annotations_proj.gpkg` (radar tests, pit_outside 723) and `annotations_proj_v2.gpkg` (pit_full 841) hold the same 506 pits inside 9t, each touching one in the other; the extra 118 in v2 are outside 9t. Radar results unaffected, no rerun.
+- User rule: count only 9t pits (no McKean, no 613590). The April paper's 31% / 87% / 856 pits span Venango and McKean, so Previous Work now uses 9t-only figures: DEP points 25% inside a drawn pad, median 36 m to pad edge (Nov measurement); 506 drawn pits, median outline about 15 m across (equal-area circle), median dip 0.4 m (`nisar/results/9t/v2/nisar_hollows_pit_overlap_9t.csv`).
+- Detector sentence: template matching (April paper, superseded) replaced by the U-Net 5-fold CV on ann712 (LEADERBOARD 2026-09-17, F1 rule: pits 86% / 69%, pads 89% / 60%).
+- PDF exported with LibreOffice this time (Word COM hung while the user's Word was open): 3 pages of text plus references.
+
 ## 2026-11-29 — NISAR 9t write-up: well-count claim sourced to PA DEP
 
 - User: the 200,000 figure cannot be cited to his own paper. No DEP page found stating 200,000. Replaced with what the DEP "Abandoned and Orphan Wells in Pennsylvania" page states: hundreds of thousands drilled since 1859, many thousands abandoned with no responsible party. New reference PA DEP (n.d.), retrieved 2026-11-29. Two sentences tightened to hold 3 pages.
