@@ -9,6 +9,16 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-28 — NISAR 9t deck matched to the reviewed write-up
+
+- Deck https://claude.ai/artifact/6eM6yqY4S2TejLbTEFc68F, version 45.
+- Checks slide: track 162 reversal attributed to incidence angle (47°), since 90 and 162 both look west; "real steel shows from every side" removed.
+- Findings slide: steel reading "mostly lit slopes, small borderline residual" (gap 5.5 -> 2.5 points); p values as "p = x" with non-breaking spaces.
+- Question slide notes: 2.3 dB is spread around the local median after averaging, not one pixel's spread.
+- Position slide: height error shifts pixels horizontally on flat ground too.
+- Dates slide notes: track 26 looks east, so sees slopes from the west.
+
 ## 2026-11-28 — NISAR 9t write-up: second review polish
 
 - Non-breaking spaces in "p = x" in Table 2; Table 1 caption gets a period.
