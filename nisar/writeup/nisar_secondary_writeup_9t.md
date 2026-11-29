@@ -4,17 +4,17 @@ Colton Goodrich, University of Houston, November 2026
 
 ## Introduction
 
-Old oil and gas sites leave clear marks on the ground, and airborne lidar can see them through the forest. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NASA Jet Propulsion Laboratory, 2025). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
+Our lidar work showed that old well sites leave clear marks on the ground. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NASA Jet Propulsion Laboratory, 2025). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
 
-We decided to test this at sites we already know before trying to find anything new. If the radar cannot see a marker at a known well, we certainly cannot use that marker to find an unknown one. Our test area is tile 9t in Venango County, a 4.5 × 4.5 km tile of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) with 506 mapped pits, 650 mapped pads, and 1,068 Pennsylvania Department of Environmental Protection (PA DEP) well records (PA DEP, 2026).
+We decided to test this at known sites first. If the radar cannot see a marker at a known well, we certainly cannot use that marker to find an unknown one. Our test area is tile 9t in Venango County, a 4.5 × 4.5 km tile of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) with 506 mapped pits, 650 mapped pads, and 1,068 Pennsylvania Department of Environmental Protection (PA DEP) well records (PA DEP, 2026).
 
 Every radar image is covered in speckle, a random grain from the many small reflectors inside each pixel (Richards, 2009). Even after averaging 8 to 12 dates, ground brightness still varies by about 2.3 dB (one robust standard deviation) around its local median, while a pit or pad is expected to differ from its surroundings by only a few tenths of a dB. In simple terms, the signal we are looking for is about ten times smaller than the background scatter. So we pool hundreds of sites and look for a consistent lean. Steel is the exception, since a wellhead, casing, or tank was expected to return a strong, steady echo several dB brighter than the ground around it.
 
 ## Previous Work
 
-Lidar is an aircraft-mounted laser scanner. Some of each pulse slips through gaps in the leaves and reflects off the ground, and sorting out those ground returns gives a bare-earth elevation model, a map of the ground surface with the trees removed. Our lidar comes from the 2019 Western Pennsylvania survey (U.S. Geological Survey, 2020), flown leaf-off. On tile 9t it averages about 4.3 points per square meter, 2.6 of them on the ground, which we gridded into a 1-meter bare-earth model.
+This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. We first checked the state records against the terrain and found them badly incomplete. Only 31% of DEP wells landed within 10 meters of a feature we could see, and 87% of the pits we picked had no DEP record within 100 meters.
 
-On that model, the remains of old oil and gas sites stand out. Pits are small dug depressions, a few meters across, where drilling fluids were held. Pads are flat benches cut into the hillside where the rig stood, and access roads link them together. We drew these by hand in QGIS from shaded-relief and slope images of the bare-earth model, which gave us the 506 pits and 650 pads on tile 9t. These hand-drawn features, not the DEP coordinates, are the main targets in this paper, because DEP well locations are often tens of meters off. The lidar also supplies the ground height we use to place the radar on the map.
+So we drew pits and pads by hand in QGIS from shaded-relief and slope images. We measured 856 pits and found the typical one is a shallow bowl about 0.7 meters deep and up to 13 meters across. We then built a detector that finds pit-shaped dips by template matching and scores each with an ensemble of gradient-boosted models. At a 0.8 probability threshold it reached 85.5% precision, but at 0.5 it recovered only about a quarter of the drawn pits. On tile 9t, the drawn set is 506 pits and 650 pads, and those, rather than DEP points, are the targets here. The lidar also supplies the ground height used to place the radar.
 
 ## Data
 
@@ -92,6 +92,8 @@ NISAR does not see well hardware on tile 9t. What first looked like steel at pad
 Alaska Satellite Facility. (2026). *NISAR Level-2 geocoded single-look complex (GSLC) products, processing versions P05023 and P05036* [Data set]. NASA Earthdata. https://www.earthdata.nasa.gov/data/platforms/space-based-platforms/nisar
 
 Ferretti, A., Prati, C., & Rocca, F. (2001). Permanent scatterers in SAR interferometry. *IEEE Transactions on Geoscience and Remote Sensing*, 39(1), 8–20. https://doi.org/10.1109/36.898661
+
+Goodrich, C. (2026). *Morphological characterization of orphaned oil and gas well pits using airborne LiDAR in western Pennsylvania* [Unpublished manuscript]. University of Houston.
 
 Hanley, J. A., & McNeil, B. J. (1982). The meaning and use of the area under a receiver operating characteristic (ROC) curve. *Radiology*, 143(1), 29–36.
 

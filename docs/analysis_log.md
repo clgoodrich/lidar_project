@@ -12,6 +12,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t write-up: Previous Work refocused on our lidar results
+
+- User: "Less about the Lidar and more about what we did with the LiDAR". Rewrote Previous Work from `docs/publication/WellSight_Paper_V9.docx`: DEP check (31% within 10 m; 87% of picks with no DEP record within 100 m), hand-drawn pits and pads, 856 measured pits (0.7 m deep, up to 13 m across), template matching plus gradient-boosted ensemble (85.5% precision at 0.8; about a quarter of pits recovered at 0.5).
+- Added reference Goodrich (2026), title without the internal project name. Dropped the lidar density sentence. Body still 3 pages.
+
 ## 2026-11-29 — NISAR 9t write-up: Previous Work section on the lidar
 
 - New two-paragraph "Previous Work" section so a reader without the lidar background can follow: what lidar and a bare-earth model are; D20 survey, leaf-off, about 4.3 pts/m2 (2.6 ground) on 9t (`docs/03_las_inspection_report.md`), 1 m model; pits, pads and roads hand-drawn in QGIS; why drawn features not DEP points are the targets; lidar also supplies the placement heights.
