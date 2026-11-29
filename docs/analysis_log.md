@@ -8,6 +8,14 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 ---
 
 
+
+## 2026-11-28 — NISAR 9t write-up: second review polish
+
+- Non-breaking spaces in "p = x" in Table 2; Table 1 caption gets a period.
+- Wording: steel "was expected to" echo (matches the VV limitation); open pixels "influenced by" trees, not "shaded"; ring "captures the surrounding" slope; track 162 "points to an incidence-angle or canopy-path effect"; corner reflector no longer "small"; "we certainly cannot"; "horizontally"; "95% confidence interval"; DEP-point test "could not rule out wellhead steel on its own".
+- Limitations adds the short stack (8 to 12 dates per track vs 20 to 30 for PS screening). The review's "2-3 fall dates" and "~14% longer slant path" were not added (not checked against our data).
+- Still 3 pages.
+
 ## 2026-11-28 — Talk v21: shortened deck in the RemoteSensing_option2 format, numbers updated to the poster
 
 - Built `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx` (45 slides) from the shortened deck and the option-2 format. Test area is now Tile B (616591); Area A replaces "9t"; lidar 2.7 ground pts/m2, 0.5 m, seven layers. Pipeline and Tile B figures rebuilt. Roads and drainage test-tile slides dropped. Details: docs/iterations/talk_v21_remotesensing.md.
