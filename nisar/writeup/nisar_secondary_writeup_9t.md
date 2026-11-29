@@ -4,15 +4,15 @@ Colton Goodrich, University of Houston, November 2026
 
 ## Introduction
 
-Pennsylvania has an estimated 200,000 abandoned or orphaned oil and gas wells, many undocumented and hidden under forest (Goodrich, 2026). Airborne lidar can see the marks they leave on the ground through the canopy. However, a lidar survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NASA Jet Propulsion Laboratory, 2025). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
+Hundreds of thousands of oil and gas wells have been drilled in Pennsylvania since 1859, and many thousands of abandoned wells, often undocumented and under forest, have no one left to plug them (Pennsylvania Department of Environmental Protection [PA DEP], n.d.). Airborne lidar sees their marks through the canopy, but a survey is flown once, and flying it again is expensive. NISAR, the joint NASA and ISRO radar satellite, passes over the same ground every 12 days, and its data are free (NASA Jet Propulsion Laboratory, 2025). Its L-band signal has a wavelength of about 24 centimeters, long enough to pass through leaves and bounce off the ground underneath. Does a well site show up in that signal at all?
 
 We decided to test this at known sites first. If the radar cannot see a marker at a known well, we certainly cannot use that marker to find an unknown one.
 
-Every radar image is covered in speckle, a random grain from the many small reflectors inside each pixel (Richards, 2009). Even after averaging 8 to 12 dates, ground brightness still varies by about 2.3 dB (one robust standard deviation) around its local median, while a pit or pad is expected to differ from its surroundings by only a few tenths of a dB. In simple terms, the signal we are looking for is about ten times smaller than the background scatter. So we pool hundreds of sites and look for a consistent lean. Steel is the exception, since a wellhead, casing, or tank was expected to return a strong, steady echo several dB brighter than the ground around it.
+Every radar image is covered in speckle, a random grain from the many small reflectors inside each pixel (Richards, 2009). Even after averaging 8 to 12 dates, ground brightness still varies by about 2.3 dB (one robust standard deviation) around its local median, while a pit or pad is expected to differ from its surroundings by only a few tenths of a dB. In simple terms, the signal we are looking for is about ten times smaller than the background scatter. So we pool hundreds of sites and look for a consistent lean. Steel was the exception, expected to return a strong, steady echo several dB above the ground.
 
 ## Previous Work
 
-This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. We first checked the Pennsylvania Department of Environmental Protection (PA DEP) well records against the terrain and found them badly incomplete. Only 31% of DEP wells landed within 10 meters of a feature we could see, and 87% of the pits we picked had no DEP record within 100 meters.
+This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. We first checked the PA DEP well records against the terrain and found them badly incomplete. Only 31% of DEP wells landed within 10 meters of a feature we could see, and 87% of the pits we picked had no DEP record within 100 meters.
 
 So we drew pits and pads by hand in QGIS from shaded-relief and slope images. We measured 856 pits and found the typical one is a shallow bowl about 0.7 meters deep and up to 13 meters across. We then built a detector that finds pit-shaped dips by template matching and scores each with an ensemble of gradient-boosted models. At a 0.8 probability threshold it reached 85.5% precision, but at 0.5 it recovered only about a quarter of the drawn pits. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
 
@@ -102,6 +102,8 @@ Jet Propulsion Laboratory. (2024). *Copernicus DEM for NISAR v1.2* [Data set]. N
 Le Toan, T., Beaudoin, A., Riom, J., & Guyon, D. (1992). Relating forest biomass to SAR data. *IEEE Transactions on Geoscience and Remote Sensing*, 30(2), 403–411. https://doi.org/10.1109/36.134089
 
 NASA Jet Propulsion Laboratory. (2025). *NASA-ISRO SAR (NISAR) mission science users' handbook* (2nd ed.). NASA/JPL-Caltech. https://doi.org/10.48577/jpl.UD4HV3
+
+Pennsylvania Department of Environmental Protection. (n.d.). *Abandoned and orphan wells in Pennsylvania*. Retrieved November 29, 2026, from https://www.pa.gov/en/agencies/dep/programs-and-services/oil-and-gas/legacy-wells.html
 
 Pennsylvania Department of Environmental Protection. (2026). *Oil Gas Locations - Conventional Unconventional* [Data set, April 2026 release]. Pennsylvania Spatial Data Access (PASDA). https://www.pasda.psu.edu/uci/DataSummary.aspx?dataset=1088
 

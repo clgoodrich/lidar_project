@@ -14,6 +14,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t write-up: well-count claim sourced to PA DEP
+
+- User: the 200,000 figure cannot be cited to his own paper. No DEP page found stating 200,000. Replaced with what the DEP "Abandoned and Orphan Wells in Pennsylvania" page states: hundreds of thousands drilled since 1859, many thousands abandoned with no responsible party. New reference PA DEP (n.d.), retrieved 2026-11-29. Two sentences tightened to hold 3 pages.
+
 ## 2026-11-29 — NISAR 9t write-up: introduction reordered
 
 - Intro no longer leans on the lidar study before Previous Work introduces it. It opens on the well problem (200,000 estimate, via Goodrich 2026 citing PA DEP) and what lidar can do in general. Tile 9t and its counts moved to the start of Data; PA DEP is spelled out in Previous Work, where it first appears. Body still 3 pages.
