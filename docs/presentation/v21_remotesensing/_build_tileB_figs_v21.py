@@ -1,6 +1,6 @@
-"""Tile 616591 figures for the v21 talk (Tile 616591 = tile 17TPF616591, 1.5 km, unseen in training; Block 619593 = training area, block 17TPF619593).
+"""Tile 616591 figures for the v21 talk (Tile 616591 = tile 17TPF616591, 1.5 km, unseen in training; training block = nine tiles, 17TPF619593 to 17TPF622596).
 Writes, to docs/presentation/v21_remotesensing/figures/:
-  tileB_locator_areaA.png      Block 619593 and Tile 616591 footprints
+  tileB_locator_areaA.png      Training block and Tile 616591 footprints
   tileB_pits_rrim_vs_prob.png  relief map, then pit probability with hand-drawn pits (blue), 400 m window
   tileB_pads_rrim_vs_prob.png  relief map, then pad probability with hand-drawn pads (yellow dashed), same window
 Probabilities are the five-fold-model mean from data/613590/results/tile616591. Blue and yellow only (colourblind-safe).
@@ -20,7 +20,7 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 16})
 
 # locator
 fig, ax = plt.subplots(figsize=(11, 6), dpi=150)
-for b, n, c in ((A, "Block 619593\n4.5 km, training and\ncross-validation", "#1F5FA8"), (T, "Tile 616591\n1.5 km, testing only", "#D97706")):
+for b, n, c in ((A, "Training block\n4.5 km, training and\ncross-validation", "#1F5FA8"), (T, "Tile 616591\n1.5 km, testing only", "#D97706")):
     ax.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fc="none", ec=c, lw=3))
     if n.startswith("Tile"):
         ax.text((b[0] + b[2]) / 2, b[1] - 150, n, ha="center", va="top", fontsize=17, color="black")

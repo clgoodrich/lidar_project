@@ -1,6 +1,6 @@
 """Build the v21 talk: the contents of 'WellSight_Presentation - shortened.pptx' in the RemoteSensing_option2 format
 (white slide, red band and UH logo along the foot, Calibri), with numbers and figures brought up to the current data
-(the AGU poster: Block 619593 = training area, Tile 616591 = 17TPF616591 unseen in training).
+(the AGU poster: Training block = training area, Tile 616591 = 17TPF616591 unseen in training).
 
 Inputs : docs/presentation/RemoteSensing_option2.pptx (format, title slide, overview slide)
          docs/presentation/WellSight_Presentation - shortened.pptx (content)
@@ -205,11 +205,11 @@ d = made[6]
 replace_text(d, "USGS 3DEP LiDAR (2018-2020), QL2 quality level", "USGS 3DEP LiDAR, QL2, flown leaf-off Nov 2019 to Mar 2020")
 replace_text(d, "~4 pts/m", "~2.7 ground pts/m")
 replace_text(d, "DEM gridded at 1 m from ground-classified points", "Bare-earth DEM gridded at 0.5 m from ground-classified points")
-replace_text(d, "Study tiles cover 4.5 x 4.5 km each", "Block 619593 is 4.5 x 4.5 km (training); Tile 616591 is 1.5 x 1.5 km (testing)")
+replace_text(d, "Study tiles cover 4.5 x 4.5 km each", "The training block is 4.5 x 4.5 km (training); Tile 616591 is 1.5 x 1.5 km (testing)")
 n6 = (notes[6].replace("flown 2018 to 2020", "flown leaf-off from November 2019 to March 2020")
       .replace("about 4 points per square meter", "about 2.7 ground points per square meter after ground classification")
       .replace("The DEM is gridded at 1 m", "The DEM is gridded at 0.5 m")
-      .replace("each tile\ncovers 4.5 by 4.5 km", "Block 619593 covers 4.5 by 4.5 km and Tile 616591 1.5 by 1.5 km"))
+      .replace("each tile\ncovers 4.5 by 4.5 km", "The training block covers 4.5 by 4.5 km and Tile 616591 1.5 by 1.5 km"))
 set_notes(d, n6)
 
 swap_picture(made[8], FIG / "pipeline_diagram_areaA.png")
@@ -220,12 +220,12 @@ set_notes(made[8], "The whole method as one diagram, updated to the current data
 
 d = made[32]
 set_par(d, "TextBox 1", 0, "Testing Area")
-set_par(d, "TextBox 2", 0, "Everything so far was trained and cross-validated on Block 619593. Tile 616591, 1.5 km west, was never seen by any model.")
+set_par(d, "TextBox 2", 0, "Everything so far was trained and cross-validated on the training block. Tile 616591, 1.5 km west, was never seen by any model.")
 swap_picture(d, FIG / "tileB_locator_areaA.png")
-set_notes(d, "Block 619593 (4.5 km square, tile block 17TPF619593) holds all training and cross-validation. "
+set_notes(d, "The training block (4.5 km square, nine tiles, 17TPF619593 to 17TPF622596) holds all training and cross-validation. "
           "Tile 616591 (1.5 km, tile 17TPF616591) is 1.5 km west and is used only for testing. The two do not overlap, so nothing leaks between them.\n\n"
           "Tile 616591 was chosen as the tile with the most hand-drawn pads in that region: 86 pads and 62 pits. "
-          "All five fold models run on it with the Block 619593 cutoffs and Block 619593 normalisation, nothing retuned.\n\n"
+          "All five fold models run on it with the training-block cutoffs and the training-block normalisation, nothing retuned.\n\n"
           "Same county, same 2019 survey, so this is a test on new ground, not on a different region.")
 
 d = made[33]
@@ -249,7 +249,7 @@ set_notes(d, "Pad results on Tile 616591, same 400 m window, hand-drawn pads das
 
 d = made[37]
 set_par(d, "TextBox 1", 0, "Tile 616591 – what was found")
-set_par(d, "TextBox 1", 1, "Five models that never saw this tile, run at the Block 619593 cutoffs, nothing retuned")
+set_par(d, "TextBox 1", 1, "Five models that never saw this tile, run at the training-block cutoffs, nothing retuned")
 set_par(d, "TextBox 1", 2, BULLET + "Pits: 118 predicted against 62 drawn, recall 98%, single models average 96% (SD 2 points)")
 set_par(d, "TextBox 1", 3, BULLET + "Pads: 142 predicted against 86 drawn, recall 88%, single models average 86% (SD 1 point)")
 set_par(d, "TextBox 1", 4, BULLET + "Precision is a lower bound (52% pits, 54% pads): the tile may not be fully drawn")
@@ -268,15 +268,15 @@ set_notes(d, "Northern 750 m of Tile 616591. Left: red relief map with hand-draw
 
 d = made[38]
 set_par(d, "TextBox 2", 0, "Pits and pads scored on blocks they never saw, and on Tile 616591, which they never saw at all")
-set_par(d, "TextBox 2", 1, BULLET + "Pits – cross-validation on Block 619593 recovered 467 of 503 drawn pits, 93%; precision 63%")
+set_par(d, "TextBox 2", 1, BULLET + "Pits – cross-validation on the training block recovered 467 of 503 drawn pits, 93%; precision 63%")
 set_par(d, "TextBox 2", 2, BULLET + "Pads – 593 of 650, 91%; precision 59%")
 set_par(d, "TextBox 2", 3, BULLET + "Roads – 722 of 735 fully withheld segments, 98%, flagging 5.0% of the ground")
 set_par(d, "TextBox 2", 4, BULLET + "Tile 616591, never trained on: pits 98% (61 of 62), pads 88% (76 of 86)")
 set_par(d, "TextBox 2", 5, BULLET + "Tile 616591 flags 0.14% of the ground for pits and 11% for pads; precision is at least 52% and 54%, measured against what one person drew")
 set_notes(d, "The numbers, in plain terms, from the AGU poster.\n\n"
-          "Pits: found 467 of the 503 drawn pits in Block 619593 cross-validation, 93%, precision 63%. Pads: 593 of 650, 91%, precision 59%. "
-          "Roads: 722 of 735 whole-road-withheld segments, 98%, flagging 5% of the ground. Roads are scored on Block 619593 only.\n\n"
-          "Tile 616591: 98% of pits and 88% of pads, at the Block 619593 cutoffs, with nothing retuned. Recall at IoU 0.5 is 94% for pits and 67% for pads. "
+          "Pits: found 467 of the 503 drawn pits in the training block cross-validation, 93%, precision 63%. Pads: 593 of 650, 91%, precision 59%. "
+          "Roads: 722 of 735 whole-road-withheld segments, 98%, flagging 5% of the ground. Roads are scored on the training block only.\n\n"
+          "Tile 616591: 98% of pits and 88% of pads, at the training-block cutoffs, with nothing retuned. Recall at IoU 0.5 is 94% for pits and 67% for pads. "
           "One tile, not a region.\n\nResist ranking the three signs by flagged area: pits are small, pads broad, roads run everywhere.")
 
 d = made[39]
@@ -291,7 +291,7 @@ for r in p.runs[1:]:
 set_notes(d, "Nothing here is a confirmed well: no field visit, no records check. Everything is a candidate.\n\n"
           "One annotator drew all the labels, so every score is measured against one person's judgment. "
           "Precision is a lower bound because Tile 616591 may not be fully drawn.\n\n"
-          "Roads and drainage are scored on Block 619593 only. Tile 616591 holds no road or drainage labels.\n\n"
+          "Roads and drainage are scored on the training block only. Tile 616591 holds no road or drainage labels.\n\n"
           "Two areas in one county, from one 2019 survey, is not evidence of regional generalization.")
 
 d = made[40]
@@ -314,16 +314,16 @@ if 46 in made:
         if sh.has_table and sh.table.cell(1, 0).text == "DEM resolution":
             sh.table.cell(1, 1).text_frame.paragraphs[0].runs[0].text = "0.5 m"
 
-# --- house style: Block 619593 naming, colours, red band, fit above the band
+# --- house style: Training block naming, colours, red band, fit above the band
 for i, d in made.items():
     for sh in d.shapes:
         for tf in text_frames(sh):
             for p in tf.paragraphs:
                 for r in p.runs:
                     if re.search(r"\b9t\b", r.text):
-                        r.text = re.sub(r"\b9t\b", "Block 619593", r.text)
+                        r.text = re.sub(r"\b9t\b", "the training block", r.text).replace("the the ", "the ")
     nt = d.notes_slide.notes_text_frame
-    nt.text = re.sub(r"\b9t\b", "Block 619593", nt.text)
+    nt.text = re.sub(r"\b9t\b", "the training block", nt.text).replace("the the ", "the ")
     recolor(d)
     fit(d, all(s.shape_type != 13 and not s.has_table for s in d.shapes), i)
     add_band(d)

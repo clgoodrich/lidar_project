@@ -83,8 +83,8 @@ CAPS = {
               "A pit is a bowl with a raised rim, a pad is the flat work area and a road is the track to it. Panels are 60, 180 and 180 m wide."),
     "valid": ("Figure 5.", "Spatial cross-validation on 375 m blocks. Blue blocks are held out, grey blocks train the model, white blocks are unused."),
     "transfer": ("Figure 4.", "Northern 750 m of Tile 616591, unseen in training. (a) Red relief image map with hand-drawn pads (yellow dashed) "
-                 "and pits (blue). (b) Pads and pits predicted by the five fold models at the Block 619593 cutoffs. Bar 250 m."),
-    "errors": ("Figure 6.", "Three 50 m windows from held-out ground in Block 619593. (a) Found pit. (b) Missed pit. "
+                 "and pits (blue). (b) Pads and pits predicted by the five fold models at the training-block cutoffs. Bar 250 m."),
+    "errors": ("Figure 6.", "Three 50 m windows from held-out ground in the training block. (a) Found pit. (b) Missed pit. "
                "(c) Model pit with no hand label, which counts against precision. Blue fill is the model pit, blue outline the hand-drawn pit floor. Bars 10 m."),
 }
 
@@ -103,13 +103,13 @@ SECTIONS = [
     ]),
     ("Data", C1, None, [
         ("fig", "signs", 2.7, "Pit, pad, road on RRIM"),
-        ("text", "USGS 3DEP lidar (Heidemann 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. Block 619593 (4.5 km square, nine tiles, 17TPF619593 to 17TPF622596) holds all training and cross-validation. Tile 616591 (17TPF616591, 1.5 km square, 1.5 km west of the block) is used only for testing.|"
+        ("text", "USGS 3DEP lidar (Heidemann 2020), project PA_WesternPA_2019_D20, flown leaf-off Nov 2019 to Mar 2020, about 2.6 ground points per m2. The training block (4.5 km square, nine tiles, 17TPF619593 to 17TPF622596) holds all training and cross-validation. Tile 616591 (17TPF616591, 1.5 km square, 1.5 km west of the block) is used only for testing.|"
                  "Ground returns are triangulated (Delaunay) and gridded to a 0.5 m bare-earth model. Seven layers are derived: relief in 12.5 m "
                  "and 2.5 m windows, slope, topographic position, positive and negative openness (Yokoyama et al. 2002), and roughness.|"
-                 "We outlined 503 pits and 650 pads by hand in Block 619593 and 62 pits and 86 pads in Tile 616591, without the DEP well records."),
+                 "We outlined 503 pits and 650 pads by hand in the training block and 62 pits and 86 pads in Tile 616591, without the DEP well records."),
     ]),
     ("Testing Tile", C1, None, [
-        ("text", "Tile 616591 shares no ground with Block 619593. All five fold models run on it with Block 619593 cutoffs and nothing retuned. "
+        ("text", "Tile 616591 shares no ground with the training block. All five fold models run on it with the training-block cutoffs and nothing retuned. "
                  "It is the tile with the most hand-drawn pads in that region (86 pads, 62 pits). Scores are in Results."),
         ("fig", "transfer", 3.0, "Predictions on Tile 616591"),
     ]),
@@ -137,7 +137,7 @@ SECTIONS = [
                  "Recall at IoU 0.5 is 94% for pits and 67% for pads. Where a pad ends and a wide road begins is an arbitrary line, "
                  "so pad edges differ from ours even when the pad is found.|"
                  "Precision is a lower bound: Tile 616591 may not be fully drawn, so some unmatched detections may be real features we did not draw.|"
-                 "In cross-validation on Block 619593, with every block held out once, recall was 93% for pits and 91% for pads. "
+                 "In cross-validation on the training block, with every 375 m block held out once, recall was 93% for pits and 91% for pads. "
                  "Average precision was 0.82 and 0.75.|"
                  "Roads were not labelled on Tile 616591. On 735 held-out road segments the model recovers 98% and flags 5.0% of ground.|"
                  "Pits are the best target: sharpest outlines and the smallest search area."),
@@ -146,12 +146,12 @@ SECTIONS = [
 # Results table: ann712 CV5, F2 threshold per fold, IoU 0.3 (docs/iterations/LEADERBOARD.md, 2026-09-17).
 # Roads: recall_clean at thr 0.20 on 735 held-out segments; road precision is not object-scored, so it is left blank.
 TABLE = [("", "Recall", "Precision", "IoU 0.5 recall", "Flagged"),
-         ("Pits, Block 619593", "93%", "63%", "82%", "0.13%"),
-         ("Pads, Block 619593", "91%", "59%", "77%", "10%"),
-         ("Roads, Block 619593", "98%", "\u2014", "\u2014", "5.0%"),
+         ("Pits, training block", "93%", "63%", "82%", "0.13%"),
+         ("Pads, training block", "91%", "59%", "77%", "10%"),
+         ("Roads, training block", "98%", "\u2014", "\u2014", "5.0%"),
          ("Pits, Tile 616591", "98%", "\u226552%", "94%", "0.14%"),
          ("Pads, Tile 616591", "88%", "\u226554%", "67%", "11%")]
-TABLE_NOTE = ("Table 1. Block 619593: five-fold cross-validation (503 pits, 650 pads, 735 road segments). Tile 616591: unseen in training, "
+TABLE_NOTE = ("Table 1. Training block: five-fold cross-validation (503 pits, 650 pads, 735 road segments). Tile 616591: unseen in training, "
               "five-model ensemble (62 pits, 86 pads). F2 cutoff. A detection matches a hand outline when intersection over union (IoU) "
               "is at least 0.3. Flagged is the share of scored ground above the cutoff. Precision is a lower bound. "
               "Roads: 40 m segments, cutoff 0.20, no precision.")
