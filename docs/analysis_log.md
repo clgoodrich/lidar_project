@@ -17,6 +17,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+
+## 2026-11-29 — NISAR 9t deck: slide 2 matches the write-up's Previous Work
+
+- Deck https://claude.ai/artifact/6eM6yqY4S2TejLbTEFc68F version 46, slide 2: U-Net detectors 90% pits / 77% pads at 10 FP/km2 (LEADERBOARD 2026-09-23), footer and notes add 506 / 650 hand-drawn on 9t and DEP points 25% inside a pad, median 36 m.
+- Correction: the earlier "slides use 93% / 91%" was wrong for this deck, which had no detector numbers. Those F2 numbers are on the AGU poster (`agu_poster/_make_agu_poster_v1_20261126.py` and related), not changed here.
+
 ## 2026-11-29 — NISAR 9t write-up: detector figures from the newest leaderboard table
 
 - User: use the most recent. LEADERBOARD "Threshold-free ranking, pit and pad CV5, ann712 — 2026-09-23" (newer than the 09-17 F1/F2 rows): recall at 10 FP/km2, IoU 0.3, pits 0.903, pads 0.774 (vendor-ground U-Nets). Write-up now reads 90% / 77% at 10 false alarms per km2. Still 3 pages plus references.
