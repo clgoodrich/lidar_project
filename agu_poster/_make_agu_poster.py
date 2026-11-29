@@ -66,7 +66,7 @@ TAKEAWAY = "Airborne lidar finds 98% of well pits under forest canopy while flag
 FIG_FILES = {
     "intro": FIGS / "poster_pa_wells_locator.png",
     "signs": FIGS / "poster_signs_gallery_9t.png",
-    "hero": FIGS / "poster_hero_tileB.png",
+    "hero": FIGS / "poster_hero_tileB_naip.png",
     "valid": FIGS / "poster_cv_folds_pit_9t.png",
     "transfer": FIGS / "poster_pred_tile616591.png",
     "errors": FIGS / "poster_errors_9t.png",
@@ -74,7 +74,7 @@ FIG_FILES = {
 
 # Numbered captions in reading order. Scale and data source are stated for every map.
 CAPS = {
-    "hero": ("Figure 1.", "One 400 m window of Tile B, unseen in training. (a) Leaf-off aerial photograph (Planet, 10 April 2023, 3 m). "
+    "hero": ("Figure 1.", "One 400 m window of Tile B, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
              "(b) Red relief image map from bare-earth lidar. (c) Pad probability with hand-drawn pads (yellow dashed). "
              "(d) Pit probability with hand-drawn pits (blue), shown from black 0 to white 0.5. Mean of the five fold models. Bar 100 m, north up."),
     "intro": ("Figure 2.", "Documented orphan and abandoned wells (yellow points) in western Pennsylvania, on a "
@@ -388,7 +388,7 @@ def main() -> None:
         "Yokoyama, R., Shirasawa, M., & Pike, R. J. (2002). Visualizing topography by openness: A new application of image processing to digital elevation models. Photogrammetric Engineering & Remote Sensing, 68(3), 257–265.",
     ]
     ACK = ("Lidar from the USGS 3D Elevation Program, project PA_WesternPA_2019_D20. Well records from the Pennsylvania Department of Environmental Protection. "
-           "Aerial photograph in Figure 1: Planet Labs PBC, PlanetScope scene 20230410_154649_17_2490, 10 April 2023.")
+           "Aerial photograph in Figure 1: USDA Farm Service Agency, National Agriculture Imagery Program (NAIP), June 2022.")
     RW = 32.6
     for head, x, w, note in (("References", X0, RW, None), ("Acknowledgements", X0 + RW + 0.8, X1 - X0 - RW - 0.8, ACK)):
         text_box(s, x, FOOT_TOP - 0.1, w, 0.8, head, 40, INK)
