@@ -10,6 +10,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-11-29 — Full project readout
+
+- New `docs/project_readout_full_20261129.md` (about 700 lines): mission, naming (Area A = 9t, Tile B = 616591), data sources and metadata, pipeline and code map, current results (Area A CV, Tile B, roads, architecture comparison), side studies, NISAR, expansions, deliverables, rules, corrections ledger, limits, backlog, and stale-record warnings. Built from existing records only; nothing was rerun. Three items are marked unverified in the file.
+
 ## 2026-11-28 — NISAR 9t deck matched to the reviewed write-up
 
 - Deck https://claude.ai/artifact/6eM6yqY4S2TejLbTEFc68F, version 45.
