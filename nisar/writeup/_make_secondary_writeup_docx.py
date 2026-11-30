@@ -108,8 +108,8 @@ while i < len(lines):
         d.add_heading(ln[4:], level=2)
     elif ln.startswith("## "):
         h = d.add_heading(ln[3:], level=1)
-        if ln.startswith("## References"):
-            h.paragraph_format.page_break_before = True   # references sit outside the 3-page body
+        if ln.startswith(("## References", "## Addendum")):
+            h.paragraph_format.page_break_before = True   # references and addendum sit outside the 3-page body
     elif ln.startswith("# "):
         p = d.add_paragraph(ln[2:], style="Title")
         after_title = True
@@ -167,8 +167,8 @@ while i < len(lines):
         else:
             add_runs(p, ln)
             p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
-    if ln.startswith("## References"):
-        refs = True
+    if ln.startswith("## "):
+        refs = ln.startswith("## References")   # addendum after the references is body text again
     i += 1
 d.save(OUT)
 print("->", OUT)

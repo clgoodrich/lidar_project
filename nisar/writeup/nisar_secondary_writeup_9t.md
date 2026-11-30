@@ -12,15 +12,15 @@ Every radar image is covered in speckle, a random grain from the many small refl
 
 ## Previous Work
 
-This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. The PA DEP well records are a poor guide to these features. On tile 9t, only 25% of DEP well points fall inside a drawn pad, and the median point sits 36 meters from the nearest pad edge.
+This paper builds on our earlier lidar study (Goodrich, 2026). On a bare-earth lidar model, old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. The PA DEP well records are a poor guide to these features. At the President Township site in Venango County, where this paper is set, only 25% of DEP well points fall inside a drawn pad, and the median point sits 36 meters from the nearest pad edge.
 
-So we drew pits and pads by hand in QGIS from shaded-relief and slope images. The 506 drawn pits on 9t are shallow: the median outline is about 15 meters across and its dip about 0.4 meters deep. Our current detectors are U-Net neural networks that outline pits and pads directly on lidar terrain images. Tested by five-fold spatial cross-validation on tile 9t and allowing 10 false alarms per square kilometer, they found 90% of drawn pits and 77% of drawn pads. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
+So we drew pits and pads by hand in QGIS from shaded-relief and slope images. The 506 drawn pits there are shallow: the median outline is about 15 meters across and its dip about 0.4 meters deep. Our current detectors are U-Net neural networks that outline pits and pads directly on lidar terrain images. Tested by five-fold spatial cross-validation on the site and allowing 10 false alarms per square kilometer, they found 90% of drawn pits and 77% of drawn pads. Those hand-drawn features, rather than DEP points, are the targets here, and the lidar also supplies the ground height used to place the radar.
 
 ## Data
 
-Our test area is tile 9t in Venango County, a 4.5 × 4.5 km tile of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) with 506 drawn pits, 650 drawn pads, and 1,068 PA DEP well records (PA DEP, 2026). We used every usable NISAR date over the tile from 20 June to 16 November 2026, which comes to 32 acquisitions across three tracks (Table 1), downloaded from the Alaska Satellite Facility (ASF, 2026). Each has two polarizations at 5-meter spacing. HH is transmitted and received horizontally and favors the ground, while HV is transmitted horizontally and received vertically and favors the canopy. NISAR looks to the left of its flight path, so on the descending track it sits west of the tile and sees slopes from the west, while on the two ascending tracks it sees them from the east. A hillside facing the radar comes back bright, and dark from the other side. NASA also changed its processor in late October (ASF, 2026); because every measurement subtracts nearby ground from the same image, a uniform calibration shift cancels.
+Our test area, the President Township site, is a 4.5 × 4.5 km block of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) in President Township, Venango County, centered at 41.50° N, 79.54° W. It holds 506 drawn pits, 650 drawn pads, and 1,068 PA DEP well records (PA DEP, 2026). We used every usable NISAR date over the site from 20 June to 16 November 2026, which comes to 32 acquisitions across three tracks (Table 1), downloaded from the Alaska Satellite Facility (ASF, 2026). Each has two polarizations at 5-meter spacing. HH is transmitted and received horizontally and favors the ground, while HV is transmitted horizontally and received vertically and favors the canopy. NISAR looks to the left of its flight path, so on the descending track it sits west of the tile and sees slopes from the west, while on the two ascending tracks it sees them from the east. A hillside facing the radar comes back bright, and dark from the other side. NASA also changed its processor in late October (ASF, 2026); because every measurement subtracts nearby ground from the same image, a uniform calibration shift cancels.
 
-Table 1. NISAR tracks over tile 9t.
+Table 1. NISAR tracks over the President Township site.
 
 | Track | Pass | Looks toward | Incidence | Dates |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ Table 1. NISAR tracks over tile 9t.
 
 ### Can the Radar See the Ground?
 
-We never measured penetration directly, but three things in our data point the same way. When we lined the radar up against the lidar terrain, the hills and valleys matched best with the reflecting surface at about a tenth of canopy height, roughly 2 meters up in these stands. Ground under closed canopy is also barely brighter than open ground (AUC 0.50 to 0.56, where 0.5 means no difference; Hanley & McNeil, 1982), although most "open" pixels on 9t are small gaps still influenced by surrounding trees. Likewise, the summer-to-fall change under closed canopy was no different from the change over open ground (AUC 0.48 to 0.52). This fits the physics. Leaves are a few centimeters across, so the 24-centimeter wave passes them, while trunks and branches scatter it all year (Le Toan et al., 1992). The radar does reach the ground, but every pixel also carries trunk echo that dilutes a small change on the surface.
+We never measured penetration directly, but three things in our data point the same way. When we lined the radar up against the lidar terrain, the hills and valleys matched best with the reflecting surface at about a tenth of canopy height, roughly 2 meters up in these stands. Ground under closed canopy is also barely brighter than open ground (AUC 0.50 to 0.56, where 0.5 means no difference; Hanley & McNeil, 1982), although most "open" pixels at the site are small gaps still influenced by surrounding trees. Likewise, the summer-to-fall change under closed canopy was no different from the change over open ground (AUC 0.48 to 0.52). This fits the physics. Leaves are a few centimeters across, so the 24-centimeter wave passes them, while trunks and branches scatter it all year (Le Toan et al., 1992). The radar does reach the ground, but every pixel also carries trunk echo that dilutes a small change on the surface.
 
 ## Methodology
 
@@ -85,7 +85,7 @@ The biggest gap is a labeled set of pads with and without hardware from leaf-off
 
 ## Conclusion
 
-NISAR does not see well hardware on tile 9t. What first looked like steel at pads was mostly the bright faces of the hills they are cut into. Two signals did persist under every control we tried: pads read darker in fall and pits read brighter in summer. Whether the pit signal belongs to wells or to any wet dip in the ground is still open.
+NISAR does not see well hardware at the President Township site. What first looked like steel at pads was mostly the bright faces of the hills they are cut into. Two signals did persist under every control we tried: pads read darker in fall and pits read brighter in summer. Whether the pit signal belongs to wells or to any wet dip in the ground is still open.
 
 ## References
 
@@ -114,3 +114,7 @@ Small, D. (2011). Flattening gamma: Radiometric terrain correction for SAR image
 Touzi, R., Lopes, A., Bruniquel, J., & Vachon, P. W. (1999). Coherence estimation for SAR imagery. *IEEE Transactions on Geoscience and Remote Sensing*, 37(1), 135–149. https://doi.org/10.1109/36.739146
 
 U.S. Geological Survey. (2020). *PA_WesternPA_2019_D20* [Lidar point cloud]. 3D Elevation Program. https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/PA_WesternPA_2019_D20/
+
+## Addendum: Why We Left Out the Beta Dates
+
+NISAR's first images over the site, 11 dates from October 2025 to January 2026, came from NASA's early beta processing, and we tested whether they could still be used for relative comparisons. They cannot in their current form, for three reasons. First, their brightness is off by about 1 dB in HH and 2 dB in HV, and the error changes from date to date, so no season can be compared with another. Second, NASA placed them 2 to 4.6 meters off on the ground, about one pixel, which scrambles small targets; even after we placed them on the lidar ground ourselves, bright steady targets still read 1 to 3 dB dimmer than a year later, enough to fail the steadiness test. Third, the relative contrasts disagree with the later dates: pads read no darker than their surroundings in beta fall, against −0.13 dB in fall 2026. Every beta date is also a year earlier and mostly winter, so ground change and processing cannot be told apart.

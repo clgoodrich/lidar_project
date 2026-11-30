@@ -78,11 +78,11 @@ for trk, g in idx.groupby("track"):
         pair(fall.file[i], fall.file[i + 1], "2026_vs_12d_later", str(fall.date[i].date()), str(fall.date[i + 1].date()))
 
 df = pd.DataFrame(rows)
-out = A.RESULTS / "nisar_beta_year_pairs_steel_9t.csv"
+out = A.RESULTS / f"nisar_beta_year_pairs_steel_9t{'_slc' if A.STACK == 'slc' else ''}.csv"
 df.to_csv(out, index=False)
 g = df.groupby("kind")[["sbt_disp_median", "ground_disp_median", "sbt_share_under_0p125", "sbt_ratio_db_median"]].median()
 summ["by_kind_median"] = g.round(3).to_dict()
-(A.RESULTS / "nisar_beta_year_pairs_steel_9t.json").write_text(json.dumps(summ, indent=1))
+(out.with_suffix(".json")).write_text(json.dumps(summ, indent=1))
 pd.set_option("display.width", 200)
 print(df.round(3).to_string()); print(g.round(3)); print(json.dumps({k: v for k, v in summ.items() if k != "by_kind_median"}))
 print("->", out)

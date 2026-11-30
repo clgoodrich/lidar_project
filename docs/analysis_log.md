@@ -7,6 +7,15 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR beta placed on lidar; addendum on why beta is out
+
+- `_nisar_regeocode_lidar_9t.py --beta`: all 45 dates (11 beta) placed on lidar heights into nisar/derived/9t/nisar_slc_lidar_beta_5m/ (git-ignored rasters; post-June stack untouched). Beta needed -2.1 to -4.6 m slant; residuals after coreg <= 0.3 m. Per-date offsets: nisar/results/9t/nisar_slc_date_offsets_9t_beta.csv. Post-June per-track lidar offsets reused read-only.
+- Year-later pairs on this stack: steel pair dispersion 0.15 (NASA placement 0.35; 2026 12-day 0.093); 2026 still 1.0-3.1 dB brighter at steel (t090 1.0, t162 1.3-2.0, t026 3.1). Files nisar/results/9t/nisar_beta_year_pairs_steel_9t_slc.{csv,json} (script now tags _slc; the GSLC files it overwrote were restored from 6a60e1b).
+- Steel screen, all dates: SBT pixels 410/933/168; well hits 0-1.1%, same as decoys. Files nisar/results/9t/nisar_steel_*_9t_slc_beta.*
+- Pit/pad contrasts (matched): post-June reproduces the write-up (pads fall HH -0.13, pits summer HV +0.19). Beta: pads fall +0.04 (CI -0.03 to 0.12), winter -0.04 (no pad signal); pits beta fall HH +0.31 (CI 0.08-0.50), winter ~0. Files nisar/results/9t/*_matched_9t_slc_beta_5m.*
+- Decision (user): beta not usable in its current form. Addendum added after References in nisar/writeup/nisar_secondary_writeup_9t.md (body stays 3 pages; builder now page-breaks before the addendum and formats it as body). Deck dates slide line + notes (v47). PDF rebuilt; .docx not rebuilt because it is open in Word.
+
+
 ## 2026-11-29 — NISAR beta vs year-later pairs: steel targets are shifted, not lost
 
 - Why: user asked to compare beta only against dates a year later (same track, <= 5 days of day-of-year; 5 pairs) so season cancels.

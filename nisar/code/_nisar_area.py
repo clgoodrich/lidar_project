@@ -99,6 +99,9 @@ BETA = os.environ.get("NISAR_BETA") == "1"
 if BETA:
     DATE_FLOOR = "2025-01-01"
     TAG = f"{TAG}_beta"
+    if STACK == "slc":   # lidar-placed stack that includes beta lives in its own folder
+        GSLC = NISAR_DERIVED / "nisar_slc_lidar_beta_5m"
+        INDEX = GSLC / INDEX.name
 
 
 def usable(idx):

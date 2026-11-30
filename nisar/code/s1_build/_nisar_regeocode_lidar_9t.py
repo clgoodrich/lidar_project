@@ -47,12 +47,14 @@ import _nisar_geometry as geo  # noqa: E402
 import _fetch_nisar_gslc_window_9t as gfetch  # noqa: E402
 
 A = gfetch.A                      # --area picks 9t, 613590 or mkf (DEM tile N41 W080 covers 9t and 613590)
-TAG = A.TAG
+TAG = A.AREA_KEY if A.BETA else A.TAG   # --beta keeps source file names, writes elsewhere
 D9 = A.DATA
 RS = A.RSLC
 GS = A.GSLC
 NDEM = A.NISAR_ROOT / "derived" / "9t" / "nisar_dem" / "DEM_N41_00_W080_00_C01.tif"
 OUTD = A.NISAR_DERIVED / "nisar_slc_lidar_5m"
+if A.BETA:   # 2026-11-29 relaxed-rule run: whole stack incl. beta, in its own folder; post-June stack untouched
+    OUTD = A.NISAR_DERIVED / "nisar_slc_lidar_beta_5m"
 RES = A.RESULTS
 TIMING = "science/LSAR/GSLC/metadata/processingInformation/timingCorrections/frequencyA"
 
@@ -314,8 +316,8 @@ def run_v1(pairs):
     return rows
 
 
-OFFSETS = RES / f"nisar_slc_date_offsets_{TAG}.csv"
-TRACK_OFFSETS = RES / f"nisar_slc_track_offsets_{TAG}.csv"
+OFFSETS = RES / f"nisar_slc_date_offsets_{TAG}{'_beta' if A.BETA else ''}.csv"
+TRACK_OFFSETS = RES / f"nisar_slc_track_offsets_{TAG}.csv"   # --beta reuses the post-June per-track lidar offsets (read only)
 CORE = np.s_[41:941, 41:941]     # the lidar-covered 900 x 900 cells of the 981 x 981 window
 
 
