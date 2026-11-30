@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — User's write-up v3: typos fixed
+
+- 21 spelling/grammar fixes in nisar/writeup/Looking for Orphaned Wells from Orbit_v3.docx (ressiduals, hollows' interval, missing spaces/commas, hyphenated units, "control points" -> "control spots", "we search" -> "we searched", a dangling "point the same way" left by the trim). Word: 4 pages, References p4; its 13 remaining flags are technical terms and author names.
+
+
 ## 2026-11-29 — User's write-up: Figure 1 added, trimmed to 3 pages, captions below
 
 - Forked nisar/writeup/Looking for Orphaned Wells from Orbit_v2.docx (user's finished draft) to _v3.docx. Inserted Figure 1 (nisar/docs/figures/nisar_tile_lidar_radar_9t.png, 3.6 in) after "Placing the Radar on the Ground". Trimmed the user's text to fit 3 pages (Previous Work merged to one paragraph; Data look-direction, penetration, placement, persistent-scatterer and first-run paragraphs condensed; fixed "late October ASF, 2026)" paren); removed an empty Heading 1, 6 empty paragraphs, restyled the Results paragraph from Heading 1 to Normal. Table captions moved below their tables. Word: 4 pages total, References on page 4.
