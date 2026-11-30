@@ -7,6 +7,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR docs: every number says what it measures
+
+- Write-up: Table 2 caption now defines each row (steel = share of pads vs control spots with a steady bright pixel within 5 m; coherence = pad date-pairs with an unusual drop vs expected from control spots; dB = median feature-minus-ring beyond control spots); both AUCs say what they compare. Hollows sentence shortened to keep the body at 3 pages. docx/pdf rebuilt.
+- Process doc: excess defined above the brightness table, AUC rows explained, beta step spread stated as a standard deviation in dB. PDF rebuilt.
+
+
 ## 2026-11-29 — NISAR docs: steel-at-pads numbers given their meaning
 
 - "Gap shrank from 5.5 to 2.5 percentage points" said nothing about what was counted. Write-up Results and process doc now state it: share of pads with a steady bright pixel nearby vs control spots, 19.6% vs 14.1% slope-matched, 12.6% vs 10.1% after flattening. Write-up body kept at 3 pages (dropped "about as strong as the coherence result"). PDFs rebuilt; .docx not rebuilt (open in Word).

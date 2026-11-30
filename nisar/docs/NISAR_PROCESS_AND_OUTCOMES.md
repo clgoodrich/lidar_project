@@ -139,7 +139,7 @@ They were first excluded because they are not fully calibrated, and because ever
 A comparison within one image (feature minus ring) cancels a calibration shift that is the same everywhere, so we tested whether the beta dates could still serve such relative comparisons. All of these runs use the `--beta` switch; none changes a result in section 6.
 
 **Test 1. Is the beta error the same everywhere?** We paired each beta date with the same track a year later, within 5 days of the same calendar date. For each pair we measured the brightness step separately over open ground and forest, flat and steep ground, and the west and east of the block.
-- The step is large and changes date to date: HH +0.9 dB (spread 0.6), HV +2.1 dB (spread 1.2). Comparing one season with another is ruled out.
+- The 2026 image reads brighter than its beta partner by HH +0.9 dB and HV +2.1 dB on average, and that step differs from pair to pair (standard deviation 0.6 dB in HH, 1.2 dB in HV). Comparing one season with another is ruled out.
 - Open against forest is uniform (HH −0.05 dB, HV −0.02 dB).
 - Track 162 tilts 0.3 to 0.7 dB from west to east in HV, and steep ground reads about 0.2 dB lower in HH. Over a 30 m ring the tilt is about 0.005 dB, so it would cancel.
 
@@ -164,7 +164,7 @@ A comparison within one image (feature minus ring) cancels a calibration shift t
 
 ### Pit and pad brightness
 
-Excess over matched control spots, swap test with 40 control spots per site.
+Excess: the median of each feature's brightness minus its ring, beyond the same measure at its control spots. Negative means darker. Swap test with 40 control spots per site.
 
 | Feature | Measure | Excess (dB) | 95% interval | Swap p |
 |---|---|---|---|---|
@@ -208,6 +208,8 @@ Share of pads, and of their matched control spots, with a steady bright pixel wi
 | Plus HH/HV filter, any track | 11.7% | 9.6% | 0.096 |
 | Sub-look coherence score | AUC 0.505 | | 0.26 |
 | Composite score | AUC 0.48 | | 0.74 |
+
+The two score rows are not hit rates. AUC is the chance that a pad scores higher than one of its control spots; 0.5 means the score cannot tell them apart.
 
 By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 3.5% (p = 0.007), track 162 1.9% vs 3.7% (p = 0.99).
 

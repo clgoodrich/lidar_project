@@ -30,7 +30,7 @@ Table 1. NISAR tracks over the training block.
 
 ### Can the Radar See the Ground?
 
-We never measured penetration directly, but three things in our data point the same way. When we lined the radar up against the lidar terrain, the hills and valleys matched best with the reflecting surface at about a tenth of canopy height, roughly 2 meters up in these stands. Ground under closed canopy is also barely brighter than open ground (AUC 0.50 to 0.56, where 0.5 means no difference; Hanley & McNeil, 1982), although most "open" pixels at the site are small gaps still influenced by surrounding trees. Likewise, the summer-to-fall change under closed canopy was no different from the change over open ground (AUC 0.48 to 0.52). This fits the physics. Leaves are a few centimeters across, so the 24-centimeter wave passes them, while trunks and branches scatter it all year (Le Toan et al., 1992). The radar does reach the ground, but every pixel also carries trunk echo that dilutes a small change on the surface.
+We never measured penetration directly, but three things in our data point the same way. When we lined the radar up against the lidar terrain, the hills and valleys matched best with the reflecting surface at about a tenth of canopy height, roughly 2 meters up in these stands. Ground under closed canopy is also barely brighter than open ground: the chance that a closed-canopy pixel outshines an open one (AUC) is 0.50 to 0.56, where 0.5 means no difference (Hanley & McNeil, 1982), although most "open" pixels at the site are small gaps still influenced by surrounding trees. Likewise, the summer-to-fall change under closed canopy was no different from the change over open ground (AUC 0.48 to 0.52, same measure). This fits the physics. Leaves are a few centimeters across, so the 24-centimeter wave passes them, while trunks and branches scatter it all year (Le Toan et al., 1992). The radar does reach the ground, but every pixel also carries trunk echo that dilutes a small change on the surface.
 
 ## Methodology
 
@@ -54,7 +54,7 @@ The pit result raised its own question. Pits might be brighter in summer simply 
 
 ## Results
 
-Table 2. First run versus stricter controls. Ranges give the spread across the stricter variants (slope-matched, terrain-corrected, per track).
+Table 2. First run versus stricter controls. Steel: share of pads versus their control spots with a steady bright pixel within 5 m. Coherence: pad date-pairs with an unusually large coherence drop, against the number expected from control spots. dB rows: median brightness of feature minus ring, beyond the same for control spots. Ranges span the stricter variants.
 
 | Test | First run | Stricter controls | Reading |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Table 2. First run versus stricter controls. Ranges give the spread across the s
 
 Matching on slope made pads look better at first, with a steady bright pixel near 19.6% of pads against 14.1% of control spots; dividing out the bright hillsides cut that to 12.6% against 10.1%. Steel on the flat part of a pad would have survived that correction, so most of what we saw was the lit slope beside the pad. The residual is borderline and could be cut-bank brightening the correction missed or a few pads with hardware. The track split points the same way. Tracks 90 and 162 look in the same direction, yet only 162, the most oblique track, reverses, which points to an incidence-angle or canopy-path effect rather than steel on the surface.
 
-The hollows landed between zero and the pit value, with a 95% confidence interval wide enough to include both, so the test could not tell us whether the pit signal is about wells or about dips.
+The hollows' interval includes both zero and the pit value, so they cannot tell wells from dips.
 
 ## Discussion
 
