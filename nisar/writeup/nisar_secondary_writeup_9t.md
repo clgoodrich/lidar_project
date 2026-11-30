@@ -73,7 +73,7 @@ The hollows' interval includes both zero and the pit value, so they cannot tell 
 
 ### What Did Not Work
 
-Steel detection did not work at pads or at DEP wells, and neither filter found anything. The DEP-point test could not rule out wellhead steel on its own, because DEP points sit far outside the 6-meter hit radius (see Previous Work). The building check we hoped would confirm our placement also failed, since only 2 of the 18 buildings we marked sit inside the lidar coverage, and neither stood out clearly enough to locate.
+Steel detection did not work at pads or at DEP wells, and neither filter found anything. The DEP-point test could not rule out wellhead steel on its own, because DEP points sit far outside the 6-meter hit radius (see Previous Work).
 
 ### Limitations
 
@@ -81,7 +81,7 @@ Only 469 of the 650 pads had five slope-matched control spots, and the ones that
 
 ## Future Work
 
-The biggest gap is a labeled set of pads with and without hardware from leaf-off aerial imagery, so a steel detector can be tested against a known answer. A second lidar tile would supply enough natural hollows to settle the pit question. A corner reflector, a metal target at a known position, would check our placement. Dry dates in fall 2027 would tell us how much of the pad darkening is season and how much is wet ground.
+The first need is more NISAR dates: we have 8 to 12 per track, the steel screen was built for 20 to 30, and each 12-day pass adds one free. Next is a set of pads labeled with and without hardware from leaf-off imagery, to test a steel detector against a known answer. A second lidar tile would add hollows to settle the pit question. A corner reflector at a known position would check our placement, so far tested only against simulated radar. Dry fall 2027 dates would separate season from wet ground in the pad darkening.
 
 ## Conclusion
 

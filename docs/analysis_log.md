@@ -7,6 +7,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — Building check dropped; Future Work leads with more NISAR dates
+
+- Rerun on the user's 21 points: 5 inside the lidar (U13, U14, U19-U21); peaks -0.9 to 10.2 dB, errors 0-32 m in no common direction, and the nDSM footprint picks up canopy near trees. User: buildings outside the lidar should never have been used. Placement check by buildings removed from write-up (What Did Not Work) and process doc; placement limit now stated with the corner-reflector step.
+- Future Work (write-up, process doc, deck plan slide v50) now leads with collecting more NISAR dates: 8-12 per track vs 20-30 for the steel screen. Write-up Future Work tightened to keep the body at 3 pages.
+
+
 ## 2026-11-29 — Building placement check rerun on the user's 18 buildings
 
 - User replaced the 9 unreviewed NAIP labels (most were not buildings) with 18 points of their own in nisar/results/9t/nisar_building_checks_points_9t.gpkg (layer buildings; U13 = old point5).

@@ -238,7 +238,7 @@ By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 
 Wells sit at chance. This test cannot rule out wellhead steel on its own: only 25% of DEP points fall inside a drawn pad, and the median point is 36 m from the pad edge, far outside the 6 m radius.
 *Limit.* The steadiness cutoff was designed for about 30 dates. The block has 8 to 12 per track.
 
-**A check with a known answer.** A building marked at 41.502787, −79.519712 has a steady bright pixel 2.5 m away on track 162. A building is far bigger than a wellhead, so this does not show the test would catch small steel. For the placement check we marked 18 buildings on 2022 aerial photos. Only 2 sit inside the lidar coverage, which the check needs for the building's walls. Their brightest nearby pixels were only 0 to 6 dB above background, against 12 to 28 dB for real bright targets, so the check could not locate them reliably.
+**A check with a known answer.** A building marked at 41.502787, −79.519712 has a steady bright pixel 2.5 m away on track 162. A building is far bigger than a wellhead, so this does not show the test would catch small steel.
 
 ### Pool pits
 
@@ -286,11 +286,11 @@ A pit would have to move far more than a millimetre to stand out from 5 to 7 mm 
 
 | Step | Why |
 |---|---|
+| Keep collecting NISAR dates on all three tracks | 8 to 12 dates per track and 2 or 3 fall dates are too few. The steel screen was built for 20 to 30, persistent-scatterer step 2 needs about 20 on one track, and a snow-free winter would add the missing leaf-off season. Each 12-day pass adds a date per track at no cost |
 | Pads labelled with and without hardware from leaf-off aerial imagery | Tests a steel detector against a known answer |
 | A second lidar block with more natural hollows | Settles whether the pit signal is about wells or dips |
-| A corner reflector or surveyed point on the block | Checks our placement directly |
+| A corner reflector or surveyed point on the block | Placement is checked only against a lidar-simulated radar image; buildings cannot do it here, because almost none sit inside the lidar and those that do are small and among trees |
 | Dry fall dates in 2027 | Separates season from wet ground in the pad darkening |
-| Rerun every test as new dates arrive | More fall dates, and enough dates for persistent-scatterer step 2 (motion at steady pixels) |
 | Possible: a Sentinel-1 cross-check at pits | A real ground marker should show on an independent radar |
 
 ## 11. Withdrawn from earlier versions
