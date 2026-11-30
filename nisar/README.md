@@ -11,18 +11,26 @@ Prediction, candidate ranking and discovery are outside the present scope.
 
 ## The answer so far
 
-- Strongest lead. A small brightness contrast at 506 mapped pits (+0.25 dB in fall HH, +0.19 dB in summer HV, against decoys). It is not yet tied to well sites in particular.
-- Secondary lead. Slightly more loss of signal stability at pads (169 events against 136.4 expected).
-- No marker. Pad brightness, steel, water and motion.
+Updated 2026-11-30. Training block (nine tiles, 17TPF619593 to 17TPF622596), June 2026 onward only.
+
+- **Pits read brighter in summer HV**: +0.21 dB above their surrounding ring, beyond the same at control spots (95% interval +0.13 to +0.28). Well-free hollows give +0.09 dB (−0.29 to +0.41), so a well link is not shown. The old +0.25 dB fall HH figure came from beta dates and is withdrawn.
+- **Pads read darker in fall HH**: −0.13 dB.
+- **Steel at pads**: 19.6% vs 14.1% of slope-matched controls (p 0.0009), falling to 12.6% vs 10.1% (p 0.065) after terrain correction. Mostly lit slopes; borderline residual.
+- **Pad coherence**: 205 drops vs 182 expected (p 0.056). Borderline.
+- **Steel at DEP well points**: uninformative, because DEP points sit a median 36 m from their pads.
+- **Placement**: 46 of 48 blocks within 2.5 m of the lidar.
+- **Beta dates (Oct 2025 – Jan 2026)**: tested 29 Nov, not usable in their current form.
+- **No marker**: motion (atmosphere, not creep), pool pits.
 - The Sentinel-1 C-band cross-check found no pit signal in coherence, motion or steady bright targets.
 - The classifier and candidate-scoring work was archived on 2026-11-15 (`nisar/archive/prediction/`).
 
 ## Read these first
 
 0. `nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md`. The whole story in plain language.
-1. `nisar/docs/NISAR_FINDINGS.md`. The findings and the numbers.
-2. `nisar/docs/NISAR_METHODS.md`. How every number was made.
-3. `nisar/writeup/nisar_project_status_brief.md`. One page on where things stand.
+1. `nisar/writeup/nisar_secondary_writeup_9t.md` (.docx, .pdf). The 3-page write-up.
+2. `nisar/docs/nisar_technical_writeup_9t.md` and `nisar/docs/nisar_pipeline_spec_9t.md`. Technical detail and every number.
+3. `docs/iterations/nisar_branch2_secondary_9t.md`. The 26–29 Nov tests, including beta.
+- Older, prediction-era (October): `nisar/docs/NISAR_FINDINGS.md`, `nisar/docs/NISAR_METHODS.md`, `nisar/writeup/nisar_project_status_brief.md`. Kept for the record; superseded.
 4. `nisar/reviews/nisar_adversarial_20261109/REPORT.md`. An independent adversarial review, and what was fixed.
 
 ## What is in the folder

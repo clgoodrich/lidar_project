@@ -1,5 +1,7 @@
 # NISAR L-band radar: findings (9t, Venango County, Pennsylvania)
 
+> **Superseded (note added 2026-11-30).** This is the October prediction-era record, kept as written. Current results: `nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md`, `nisar/writeup/nisar_secondary_writeup_9t.md`, `nisar/docs/nisar_technical_writeup_9t.md`. Numbers here may use beta dates or NASA placement and should not be quoted.
+
 Written 2026-10-27. Methods and file lists are in `nisar/docs/NISAR_METHODS.md`. Full tables are in `nisar/docs/iterations/nisar_checks_9t.md`.
 
 ## Bottom line

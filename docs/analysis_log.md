@@ -7,6 +7,18 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-30 — NISAR technical docs brought up to date
+
+- Why: the technical write-up, spec, iteration doc, leaderboard and README still held 26 Nov numbers, the unreviewed building labels, beta dates as future work, and DEP steel as a negative result.
+- `nisar/docs/nisar_technical_writeup_9t.md`: placement 46/48; DEP test uninformative; 5.2 superseded note with slope-matched and terrain-corrected steel; 5.3 top-40 labels marked unreviewed/not used; newest pit/pad/hollows numbers; limitations and next steps (buildings dropped, beta tested and unusable, more NISAR dates first).
+- `nisar/docs/nisar_pipeline_spec_9t.md`: new §4a newest results; next steps updated.
+- `docs/iterations/nisar_branch2_secondary_9t.md`: §1 building rerun on the user's 21 points and dropped; new §9 beta tests; reproduce commands.
+- `docs/iterations/LEADERBOARD.md`: NISAR site-contrast table.
+- `nisar/README.md`: answer-so-far rewritten (withdrawn +0.25 dB beta figure removed); reading order points to current docs.
+- `NISAR_FINDINGS.md`, `NISAR_METHODS.md`, `nisar_project_status_brief.md`: superseded banner only; left as historical records. Design write-up, adversarial review and appendix unchanged (dated records).
+
+---
+
 ## 2026-11-29 — User's write-up v3: typos fixed
 
 - 21 spelling/grammar fixes in nisar/writeup/Looking for Orphaned Wells from Orbit_v3.docx (ressiduals, hollows' interval, missing spaces/commas, hyphenated units, "control points" -> "control spots", "we search" -> "we searched", a dangling "point the same way" left by the trim). Word: 4 pages, References p4; its 13 remaining flags are technical terms and author names.

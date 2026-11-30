@@ -1,5 +1,7 @@
 # NISAR work in this repository: data, methods, results and limits
 
+> **Superseded (note added 2026-11-30).** This is the October prediction-era record, kept as written. Current results: `nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md`, `nisar/writeup/nisar_secondary_writeup_9t.md`, `nisar/docs/nisar_technical_writeup_9t.md`. Numbers here may use beta dates or NASA placement and should not be quoted.
+
 Written 2026-10-26, revised the same day after two outside reviews (Section 14). This file is for an outside reader who wants to judge the method. It says what data we hold, what each test does, where every script and output lives, what the results are, and where the weak points are. Numbers come from the files named beside them. Nothing here has been peer reviewed.
 
 ## 1. The question and the short answer

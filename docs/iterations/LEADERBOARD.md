@@ -582,3 +582,19 @@ Follow-up checks of 2026-10-27 (`nisar/docs/iterations/nisar_followup_checks_9t.
 | Repeated decoy locations dropped (2026-11-03). Pits (4,392 of 4,890 distinct) | rich lidar 0.973, NISAR 0.765 (was 0.829), NISAR + rich 0.970, gain -0.004 (-0.009 to -0.000) |
 | Same, pads with local 1,500 m decoys (2,498 of 2,970 distinct) | rich lidar 0.925, NISAR 0.601 (was 0.479), NISAR + rich 0.916, gain -0.008 (-0.025 to +0.003) |
 
+
+## NISAR site contrasts, training block, June 2026 onward (2026-11-27 to 2026-11-29)
+
+Not a detector score. Each value is a feature-minus-ring contrast beyond the same at control spots, or a hit-rate comparison. Docs: `docs/iterations/nisar_branch2_secondary_9t.md`, `nisar/docs/nisar_technical_writeup_9t.md`.
+
+| Test | Controls | Result |
+|---|---|---|
+| Pits, summer HV brightness | 40 per site | +0.21 dB (95% CI +0.13 to +0.28) |
+| Pads, fall HH brightness | 40 / slope-matched | −0.13 dB |
+| Well-free hollows (89), summer HV | slope-matched | +0.09 dB (−0.29 to +0.41) |
+| Steel at pads, any track | canopy + slope matched (469 pads) | 19.6% vs 14.1%, p 0.0009 |
+| Same, terrain-flattened | same | 12.6% vs 10.1%, p 0.065 |
+| Pad coherence drops | slope-matched | 205 vs 182, p 0.056 |
+| Steel at DEP well points | canopy | uninformative (DEP points median 36 m from pad) |
+| Placement blocks within 2.5 m | lidar simulation | 46 / 48 |
+| Beta dates, lidar-placed (Oct 2025 – Jan 2026) | year-apart pairs | steel pixels 1–3 dB dimmer, wells 0–1.1% hits; pads fall +0.04 dB; pits fall HH +0.31 dB → not usable |

@@ -1,5 +1,7 @@
 # NISAR 9t — Branch 2 secondary analysis (26–27 Nov 2026)
 
+Updated 2026-11-30: §1 building check dropped; §9 beta-date tests added.
+
 Source for a later 3-page write-up. Each item: why, what was run, result, reading.
 Branch 1 (baseline) files in `nisar/results/9t/` are not touched. Branch 2 outputs go to `nisar/results/9t/v2/`.
 
@@ -19,6 +21,7 @@ Branch 1 (baseline) files in `nisar/results/9t/` are not touched. Branch 2 outpu
 - Result: only 1 of 9 buildings (T4) is inside the 9t lidar tile. The other 8 sit where radar is placed on NASA's DEM.
 - T4: ascending peaks 1.7 m from the east wall, 9 m off north-south. Descending peak 30 m away (not the building).
 - Reading: no conclusion. Needs neighbouring-tile lidar or a corner reflector.
+- **Rerun 2026-11-29 on the user's own points, then dropped.** The 9 NAIP 'buildings' above were never reviewed by the user, and most were not buildings. The user placed 21 points (`nisar/results/9t/nisar_building_checks_points_9t.gpkg`, layer `buildings`; boundary layer `lidar_tile_boundary`). Only 5 sit inside the lidar tile (x 619500–624000, y 4593000–4597500); their echoes are weak and the errors random (median |E–W| 5.5 m, |N–S| 4.9 m on t26). Results: `nisar/results/9t/nisar_building_geoloc_summary_9t_slc_user.json`. Decision: buildings cannot check placement here; removed from all audience documents. Next step is a corner reflector or surveyed point.
 - Files: `nisar/code/s5_eval/_nisar_building_geoloc_9t.py`, `nisar/results/9t/nisar_building_geoloc_summary_9t_slc.json`.
 
 ## 2. Troposphere vs fitted range offsets (Track 2B)
@@ -97,6 +100,16 @@ Branch 1 (baseline) files in `nisar/results/9t/` are not touched. Branch 2 outpu
 - Hardware truth set: needs PASDA leaf-off imagery or field visit.
 - Winter P05036+ stack, multi-county benchmark, Sentinel-1 cross-check, PS motion: need data not yet released or more dates.
 
+## 9. Beta dates, Oct 2025 – Jan 2026 (29 Nov)
+
+- Why: 11 more dates, including the only fall/winter of 2025; tested whether relative (feature-minus-ring) contrasts survive beta calibration.
+- How: opt-in `--beta` switch in `nisar/code/_nisar_area.py` (DATE_FLOOR stays default); all outputs tagged `_beta`.
+- Year-apart pairs (same track, ±5 days): 2026 brighter by HH +0.9 dB (SD 0.6), HV +2.1 dB (SD 1.2), varying by date; same over forest and open; t162 has an E–W HV tilt.
+- Steel, NASA placement: steady pixels ~10,400 → ~200; beta steel ~1 pixel off, same-pixel step 5.5–7.7 dB; max within 15 m matches within 0.2 dB.
+- Beta placed on lidar (slant shifts −2.1 to −4.6 m, residuals ≤0.3 m): steel pixels still 1–3 dB dimmer; wells 0–1.1% hits. Pads beta fall +0.04, winter −0.04 dB; pits beta fall HH +0.31 dB. 2026 dates reproduce (pads −0.13, pits HV +0.19).
+- Reading: **not usable in current form.** Date-varying calibration step, steel fails even on lidar placement, and beta is a year earlier so ground change and processing cannot be separated.
+- Files: `nisar/code/s7_analysis/_nisar_beta_gate_9t.py`, `nisar/code/s7_analysis/_nisar_beta_year_pairs_9t.py`, `nisar/results/9t/nisar_beta_gate_summary_9t.json`, `nisar/results/9t/nisar_beta_year_pairs_steel_9t_slc.json`, `nisar/results/9t/*_beta*`.
+
 ## Reproduce
 
 ```
@@ -110,5 +123,11 @@ python nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --v2 --
 python nisar/code/s5_eval/_nisar_hollows_9t.py
 python nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --v2 --match --pits-file nisar/derived/9t/nisar_hollows_polygons_9t.gpkg --tag hollows
 python nisar/code/s5_eval/_nisar_dips_export_9t.py
+python nisar/code/s5_eval/_nisar_building_geoloc_9t.py --slc --user-points
+python nisar/code/s7_analysis/_nisar_beta_gate_9t.py
+python nisar/code/s7_analysis/_nisar_beta_year_pairs_9t.py --slc
+python nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --beta
+python nisar/code/s5_eval/_nisar_steel_9t.py --slc --beta
+python nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --match --beta
 python nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --v2 --match --pits-file nisar/derived/9t/nisar_hollows_floor10_polygons_9t.gpkg --tag hollows_floor10
 ```

@@ -1,5 +1,7 @@
 # NISAR work: where it stands
 
+> **Superseded (note added 2026-11-30).** This is the October prediction-era record, kept as written. Current results: `nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md`, `nisar/writeup/nisar_secondary_writeup_9t.md`, `nisar/docs/nisar_technical_writeup_9t.md`. Numbers here may use beta dates or NASA placement and should not be quoted.
+
 Compiled 2026-11-11 from the project record. It gathers every NISAR thread in one place. Nothing here is new analysis.
 
 Sources. `nisar/docs/NISAR_FINDINGS.md`, `nisar/docs/NISAR_METHODS.md`, `nisar/writeup/README.md`, `nisar/docs/iterations/nisar_*.md`, `docs/analysis_log.md`, `docs/iterations/BACKLOG.md`, `nisar/reviews/nisar_adversarial_20261109/REPORT.md` and `docs/plans/project_next_steps_outline.md`.
