@@ -1,0 +1,24 @@
+track 26: 8 dates, SBT pixels 1274 (0.1324% of valid)
+track 90: 12 dates, SBT pixels 1292 (0.1343% of valid)
+track 162: 12 dates, SBT pixels 507 (0.0527% of valid)
+group
+active         617
+plugged        271
+abandoned      174
+not_drilled     10
+         group  n_wells  n_decoys  canopy_cover_median  wells_sbt_any_track  decoys_sbt_any_track  odds_ratio_any  p_any  wells_sbt_2plus_tracks  decoys_sbt_2plus_tracks  odds_ratio_2plus  p_2plus  auc_brightness_wells_gt_decoys  auc_steadiness_wells_gt_decoys  p_brightness  bright_max_db_median_wells  bright_max_db_median_decoys
+0       active      617      3018                 0.52                0.013                 0.018            0.73   0.49                     0.0                    0.001               0.0      1.0                           0.515                           0.504         0.250                        2.48                         2.39
+1      plugged      271      1324                 0.40                0.004                 0.009            0.40   0.71                     0.0                    0.000               NaN      1.0                           0.515                           0.472         0.420                        2.47                         2.43
+2    abandoned      174       863                 0.52                0.011                 0.012            0.99   1.00                     0.0                    0.000               NaN      1.0                           0.552                           0.511         0.031                        2.49                         2.39
+3  not_drilled       10        50                 0.28                0.000                 0.040            0.00   1.00                     0.0                    0.000               NaN      1.0                           0.372                           0.502         0.210                        1.15                         2.43
+                 cover        group  n_wells  wells_sbt_any_track  decoys_sbt_any_track  auc_brightness  auc_steadiness
+0    open_cover_lt0p30       active      232                0.009                 0.017           0.519           0.494
+1    open_cover_lt0p30      plugged      112                0.009                 0.015           0.507           0.444
+2    open_cover_lt0p30    abandoned       69                0.029                 0.015           0.529           0.488
+3    open_cover_lt0p30  not_drilled        5                0.000                 0.040           0.384           0.464
+4  canopy_cover_ge0p30       active      385                0.016                 0.018           0.512           0.511
+5  canopy_cover_ge0p30      plugged      159                0.000                 0.005           0.521           0.493
+6  canopy_cover_ge0p30    abandoned      105                0.000                 0.010           0.566           0.521
+7  canopy_cover_ge0p30  not_drilled        5                0.000                 0.040           0.352           0.576
+registration {'best_shift_m': [20, 15], 'best_hit_rate': 0.028, 'zero_shift_hit_rate': 0.013, 'median_hit_rate_over_shifts': 0.015}
+done nisar_steel

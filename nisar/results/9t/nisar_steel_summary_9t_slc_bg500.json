@@ -1,0 +1,304 @@
+{
+  "params": {
+    "da_max": 0.25,
+    "bright_sd": 3.0,
+    "bright_db_by_track": {
+      "26": 7.398,
+      "90": 7.268,
+      "162": 6.691
+    },
+    "radius_m": 6.0,
+    "background_m": 500.0,
+    "n_decoy": 5,
+    "seed": 20261007
+  },
+  "tracks": {
+    "26": {
+      "n_dates": 8,
+      "sbt_pixels": 1444
+    },
+    "90": {
+      "n_dates": 12,
+      "sbt_pixels": 1256
+    },
+    "162": {
+      "n_dates": 12,
+      "sbt_pixels": 474
+    }
+  },
+  "by_status": [
+    {
+      "group": "active",
+      "n_wells": 617,
+      "n_decoys": 3018,
+      "canopy_cover_median": 0.5199999809265137,
+      "wells_sbt_any_track": 0.011,
+      "decoys_sbt_any_track": 0.018,
+      "odds_ratio_any": 0.63,
+      "p_any": 0.3,
+      "wells_sbt_2plus_tracks": 0.0,
+      "decoys_sbt_2plus_tracks": 0.001,
+      "odds_ratio_2plus": 0.0,
+      "p_2plus": 1.0,
+      "auc_brightness_wells_gt_decoys": 0.517,
+      "auc_steadiness_wells_gt_decoys": 0.504,
+      "p_brightness": 0.17,
+      "bright_max_db_median_wells": 2.45,
+      "bright_max_db_median_decoys": 2.4
+    },
+    {
+      "group": "plugged",
+      "n_wells": 271,
+      "n_decoys": 1324,
+      "canopy_cover_median": 0.4000000059604645,
+      "wells_sbt_any_track": 0.004,
+      "decoys_sbt_any_track": 0.008,
+      "odds_ratio_any": 0.49,
+      "p_any": 0.7,
+      "wells_sbt_2plus_tracks": 0.0,
+      "decoys_sbt_2plus_tracks": 0.0,
+      "odds_ratio_2plus": NaN,
+      "p_2plus": 1.0,
+      "auc_brightness_wells_gt_decoys": 0.507,
+      "auc_steadiness_wells_gt_decoys": 0.472,
+      "p_brightness": 0.7,
+      "bright_max_db_median_wells": 2.4,
+      "bright_max_db_median_decoys": 2.45
+    },
+    {
+      "group": "abandoned",
+      "n_wells": 174,
+      "n_decoys": 863,
+      "canopy_cover_median": 0.5199999809265137,
+      "wells_sbt_any_track": 0.017,
+      "decoys_sbt_any_track": 0.012,
+      "odds_ratio_any": 1.5,
+      "p_any": 0.47,
+      "wells_sbt_2plus_tracks": 0.0,
+      "decoys_sbt_2plus_tracks": 0.0,
+      "odds_ratio_2plus": NaN,
+      "p_2plus": 1.0,
+      "auc_brightness_wells_gt_decoys": 0.552,
+      "auc_steadiness_wells_gt_decoys": 0.511,
+      "p_brightness": 0.032,
+      "bright_max_db_median_wells": 2.54,
+      "bright_max_db_median_decoys": 2.37
+    },
+    {
+      "group": "not_drilled",
+      "n_wells": 10,
+      "n_decoys": 50,
+      "canopy_cover_median": 0.2800000011920929,
+      "wells_sbt_any_track": 0.0,
+      "decoys_sbt_any_track": 0.02,
+      "odds_ratio_any": 0.0,
+      "p_any": 1.0,
+      "wells_sbt_2plus_tracks": 0.0,
+      "decoys_sbt_2plus_tracks": 0.0,
+      "odds_ratio_2plus": NaN,
+      "p_2plus": 1.0,
+      "auc_brightness_wells_gt_decoys": 0.382,
+      "auc_steadiness_wells_gt_decoys": 0.502,
+      "p_brightness": 0.25,
+      "bright_max_db_median_wells": 1.09,
+      "bright_max_db_median_decoys": 2.54
+    }
+  ],
+  "by_status_and_canopy": [
+    {
+      "cover": "open_cover_lt0p30",
+      "group": "active",
+      "n_wells": 232,
+      "wells_sbt_any_track": 0.009,
+      "decoys_sbt_any_track": 0.017,
+      "auc_brightness": 0.524,
+      "auc_steadiness": 0.494
+    },
+    {
+      "cover": "open_cover_lt0p30",
+      "group": "plugged",
+      "n_wells": 112,
+      "wells_sbt_any_track": 0.009,
+      "decoys_sbt_any_track": 0.011,
+      "auc_brightness": 0.489,
+      "auc_steadiness": 0.444
+    },
+    {
+      "cover": "open_cover_lt0p30",
+      "group": "abandoned",
+      "n_wells": 69,
+      "wells_sbt_any_track": 0.043,
+      "decoys_sbt_any_track": 0.015,
+      "auc_brightness": 0.525,
+      "auc_steadiness": 0.488
+    },
+    {
+      "cover": "open_cover_lt0p30",
+      "group": "not_drilled",
+      "n_wells": 5,
+      "wells_sbt_any_track": 0.0,
+      "decoys_sbt_any_track": 0.0,
+      "auc_brightness": 0.384,
+      "auc_steadiness": 0.464
+    },
+    {
+      "cover": "canopy_cover_ge0p30",
+      "group": "active",
+      "n_wells": 385,
+      "wells_sbt_any_track": 0.013,
+      "decoys_sbt_any_track": 0.019,
+      "auc_brightness": 0.513,
+      "auc_steadiness": 0.511
+    },
+    {
+      "cover": "canopy_cover_ge0p30",
+      "group": "plugged",
+      "n_wells": 159,
+      "wells_sbt_any_track": 0.0,
+      "decoys_sbt_any_track": 0.005,
+      "auc_brightness": 0.52,
+      "auc_steadiness": 0.493
+    },
+    {
+      "cover": "canopy_cover_ge0p30",
+      "group": "abandoned",
+      "n_wells": 105,
+      "wells_sbt_any_track": 0.0,
+      "decoys_sbt_any_track": 0.01,
+      "auc_brightness": 0.569,
+      "auc_steadiness": 0.521
+    },
+    {
+      "cover": "canopy_cover_ge0p30",
+      "group": "not_drilled",
+      "n_wells": 5,
+      "wells_sbt_any_track": 0.0,
+      "decoys_sbt_any_track": 0.04,
+      "auc_brightness": 0.376,
+      "auc_steadiness": 0.576
+    }
+  ],
+  "registration": {
+    "best_shift_m": [
+      10,
+      0
+    ],
+    "best_hit_rate": 0.026,
+    "zero_shift_hit_rate": 0.011,
+    "median_hit_rate_over_shifts": 0.018
+  },
+  "registration_grid_rows_dy_cols_dx": {
+    "shifts": [
+      -20,
+      -15,
+      -10,
+      -5,
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "hit_rate": [
+      [
+        0.019,
+        0.019,
+        0.015,
+        0.008,
+        0.015,
+        0.021,
+        0.023,
+        0.016,
+        0.021
+      ],
+      [
+        0.019,
+        0.019,
+        0.016,
+        0.016,
+        0.01,
+        0.021,
+        0.019,
+        0.019,
+        0.011
+      ],
+      [
+        0.01,
+        0.023,
+        0.015,
+        0.015,
+        0.018,
+        0.013,
+        0.018,
+        0.015,
+        0.019
+      ],
+      [
+        0.018,
+        0.015,
+        0.016,
+        0.01,
+        0.008,
+        0.015,
+        0.015,
+        0.019,
+        0.019
+      ],
+      [
+        0.008,
+        0.018,
+        0.01,
+        0.018,
+        0.011,
+        0.016,
+        0.026,
+        0.019,
+        0.024
+      ],
+      [
+        0.016,
+        0.01,
+        0.018,
+        0.011,
+        0.019,
+        0.018,
+        0.019,
+        0.019,
+        0.019
+      ],
+      [
+        0.011,
+        0.018,
+        0.006,
+        0.016,
+        0.013,
+        0.016,
+        0.015,
+        0.019,
+        0.019
+      ],
+      [
+        0.023,
+        0.019,
+        0.013,
+        0.008,
+        0.015,
+        0.011,
+        0.023,
+        0.019,
+        0.026
+      ],
+      [
+        0.024,
+        0.023,
+        0.011,
+        0.016,
+        0.019,
+        0.018,
+        0.013,
+        0.021,
+        0.016
+      ]
+    ]
+  }
+}

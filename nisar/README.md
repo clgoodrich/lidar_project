@@ -5,15 +5,17 @@ Everything here was moved from other folders on 2026-11-13. Nothing was deleted.
 
 ## The question
 
-Does adding NISAR L-band radar to the lidar detector find more well pits and pads?
-The bar was set in advance. A gain of +0.05 in score over the lidar-only detector.
+At known sites, does NISAR show a repeatable marker associated with a well pad, pit or surface equipment?
+We compare each mapped feature with its surroundings and with decoys. The outcome is the strength and consistency of a measured contrast.
+Prediction, candidate ranking and discovery are outside the present scope.
 
 ## The answer so far
 
-No design reached the bar. The one test with room to fail was the held-out pit test on area 613590.
-Lidar alone scored 0.881 and lidar plus radar scored 0.865. The gain was -0.017, with a 95% interval of -0.055 to +0.020.
-That rules out +0.05 for those 36 pits. It does not prove the radar can never help.
-The Sentinel-1 C-band cross-check agrees. Pits show no coherence, motion or steady-bright-target signal.
+- Strongest lead. A small brightness contrast at 506 mapped pits (+0.25 dB in fall HH, +0.19 dB in summer HV, against decoys). It is not yet tied to well sites in particular.
+- Secondary lead. Slightly more loss of signal stability at pads (169 events against 136.4 expected).
+- No marker. Pad brightness, steel, water and motion.
+- The Sentinel-1 C-band cross-check found no pit signal in coherence, motion or steady bright targets.
+- The classifier and candidate-scoring work was archived on 2026-11-15 (`nisar/archive/prediction/`).
 
 ## Read these first
 
@@ -34,6 +36,7 @@ The Sentinel-1 C-band cross-check agrees. Pits show no coherence, motion or stea
 | `writeup/` | The checkpoint slide decks, their figures and the plain-language explainers. |
 | `reviews/` | The independent audits and the slide-revision notes. |
 | `qgis/` | A QGIS project draping the radar on the lidar. |
+| `archive/prediction/` | Archived classifier and candidate-scoring scripts, results and the earlier process document. Outside the present objective. |
 | `sentinel1/` | The Sentinel-1 C-band cross-check. `code/`, `results/<area>/`, `docs/` and `source/` (raw downloads, git-ignored, about 5 GB). |
 
 ## How the scripts work

@@ -1,0 +1,185 @@
+### nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --pit-ring 5 15 --tag sens_pitring_5_15
+### nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --pad-ring 30 90 --tag sens_padring_30_90
+area 9t_slc
+dropping nisar_slc_lidar_20260908_t026D_9t.tif: valid fraction below 0.5 or a bad granule
+season           leafoff_fall  leafon
+track direction                      
+26    D                     2       4
+90    A                     2       8
+162   A                     3       8
+track 26: rho0 0.042, best 0.063 at (+20,-10) -> as delivered
+track 90: rho0 0.016, best 0.041 at (-20,-10) -> as delivered
+track 162: rho0 0.003, best 0.053 at (-20,-10) -> as delivered
+    track                    metric  open_median_db  closed_median_db  auc_closed_gt_open
+0      26           hh_leafoff_fall          -6.319            -5.867               0.536
+1      26                 hh_leafon          -5.496            -5.070               0.537
+2      26  hh_change_leafon_vs_fall           0.893             0.795               0.493
+3      26           hv_leafoff_fall         -11.474           -10.817               0.552
+4      26                 hv_leafon         -10.478           -10.066               0.543
+5      26  hv_change_leafon_vs_fall           1.103             0.805               0.479
+6      90           hh_leafoff_fall          -5.584            -5.783               0.497
+7      90                 hh_leafon          -4.813            -4.955               0.498
+8      90  hh_change_leafon_vs_fall           0.717             0.801               0.506
+9      90           hv_leafoff_fall         -11.201           -11.029               0.519
+10     90                 hv_leafon         -10.366           -10.351               0.517
+11     90  hv_change_leafon_vs_fall           0.809             0.700               0.496
+12    162           hh_leafoff_fall          -6.846            -6.892               0.503
+13    162                 hh_leafon          -5.877            -5.927               0.510
+14    162  hh_change_leafon_vs_fall           0.831             0.846               0.503
+15    162           hv_leafoff_fall         -11.841           -11.716               0.516
+16    162                 hv_leafon         -10.775           -10.779               0.514
+17    162  hv_change_leafon_vs_fall           0.834             0.825               0.501
+tile median leaf-on minus leaf-off (dB): {(26, 'hh'): 0.8463220596313477, (26, 'hv'): 0.8951196670532227, (90, 'hh'): 0.8128373622894287, (90, 'hv'): 0.7501468658447266, (162, 'hh'): 0.8603715896606445, (162, 'hv'): 0.843958854675293}
+pad: 645 features with rings and decoys
+pit: 506 features with rings and decoys
+   features                    metric    n  median_feature_minus_ring_db  median_decoy_minus_ring_db  median_excess_db  excess_ci_lo  excess_ci_hi  auc_feature_gt_decoy  wilcoxon_p_excess
+0       pad           hh_leafoff_fall  645                        -0.217                      -0.103            -0.128        -0.207        -0.023                 0.451              0.000
+1       pad                 hh_leafon  645                        -0.060                      -0.052             0.016        -0.033         0.058                 0.508              0.769
+2       pad  hh_change_leafon_vs_fall  645                         0.175                       0.018             0.145         0.086         0.193                 0.577              0.000
+3       pad           hv_leafoff_fall  645                        -0.152                      -0.047            -0.109        -0.167        -0.058                 0.444              0.000
+4       pad                 hv_leafon  645                        -0.021                      -0.018             0.024        -0.039         0.073                 0.497              0.923
+5       pad  hv_change_leafon_vs_fall  645                         0.140                       0.039             0.105         0.047         0.154                 0.561              0.000
+6       pit           hh_leafoff_fall  506                        -0.282                      -0.222             0.057        -0.156         0.212                 0.512              0.437
+7       pit                 hh_leafon  506                        -0.101                      -0.176             0.089        -0.044         0.184                 0.526              0.067
+8       pit  hh_change_leafon_vs_fall  506                         0.156                       0.096             0.049        -0.100         0.209                 0.509              0.555
+9       pit           hv_leafoff_fall  506                        -0.133                      -0.215             0.217         0.069         0.328                 0.532              0.028
+10      pit                 hv_leafon  506                         0.064                      -0.134             0.239         0.166         0.311                 0.563              0.000
+11      pit  hv_change_leafon_vs_fall  506                         0.189                       0.080             0.083        -0.029         0.185                 0.514              0.472
+wrote 0 rasters to C:\Users\colto\Documents\GitHub\lidar_project\nisar\derived\9t\nisar_slc_lidar_5m
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\9t\figures\nisar_gslc_stack_pad_pit_vs_decoy_leafon_leafoff_seasonal_change_sens_pitring_5_15_9t_slc_5m.png
+
+exit 0 : nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --pad-ring 30 90 --tag sens_padring_30_90
+### nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --slc --decoy-r 75 300 --tag sens_decoy_75_300
+area 9t_slc
+dropping nisar_slc_lidar_20260908_t026D_9t.tif: valid fraction below 0.5 or a bad granule
+season           leafoff_fall  leafon
+track direction                      
+26    D                     2       4
+90    area 9t_slc
+dropping nisar_slc_lidar_20260908_t026D_9t.tif: valid fraction below 0.5 or a bad granule
+season           leafoff_fall  leafon
+track direction                      
+26    D                     2       4
+90    A                     2       8
+162   A                     3       8
+track 26: rho0 0.042, best 0.063 at (+20,-10) -> as delivered
+track 90: rho0 0.016, best 0.041 at (-20,-10) -> as delivered
+track 162: rho0 0.003, best 0.053 at (-20,-10) -> as delivered
+    track                    metric  open_median_db  closed_median_db  auc_closed_gt_open
+0      26           hh_leafoff_fall          -6.319            -5.867               0.536
+1      26                 hh_leafon          -5.496            -5.070               0.537
+2      26  hh_change_leafon_vs_fall           0.893             0.795               0.493
+3      26           hv_leafoff_fall         -11.474           -10.817               0.552
+4      26                 hv_leafon         -10.478           -10.066               0.543
+5      26  hv_change_leafon_vs_fall           1.103             0.805               0.479
+6      90           hh_leafoff_fall          -5.584            -5.783               0.497
+7      90                 hh_leafon          -4.813            -4.955               0.498
+8      90  hh_change_leafon_vs_fall           0.717             0.801               0.506
+9      90           hv_leafoff_fall         -11.201           -11.029               0.519
+10     90                 hv_leafon         -10.366           -10.351               0.517
+11     90  hv_change_leafon_vs_fall           0.809             0.700               0.496
+12    162           hh_leafoff_fall          -6.846            -6.892               0.503
+13    162                 hh_leafon          -5.877            -5.927               0.510
+14    162  hh_change_leafon_vs_fall           0.831             0.846               0.503
+15    162           hv_leafoff_fall         -11.841           -11.716               0.516
+16    162                 hv_leafon         -10.775           -10.779               0.514
+17    162  hv_change_leafon_vs_fall           0.834             0.825               0.501
+tile median leaf-on minus leaf-off (dB): {(26, 'hh'): 0.8463220596313477, (26, 'hv'): 0.8951196670532227, (90, 'hh'): 0.8128373622894287, (90, 'hv'): 0.7501468658447266, (162, 'hh'): 0.8603715896606445, (162, 'hv'): 0.843958854675293}
+pad: 645 features with rings and decoys
+pit: 506 features with rings and decoys
+   features                    metric    n  median_feature_minus_ring_db  median_decoy_minus_ring_db  median_excess_db  excess_ci_lo  excess_ci_hi  auc_feature_gt_decoy  wilcoxon_p_excess
+0       pad           hh_leafoff_fall  645                        -0.217                      -0.103            -0.128        -0.207        -0.023                 0.451              0.000
+1       pad                 hh_leafon  645                        -0.060                      -0.052             0.016        -0.033         0.058                 0.508              0.769
+2       pad  hh_change_leafon_vs_fall  645                         0.175                       0.018             0.145         0.086         0.193                 0.577              0.000
+3       pad           hv_leafoff_fall  645                        -0.152                      -0.047            -0.109        -0.167        -0.058                 0.444              0.000
+4       pad                 hv_leafon  645                        -0.021                      -0.018             0.024        -0.039         0.073                 0.497              0.923
+5       pad  hv_change_leafon_vs_fall  645                         0.140                       0.039             0.105         0.047         0.154                 0.561              0.000
+6       pit           hh_leafoff_fall  506                        -0.382                      -0.256            -0.051        -0.163         0.080                 0.490              0.587
+7       pit                 hh_leafon  506                        -0.152                      -0.170             0.004        -0.088         0.136                 0.523              0.143
+8       pit  hh_change_leafon_vs_fall  506                         0.237                       0.084             0.116        -0.006         0.211                 0.529              0.038
+9       pit           hv_leafoff_fall  506                        -0.239                      -0.274             0.058        -0.065         0.176                 0.515              0.277
+10      pit                 hv_leafon  506                         0.033                      -0.144             0.165         0.073         0.278                 0.553              0.001
+11      pit  hv_change_leafon_vs_fall  506                         0.307                       0.129             0.099        -0.004         0.225                 0.528              0.053
+wrote 0 rasters to C:\Users\colto\Documents\GitHub\lidar_project\nisar\derived\9t\nisar_slc_lidar_5m
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\9t\figures\nisar_gslc_stack_pad_pit_vs_decoy_leafon_leafoff_seasonal_change_sens_pitring_15_45_9t_slc_5m.png
+00
+area 9t_slc
+dropping nisar_slc_lidar_20260908_t026D_9t.tif: valid fraction below 0.5 or a bad granule
+season           leafoff_fall  leafon
+track direction                      
+26    D                     2       4
+90    A area 9t_slc
+dropping nisar_slc_lidar_20260908_t026D_9t.tif: valid fraction below 0.5 or a bad granule
+season           leafoff_fall  leafon
+track direction                      
+26    D                     2       4
+90    A                     2       8
+162   A                     3       8
+track 26: rho0 0.042, best 0.063 at (+20,-10) -> as delivered
+track 90: rho0 0.016, best 0.041 at (-20,-10) -> as delivered
+track 162: rho0 0.003, best 0.053 at (-20,-10) -> as delivered
+    track                    metric  open_median_db  closed_median_db  auc_closed_gt_open
+0      26           hh_leafoff_fall          -6.319            -5.867               0.536
+1      26                 hh_leafon          -5.496            -5.070               0.537
+2      26  hh_change_leafon_vs_fall           0.893             0.795               0.493
+3      26           hv_leafoff_fall         -11.474           -10.817               0.552
+4      26                 hv_leafon         -10.478           -10.066               0.543
+5      26  hv_change_leafon_vs_fall           1.103             0.805               0.479
+6      90           hh_leafoff_fall          -5.584            -5.783               0.497
+7      90                 hh_leafon          -4.813            -4.955               0.498
+8      90  hh_change_leafon_vs_fall           0.717             0.801               0.506
+9      90           hv_leafoff_fall         -11.201           -11.029               0.519
+10     90                 hv_leafon         -10.366           -10.351               0.517
+11     90  hv_change_leafon_vs_fall           0.809             0.700               0.496
+12    162           hh_leafoff_fall          -6.846            -6.892               0.503
+13    162                 hh_leafon          -5.877            -5.927               0.510
+14    162  hh_change_leafon_vs_fall           0.831             0.846               0.503
+15    162           hv_leafoff_fall         -11.841           -11.716               0.516
+16    162                 hv_leafon         -10.775           -10.779               0.514
+17    162  hv_change_leafon_vs_fall           0.834             0.825               0.501
+tile median leaf-on minus leaf-off (dB): {(26, 'hh'): 0.8463220596313477, (26, 'hv'): 0.8951196670532227, (90, 'hh'): 0.8128373622894287, (90, 'hv'): 0.7501468658447266, (162, 'hh'): 0.8603715896606445, (162, 'hv'): 0.843958854675293}
+pad: 645 features with rings and decoys
+pit: 506 features with rings and decoys
+   features                    metric    n  median_feature_minus_ring_db  median_decoy_minus_ring_db  median_excess_db  excess_ci_lo  excess_ci_hi  auc_feature_gt_decoy  wilcoxon_p_excess
+0       pad           hh_leafoff_fall  645                        -0.186                      -0.078            -0.126        -0.179        -0.067                 0.459              0.001
+1       pad                 hh_leafon  645                         0.020                      -0.045             0.041        -0.003         0.100                 0.527              0.074
+2       pad  hh_change_leafon_vs_fall  645                         0.166                       0.013             0.155         0.109         0.218                 0.579              0.000
+3       pad           hv_leafoff_fall  645                        -0.119                      -0.040            -0.057        -0.132        -0.021                 0.465              0.002
+4       pad                 hv_leafon  645                         0.005                      -0.042             0.064         0.031         0.091                 0.521              0.020
+5       pad  hv_change_leafon_vs_fall  645                         0.139                       0.008             0.136         0.032         0.189                 0.558              0.000
+6       pit           hh_leafoff_fall  506                        -0.354                      -0.229             0.011        -0.080         0.113                 0.496              0.900
+7       pit                 hh_leafon  506                        -0.112                      -0.162             0.034        -0.061         0.141                 0.527              0.089
+8       pit  hh_change_leafon_vs_fall  506                         0.200                       0.104             0.115        -0.002         0.219                 0.527              0.062
+9       pit           hv_leafoff_fall  506                        -0.208                      -0.253             0.144         0.016         0.247                 0.524              0.082
+10      pit                 hv_leafon  506                         0.062                      -0.149             0.177         0.093         0.262                 0.560              0.000
+11      pit  hv_change_leafon_vs_fall  506                         0.217                       0.113             0.111        -0.008         0.217                 0.523              0.085
+wrote 0 rasters to C:\Users\colto\Documents\GitHub\lidar_project\nisar\derived\9t\nisar_slc_lidar_5m
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\9t\figures\nisar_gslc_stack_pad_pit_vs_decoy_leafon_leafoff_strack 26: 8 dates, SBT pixels 1444 (0.1500% of valid)
+track 90: 12 dates, SBT pixels 1256 (0.1305% of valid)
+track 162: 12 dates, SBT pixels 474 (0.0493% of valid)
+group
+active         617
+plugged        271
+abandoned      174
+not_drilled     10
+         group  n_wells  n_decoys  canopy_cover_median  wells_sbt_any_track  decoys_sbt_any_track  odds_ratio_any  p_any  wells_sbt_2plus_tracks  decoys_sbt_2plus_tracks  odds_ratio_2plus  p_2plus  auc_brightness_wells_gt_decoys  auc_steadiness_wells_gt_decoys  p_brightness  bright_max_db_median_wells  bright_max_db_median_decoys
+0       active      617      3018                 0.52                0.011                 0.018            0.63   0.30                     0.0                    0.001               0.0      1.0                           0.517                           0.504         0.170                        2.45                         2.40
+1      plugged      271      1324                 0.40                0.004                 0.008            0.49   0.70                     0.0                    0.000               NaN      1.0                           0.507                           0.472         0.700                        2.40                         2.45
+2    abandoned      174       863                 0.52                0.017                 0.012            1.50   0.47                     0.0                    0.000               NaN      1.0                           0.552                           0.511         0.032                        2.54                         2.37
+3  not_drilled       10        50                 0.28                0.000                 0.020            0.00   1.00                     0.0                    0.000               NaN      1.0                           0.382                           0.502         0.250                        1.09                         2.54
+                 cover        group  n_wells  wells_sbt_any_track  decoys_sbt_any_track  auc_brightness  auc_steadiness
+0    open_cover_lt0p30       active      232                0.009                 0.017           0.524           0.494
+1    open_cover_lt0p30      plugged      112                0.009                 0.011           0.489           0.444
+2    open_cover_lt0p30    abandoned       69                0.043                 0.015           0.525           0.488
+3    open_cover_lt0p30  not_drilled        5                0.000                 0.000           0.384           0.464
+4  canopy_cover_ge0p30       active      385                0.013                 0.019           0.513           0.511
+5  canopy_cover_ge0p30      plugged      159                0.000                 0.005           0.520           0.493
+6  canopy_cover_ge0p30    abandoned      105                0.000                 0.010           0.569           0.521
+7  canopy_cover_ge0p30  not_drilled        5                0.000                 0.040           0.376           0.576
+registration {'best_shift_m': [10, 0], 'best_hit_rate': 0.026, 'zero_shift_hit_rate': 0.011, 'median_hit_rate_over_shifts': 0.018}
+done nisar_steel
+              0.000                 0.040           0.368           0.576
+registration {'best_shift_m': [-20, 20], 'best_hit_rate': 0.026, 'zero_shift_hit_rate': 0.013, 'median_hit_rate_over_shifts': 0.015}
+done nisar_steel
+exit 0 : nisar/code/s5_eval/_nisar_steel_9t.py --slc --bg-m 125
+exit 0 : nisar/code/s5_eval/_nisar_steel_9t.py --slc --bg-m 500

@@ -1,57 +1,57 @@
 {
   "window_px": 3,
-  "pairs": 16,
+  "pairs": 17,
   "pits": 36,
   "registration": "as delivered",
   "shift_m": {},
   "hh": {
-    "tile_coherence_median_over_pairs": 0.559,
-    "pit_coherence_median": 0.553,
-    "ring_coherence_median": 0.536,
-    "coh_excess_pooled_per_pit_median": 0.0117,
+    "tile_coherence_median_over_pairs": 0.568,
+    "pit_coherence_median": 0.562,
+    "ring_coherence_median": 0.551,
+    "coh_excess_pooled_per_pit_median": 0.0004,
     "coh_excess_pooled_ci95": [
-      -0.0207,
-      0.0225
+      -0.0155,
+      0.0134
     ],
-    "coh_excess_pooled_wilcoxon_p": 0.7740053534507751,
-    "coh_excess_open_pits_cover_lt_0p3_median": -0.0209,
+    "coh_excess_pooled_wilcoxon_p": 0.8828056454658508,
+    "coh_excess_open_pits_cover_lt_0p3_median": 0.0144,
     "n_open_pits": 2,
-    "coh_excess_closed_pits_cover_gt_0p7_median": 0.0199,
+    "coh_excess_closed_pits_cover_gt_0p7_median": 0.004,
     "n_closed_pits": 19,
-    "los_excess_mm_pooled_median": 0.75,
+    "los_excess_mm_pooled_median": -0.9,
     "los_excess_mm_pooled_ci95": [
-      -0.3354,
-      2.0673
+      -1.2808,
+      -0.1833
     ],
-    "single_pair_los_pit_minus_ring_abs_mm_median": 5.3,
-    "single_pair_los_decoy_abs_mm_median": 5.76
+    "single_pair_los_pit_minus_ring_abs_mm_median": 4.73,
+    "single_pair_los_decoy_abs_mm_median": 5.19
   },
   "hv": {
     "tile_coherence_median_over_pairs": 0.502,
-    "pit_coherence_median": 0.502,
-    "ring_coherence_median": 0.482,
-    "coh_excess_pooled_per_pit_median": 0.0154,
+    "pit_coherence_median": 0.508,
+    "ring_coherence_median": 0.489,
+    "coh_excess_pooled_per_pit_median": 0.0091,
     "coh_excess_pooled_ci95": [
-      -0.0114,
-      0.0264
+      -0.008,
+      0.0235
     ],
-    "coh_excess_pooled_wilcoxon_p": 0.09458264708518982,
-    "coh_excess_open_pits_cover_lt_0p3_median": 0.0158,
+    "coh_excess_pooled_wilcoxon_p": 0.33029285073280334,
+    "coh_excess_open_pits_cover_lt_0p3_median": 0.0005,
     "n_open_pits": 2,
-    "coh_excess_closed_pits_cover_gt_0p7_median": 0.0131,
+    "coh_excess_closed_pits_cover_gt_0p7_median": -0.0031,
     "n_closed_pits": 19,
-    "los_excess_mm_pooled_median": -1.88,
+    "los_excess_mm_pooled_median": 0.51,
     "los_excess_mm_pooled_ci95": [
-      -2.7054,
-      0.693
+      -0.529,
+      1.8351
     ],
-    "single_pair_los_pit_minus_ring_abs_mm_median": 6.64,
-    "single_pair_los_decoy_abs_mm_median": 7.54
+    "single_pair_los_pit_minus_ring_abs_mm_median": 5.95,
+    "single_pair_los_decoy_abs_mm_median": 6.72
   },
   "best_pair_hh": {
     "track": 90,
     "d1": "2026-07-14",
     "d2": "2026-07-26",
-    "tile_coherence_median": 0.703
+    "tile_coherence_median": 0.712
   }
 }

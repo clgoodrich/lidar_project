@@ -1,0 +1,5 @@
+group,n_wells,n_decoys,canopy_cover_median,wells_sbt_any_track,decoys_sbt_any_track,odds_ratio_any,p_any,wells_sbt_2plus_tracks,decoys_sbt_2plus_tracks,odds_ratio_2plus,p_2plus,auc_brightness_wells_gt_decoys,auc_steadiness_wells_gt_decoys,p_brightness,bright_max_db_median_wells,bright_max_db_median_decoys
+active,617,3018,0.52,0.011,0.018,0.63,0.3,0.0,0.001,0.0,1.0,0.517,0.504,0.17,2.45,2.4
+plugged,271,1324,0.4,0.004,0.008,0.49,0.7,0.0,0.0,,1.0,0.507,0.472,0.7,2.4,2.45
+abandoned,174,863,0.52,0.017,0.012,1.5,0.47,0.0,0.0,,1.0,0.552,0.511,0.032,2.54,2.37
+not_drilled,10,50,0.28,0.0,0.02,0.0,1.0,0.0,0.0,,1.0,0.382,0.502,0.25,1.09,2.54

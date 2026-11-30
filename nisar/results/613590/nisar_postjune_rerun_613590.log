@@ -1,0 +1,546 @@
+### nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --heights lidar --write
+nisar_slc_lidar_20260620_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 12.1}
+nisar_slc_lidar_20260628_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.5}
+nisar_slc_lidar_20260702_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.8}
+nisar_slc_lidar_20260714_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 10.1}
+nisar_slc_lidar_20260726_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.3}
+nisar_slc_lidar_20260815_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.2}
+nisar_slc_lidar_20260819_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 10.0}
+nisar_slc_lidar_20260827_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.3}
+nisar_slc_lidar_20260831_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.9}
+nisar_slc_lidar_20260908_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.3}
+nisar_slc_lidar_20260912_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.2}
+nisar_slc_lidar_20260920_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.5}
+nisar_slc_lidar_20260924_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.6}
+nisar_slc_lidar_20261002_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.1}
+nisar_slc_lidar_20261006_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.7}
+nisar_slc_lidar_20261014_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.6}
+nisar_slc_lidar_20261018_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.1}
+nisar_slc_lidar_20261026_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 8.5}
+nisar_slc_lidar_20261030_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.1}
+nisar_slc_lidar_20261107_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.5}
+nisar_slc_lidar_20261111_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.0}
+exit 0 : nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --heights lidar --write
+### nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --estimate-offsets
+                                     file       date  track  collection  away_m  forward_m  slant_m      az_s  az_m  applied_slant_m  applied_az_s  track_misclosure_rms_m
+nisar_slc_lidar_20260628_t026D_613590.tif 2026-06-28     26 provisional   -0.51       4.39   -0.332  0.000646  4.39              0.0           0.0                    0.43
+nisar_slc_lidar_20260815_t026D_613590.tif 2026-08-15     26 provisional    0.17      -3.16    0.114 -0.000465 -3.16              0.0           0.0                    0.43
+nisar_slc_lidar_20260827_t026D_613590.tif 2026-08-27     26 provisional    0.19       1.05    0.123  0.000155  1.05              0.0           0.0                    0.43
+nisar_slc_lidar_20260920_t026D_613590.tif 2026-09-20     26 provisional    0.96      -3.20    0.627 -0.000470 -3.20              0.0           0.0                    0.43
+nisar_slc_lidar_20261002_t026D_613590.tif 2026-10-02     26 provisional   -0.41       0.69   -0.270  0.000102  0.69              0.0           0.0                    0.43
+nisar_slc_lidar_20261014_t026D_613590.tif 2026-10-14     26 provisional   -0.40       0.22   -0.261  0.000033  0.22              0.0           0.0                    0.43
+nisar_slc_lidar_20261026_t026D_613590.tif 2026-10-26     26    standard   -0.89       4.15   -0.578  0.000610  4.15              0.0           0.0                    0.43
+nisar_slc_lidar_20261107_t026D_613590.tif 2026-11-07     26    standard   -1.41       4.07   -0.915  0.000599  4.07              0.0           0.0                    0.43
+nisar_slc_lidar_20260620_t090A_613590.tif 2026-06-20     90 provisional   -0.54       0.39   -0.341  0.000058  0.39              0.0           0.0                    0.07
+nisar_slc_lidar_20260702_t090A_613590.tif 2026-07-02     90 provisional    0.16       0.61    0.102  0.000089  0.61              0.0           0.0                    0.07
+nisar_slc_lidar_20260714_t090A_613590.tif 2026-07-14     90 provisional    0.22       0.28    0.137  0.000041  0.28              0.0           0.0                    0.07
+nisar_slc_lidar_20260726_t090A_613590.tif 2026-07-26     90 provisional    1.11      -3.50    0.697 -0.000515 -3.50              0.0           0.0                    0.07
+nisar_slc_lidar_20260819_t090A_613590.tif 2026-08-19     90 provisional   -0.43       0.24   -0.271  0.000035  0.24              0.0           0.0                    0.07
+nisar_slc_lidar_20260831_t090A_613590.tif 2026-08-31     90 provisional   -0.14       0.24   -0.090  0.000035  0.24              0.0           0.0                    0.07
+nisar_slc_lidar_20260912_t090A_613590.tif 2026-09-12     90 provisional    0.02       0.49    0.011  0.000072  0.49              0.0           0.0                    0.07
+nisar_slc_lidar_20260924_t090A_613590.tif 2026-09-24     90 provisional   -0.17       0.29   -0.107  0.000043  0.29              0.0           0.0                    0.07
+nisar_slc_lidar_20261006_t090A_613590.tif 2026-10-06     90 provisional    0.03       0.45    0.019  0.000066  0.45              0.0           0.0                    0.07
+nisar_slc_lidar_20261018_t090A_613590.tif 2026-10-18     90 provisional   -0.25       0.51   -0.157  0.000075  0.51              0.0           0.0                    0.07
+nisar_slc_lidar_20261030_t090A_613590.tif 2026-10-30     90    standard   -0.54       0.62   -0.339  0.000091  0.62              0.0           0.0                    0.07
+nisar_slc_lidar_20261111_t090A_613590.tif 2026-11-11     90    standard    0.24       0.80    0.150  0.000117  0.80              0.0           0.0                    0.07
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\613590\nisar_slc_date_offsets_613590.csv
+exit 0 : nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --estimate-offsets
+### nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --heights lidar --write --coreg
+nisar_slc_lidar_20260620_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.341, 'coreg_az_s': 5.761022589550872e-05, 'seconds': 12.6}
+nisar_slc_lidar_20260628_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.332, 'coreg_az_s': 0.0006463361943011, 'seconds': 8.9}
+nisar_slc_lidar_20260702_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.102, 'coreg_az_s': 8.904059171153074e-05, 'seconds': 9.4}
+nisar_slc_lidar_20260714_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.137, 'coreg_az_s': 4.111406271368806e-05, 'seconds': 8.8}
+nisar_slc_lidar_20260726_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.697, 'coreg_az_s': -0.0005148363782305, 'seconds': 8.6}
+nisar_slc_lidar_20260815_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.114, 'coreg_az_s': -0.0004654505889723, 'seconds': 9.5}
+nisar_slc_lidar_20260819_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.271, 'coreg_az_s': 3.541641402298752e-05, 'seconds': 9.1}
+nisar_slc_lidar_20260827_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.123, 'coreg_az_s': 0.0001549671115797, 'seconds': 8.8}
+nisar_slc_lidar_20260831_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.09, 'coreg_az_s': 3.53249168511096e-05, 'seconds': 9.6}
+nisar_slc_lidar_20260908_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 9.9}
+nisar_slc_lidar_20260912_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.011, 'coreg_az_s': 7.222800179648214e-05, 'seconds': 9.9}
+nisar_slc_lidar_20260920_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.627, 'coreg_az_s': -0.0004704621803371, 'seconds': 10.5}
+nisar_slc_lidar_20260924_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.107, 'coreg_az_s': 4.319352709869854e-05, 'seconds': 10.6}
+nisar_slc_lidar_20261002_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.27, 'coreg_az_s': 0.0001016437838477, 'seconds': 8.9}
+nisar_slc_lidar_20261006_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.019, 'coreg_az_s': 6.635525433211805e-05, 'seconds': 9.9}
+nisar_slc_lidar_20261014_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.261, 'coreg_az_s': 3.296766796860305e-05, 'seconds': 10.0}
+nisar_slc_lidar_20261018_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.157, 'coreg_az_s': 7.455391336963446e-05, 'seconds': 9.5}
+nisar_slc_lidar_20261026_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.578, 'coreg_az_s': 0.0006101021366397, 'seconds': 10.5}
+nisar_slc_lidar_20261030_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.339, 'coreg_az_s': 9.132705812869892e-05, 'seconds': 10.2}
+nisar_slc_lidar_20261107_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.915, 'coreg_az_s': 0.0005988775745327, 'seconds': 9.4}
+nisar_slc_lidar_20261111_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.15, 'coreg_az_s': 0.0001170072533647, 'seconds': 10.1}
+exit 0 : nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --heights lidar --write --coreg
+### nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --estimate-offsets
+                                     file       date  track  collection  away_m  forward_m  slant_m      az_s  az_m  applied_slant_m  applied_az_s  track_misclosure_rms_m
+nisar_slc_lidar_20260628_t026D_613590.tif 2026-06-28     26 provisional    0.01       0.03   -0.328  0.000650  4.42           -0.332      0.000646                    0.04
+nisar_slc_lidar_20260815_t026D_613590.tif 2026-08-15     26 provisional   -0.03      -0.03    0.098 -0.000470 -3.19            0.114     -0.000465                    0.04
+nisar_slc_lidar_20260827_t026D_613590.tif 2026-08-27     26 provisional   -0.01       0.03    0.120  0.000159  1.08            0.123      0.000155                    0.04
+nisar_slc_lidar_20260920_t026D_613590.tif 2026-09-20     26 provisional   -0.09      -0.02    0.569 -0.000473 -3.22            0.627     -0.000470                    0.04
+nisar_slc_lidar_20261002_t026D_613590.tif 2026-10-02     26 provisional    0.05      -0.01   -0.240  0.000100  0.68           -0.270      0.000102                    0.04
+nisar_slc_lidar_20261014_t026D_613590.tif 2026-10-14     26 provisional    0.07       0.00   -0.218  0.000034  0.23           -0.261      0.000033                    0.04
+nisar_slc_lidar_20261026_t026D_613590.tif 2026-10-26     26    standard   -0.01       0.02   -0.584  0.000613  4.17           -0.578      0.000610                    0.04
+nisar_slc_lidar_20261107_t026D_613590.tif 2026-11-07     26    standard   -0.00       0.00   -0.916  0.000599  4.07           -0.915      0.000599                    0.04
+nisar_slc_lidar_20260620_t090A_613590.tif 2026-06-20     90 provisional   -0.13       0.01   -0.421  0.000059  0.40           -0.341      0.000058                    0.05
+nisar_slc_lidar_20260702_t090A_613590.tif 2026-07-02     90 provisional    0.08       0.05    0.155  0.000097  0.66            0.102      0.000089                    0.05
+nisar_slc_lidar_20260714_t090A_613590.tif 2026-07-14     90 provisional    0.15      -0.08    0.230  0.000029  0.19            0.137      0.000041                    0.05
+nisar_slc_lidar_20260726_t090A_613590.tif 2026-07-26     90 provisional   -0.17       0.15    0.592 -0.000492 -3.35            0.697     -0.000515                    0.05
+nisar_slc_lidar_20260819_t090A_613590.tif 2026-08-19     90 provisional   -0.08      -0.07   -0.324  0.000026  0.17           -0.271      0.000035                    0.05
+nisar_slc_lidar_20260831_t090A_613590.tif 2026-08-31     90 provisional    0.04      -0.07   -0.067  0.000026  0.17           -0.090      0.000035                    0.05
+nisar_slc_lidar_20260912_t090A_613590.tif 2026-09-12     90 provisional    0.07       0.01    0.057  0.000073  0.50            0.011      0.000072                    0.05
+nisar_slc_lidar_20260924_t090A_613590.tif 2026-09-24     90 provisional    0.02      -0.05   -0.097  0.000035  0.24           -0.107      0.000043                    0.05
+nisar_slc_lidar_20261006_t090A_613590.tif 2026-10-06     90 provisional    0.06      -0.01    0.058  0.000064  0.44            0.019      0.000066                    0.05
+nisar_slc_lidar_20261018_t090A_613590.tif 2026-10-18     90 provisional   -0.04       0.06   -0.182  0.000083  0.57           -0.157      0.000075                    0.05
+nisar_slc_lidar_20261030_t090A_613590.tif 2026-10-30     90    standard   -0.19       0.08   -0.460  0.000102  0.70           -0.339      0.000091                    0.05
+nisar_slc_lidar_20261111_t090A_613590.tif 2026-11-11     90    standard    0.09       0.14    0.208  0.000137  0.93            0.150      0.000117                    0.05
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\613590\nisar_slc_date_offsets_613590.csv
+exit 0 : nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --estimate-offsets
+### nisar/code/s5_eval/_nisar_lidar_sim_match_9t.py --area 613590 --stack lidar --kappa 0.1
+C:\Users\colto\Documents\GitHub\lidar_project\nisar\code\s5_eval\_nisar_lidar_sim_match_9t.py:234: RuntimeWarning: Mean of empty slice
+  return np.nanmean(a[:h * 5, :w * 5].reshape(h, 5, w, 5), axis=(1, 3))
+datum: radar grid minus lidar grid = -0.80 m east, +1.01 m north at 2026.69
+    track block  dx_east_m  dy_north_m  away_m  along_m  ncc_best  ncc_zero_shift  canopy_h_mean_m  canopy_cover  at_lag_edge
+0      26  tile        6.5         2.0     5.4      4.1     0.200           0.182             14.1          0.82        False
+1      26   b00        7.1         1.6     6.1      3.9     0.115           0.088             12.8          0.86        False
+2      26   b01        7.2         1.4     6.3      3.8     0.125           0.090             12.1          0.84        False
+3      26   b02        5.7        -0.5     5.5      1.5     0.240           0.230             16.1          0.93        False
+4      26   b03        6.4         5.5     4.1      7.4     0.284           0.260             13.7          0.84        False
+5      26   b10        6.7         2.7     5.4      4.8     0.195           0.167             13.3          0.83        False
+6      26   b11        8.8         1.7     7.7      4.6     0.178           0.147             15.2          0.90        False
+7      26   b12        6.9         2.6     5.6      4.8     0.282           0.253             17.5          0.94        False
+8      26   b13        7.3         1.9     6.2      4.3     0.155           0.100             12.7          0.82        False
+9      26   b20        6.1        -3.1     6.8     -0.8     0.312           0.304             13.6          0.72        False
+10     26   b21        5.6         1.2     4.8      3.0     0.255           0.235             15.1          0.93        False
+11     26   b22        6.2        -0.4     6.0      1.8     0.217           0.202             15.4          0.86        False
+12     26   b23        6.2         0.7     5.6      2.8     0.209           0.186             13.8          0.68        False
+13     26   b30        5.9         5.9     3.5      7.6     0.187           0.173             11.4          0.69        False
+14     26   b31        4.8         0.1     4.5      1.7     0.155           0.145             12.1          0.75        False
+15     26   b32        6.9         2.4     5.7      4.6     0.162           0.142             14.2          0.71        False
+16     26   b33        6.1        11.0     2.0     12.4     0.107           0.077             16.5          0.85        False
+    track block  dx_east_m  dy_north_m  away_m  along_m  ncc_best  ncc_zero_shift  canopy_h_mean_m  canopy_cover  at_lag_edge
+0      90  tile       -3.3        -2.3     3.8      1.3     0.280           0.268             14.1          0.82        False
+1      90   b00       -4.0        -3.0     4.7      1.7     0.166           0.131             12.8          0.86        False
+2      90   b01       -2.6        -2.1     3.1      1.3     0.153           0.140             12.1          0.84        False
+3      90   b02       -3.5        -2.7     4.1      1.6     0.316           0.296             16.1          0.93        False
+4      90   b03       -4.3        -0.3     4.2     -1.0     0.356           0.331             13.7          0.84        False
+5      90   b10       -3.9        -2.0     4.3      0.8     0.215           0.188             13.3          0.83        False
+6      90   b11       -3.8        -3.0     4.5      1.8     0.238           0.218             15.2          0.90        False
+7      90   b12       -4.5        -1.9     4.9      0.5     0.304           0.280             17.5          0.94        False
+8      90   b13       -4.5        -1.8     4.8      0.4     0.209           0.160             12.7          0.82        False
+9      90   b20       -1.5        -3.8     2.5      3.2     0.218           0.213             13.6          0.72        False
+10     90   b21       -2.9        -4.7     4.1      3.7     0.283           0.261             15.1          0.93        False
+11     90   b22       -2.5        -5.5     4.0      4.5     0.349           0.335             15.4          0.86        False
+12     90   b23       -1.9        -0.9     2.1      0.3     0.339           0.337             13.8          0.68        False
+13     90   b30       -3.9        -0.0     3.7     -1.1     0.248           0.235             11.4          0.69        False
+14     90   b31        4.4        29.0   -12.6    -26.5     0.224           0.211             12.1          0.75         True
+15     90   b32       -1.0        -5.1     2.4      4.6     0.328           0.318             14.2          0.71        False
+16     90   b33       27.6         5.7   -28.1      2.5     0.411           0.389             16.5          0.85        False
+{
+  "params": {
+    "range_bin_m": 3.1,
+    "az_bin_m": 4.4,
+    "max_lag_m": 30,
+    "bg_m": 250,
+    "blocks": "4x4",
+    "gate_m": 2.5,
+    "radar_image": "mean HH power in dB",
+    "stack": "lidar_coreg_k010",
+    "dates": "all",
+    "dates_per_track": {
+      "26": 8,
+      "90": 12
+    },
+    "left_out": [
+      "2026-07-22 t026",
+      "2026-09-08 t026"
+    ],
+    "datum_offset_removed_east_north_m": [
+      -0.8,
+      1.01
+    ],
+    "datum_epoch": 2026.69,
+    "peak": "1 m search, parabola refined",
+    "kappa": 0.1
+  },
+  "los": {
+    "26": {
+      "granule": "NISAR_L2_PR_GSLC_032_026_D_068_4005_DHDH_A_20261002T001722_20261002T001756_P05023_N_F_J_001",
+      "east": -0.6120585374051346,
+      "north": 0.22340591394634282,
+      "up": 0.758600121541835,
+      "incidence_deg": 40.65905695089186,
+      "along_east": -0.32008942961696923,
+      "along_north": -0.947387337684613
+    },
+    "90": {
+      "granule": "NISAR_L2_PR_GSLC_032_090_A_022_4005_DHDH_A_20261006T102335_20261006T102410_P05023_N_F_J_001",
+      "east": 0.6022867959988676,
+      "north": 0.1810879520785158,
+      "up": 0.7774688218683934,
+      "incidence_deg": 38.97059694048182,
+      "along_east": -0.31595110893222406,
+      "along_north": 0.9487754702568937
+    },
+    "162": {
+      "granule": "NISAR_L2_PR_GSLC_031_162_A_023_4005_DHDH_A_20260929T101550_20260929T101625_P05023_N_F_J_001",
+      "east": 0.6978532765480847,
+      "north": 0.23163167277502233,
+      "up": 0.6777518517706517,
+      "incidence_deg": 47.331788207810874,
+      "along_east": -0.3386048078538351,
+      "along_north": 0.9409286975860067
+    }
+  },
+  "block_median_m": {
+    "26": {
+      "away": 5.6,
+      "along": 4.1,
+      "total": 7.29
+    },
+    "90": {
+      "away": 4.05,
+      "along": 1.45,
+      "total": 4.84
+    }
+  },
+  "tile": {
+    "26": {
+      "dx_east_m": 6.5,
+      "dy_north_m": 2.0,
+      "away_m": 5.4,
+      "ncc_best": 0.2,
+      "ncc_zero_shift": 0.182
+    },
+    "90": {
+      "dx_east_m": -3.3,
+      "dy_north_m": -2.3,
+      "away_m": 3.8,
+      "ncc_best": 0.28,
+      "ncc_zero_shift": 0.268
+    }
+  },
+  "blocks_within_gate": 1,
+  "blocks_total": 32,
+  "corr_away_vs_canopy_by_track": {
+    "26": -0.05,
+    "90": -0.17
+  }
+}
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\613590\figures\nisar_lidar_sim_match_coreg_k010_613590.png
+exit 0 : nisar/code/s5_eval/_nisar_lidar_sim_match_9t.py --area 613590 --stack lidar --kappa 0.1
+### nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --track-offsets _coreg_k010
+ track       check  away_m  back_m  slant_m      az_s  az_m  applied_slant_m  applied_az_s split_half_test_blocks_within_2p5m
+    26 _coreg_k010    5.60    4.10    3.713 -0.000603 -4.10              0.0           0.0                           6/8, 3/8
+    90 _coreg_k010    4.05    1.45    2.574 -0.000213 -1.45              0.0           0.0                           5/8, 4/8
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\613590\nisar_slc_track_offsets_613590.csv
+exit 0 : nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --track-offsets _coreg_k010
+### nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --heights lidar --write --coreg --absolute
+nisar_slc_lidar_20260620_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.421, 'coreg_az_s': 5.878532263418878e-05, 'seconds': 13.5}
+nisar_slc_lidar_20260628_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.328, 'coreg_az_s': 0.0006501851297972, 'seconds': 9.0}
+nisar_slc_lidar_20260702_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.155, 'coreg_az_s': 9.70485003624812e-05, 'seconds': 9.8}
+nisar_slc_lidar_20260714_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.23, 'coreg_az_s': 2.8686195022360067e-05, 'seconds': 9.6}
+nisar_slc_lidar_20260726_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.592, 'coreg_az_s': -0.0004921660928923, 'seconds': 8.9}
+nisar_slc_lidar_20260815_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.098, 'coreg_az_s': -0.0004696105246771, 'seconds': 9.5}
+nisar_slc_lidar_20260819_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.324, 'coreg_az_s': 2.5552254269995293e-05, 'seconds': 9.8}
+nisar_slc_lidar_20260827_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.12, 'coreg_az_s': 0.0001594467557343, 'seconds': 9.0}
+nisar_slc_lidar_20260831_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.067, 'coreg_az_s': 2.570661593459464e-05, 'seconds': 9.4}
+nisar_slc_lidar_20260908_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.0, 'coreg_az_s': 0.0, 'seconds': 10.1}
+nisar_slc_lidar_20260912_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.057, 'coreg_az_s': 7.330366905149651e-05, 'seconds': 9.0}
+nisar_slc_lidar_20260920_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.569, 'coreg_az_s': -0.0004731965228383, 'seconds': 9.2}
+nisar_slc_lidar_20260924_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.097, 'coreg_az_s': 3.521806755861528e-05, 'seconds': 9.9}
+nisar_slc_lidar_20261002_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.24, 'coreg_az_s': 9.951407945843028e-05, 'seconds': 9.4}
+nisar_slc_lidar_20261006_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.058, 'coreg_az_s': 6.437550059413635e-05, 'seconds': 9.2}
+nisar_slc_lidar_20261014_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.218, 'coreg_az_s': 3.366309232620514e-05, 'seconds': 9.9}
+nisar_slc_lidar_20261018_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.182, 'coreg_az_s': 8.349053767855747e-05, 'seconds': 9.3}
+nisar_slc_lidar_20261026_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.584, 'coreg_az_s': 0.000612853858465, 'seconds': 9.7}
+nisar_slc_lidar_20261030_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.46, 'coreg_az_s': 0.0001024819816672, 'seconds': 11.4}
+nisar_slc_lidar_20261107_t026D_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': -0.916, 'coreg_az_s': 0.0005992706761932, 'seconds': 9.9}
+nisar_slc_lidar_20261111_t090A_613590.tif {'lidar_fill_share': 0.15832000673343993, 'nasa_minus_used_height_median_m': 5.94, 'coreg_slant_m': 0.208, 'coreg_az_s': 0.0001369987258046, 'seconds': 9.3}
+exit 0 : nisar/code/s1_build/_nisar_regeocode_lidar_9t.py --area 613590 --heights lidar --write --coreg --absolute
+### nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --area 613590 --slc
+area 613590_slc
+dropping nisar_slc_lidar_20260908_t026D_613590.tif: valid fraction below 0.5 or a bad granule
+season           leafoff_fall  leafon
+track direction                      
+26    D                     2       4
+90    A                     2       8
+track 26: rho0 0.070, best 0.106 at (+20,-10) -> as delivered
+track 90: rho0 0.167, best 0.231 at (-20,-10) -> as delivered
+    track                    metric  open_median_db  closed_median_db  auc_closed_gt_open
+0      26           hh_leafoff_fall          -8.172            -5.761               0.635
+1      26                 hh_leafon          -6.853            -5.087               0.630
+2      26  hh_change_leafon_vs_fall           1.636             0.731               0.441
+3      26           hv_leafoff_fall         -13.832           -10.654               0.672
+4      26                 hv_leafon         -11.597           -10.107               0.633
+5      26  hv_change_leafon_vs_fall           2.291             0.600               0.401
+6      90           hh_leafoff_fall          -8.435            -5.304               0.667
+7      90                 hh_leafon          -6.973            -4.615               0.690
+8      90  hh_change_leafon_vs_fall           0.881             0.728               0.488
+9      90           hv_leafoff_fall         -14.404           -10.523               0.697
+10     90                 hv_leafon         -12.730           -10.022               0.713
+11     90  hv_change_leafon_vs_fall           0.794             0.581               0.487
+tile median leaf-on minus leaf-off (dB): {(26, 'hh'): 0.8191947937011719, (26, 'hv'): 0.7498483657836914, (90, 'hh'): 0.7140750885009766, (90, 'hv'): 0.6161565780639648}
+pad: 0 features with rings and decoys
+pit: 36 features with rings and decoys
+  features                    metric   n  median_feature_minus_ring_db  median_decoy_minus_ring_db  median_excess_db  excess_ci_lo  excess_ci_hi  auc_feature_gt_decoy  wilcoxon_p_excess
+0      pit           hh_leafoff_fall  36                         0.161                      -0.236             0.762         0.459         1.250                 0.639              0.002
+1      pit                 hh_leafon  36                         0.083                      -0.387             0.465        -0.096         0.848                 0.614              0.006
+2      pit  hh_change_leafon_vs_fall  36                        -0.336                      -0.238            -0.479        -0.865         0.279                 0.436              0.354
+3      pit           hv_leafoff_fall  36                         0.287                      -0.349             0.538         0.265         0.734                 0.600              0.038
+4      pit                 hv_leafon  36                        -0.027                      -0.048             0.172        -0.025         0.426                 0.566              0.166
+5      pit  hv_change_leafon_vs_fall  36                        -0.091                       0.111            -0.396        -0.631         0.039                 0.459              0.405
+wrote 12 rasters to C:\Users\colto\Documents\GitHub\lidar_project\nisar\derived\613590\nisar_slc_lidar_5m
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\613590\figures\nisar_gslc_stack_pad_pit_vs_decoy_leafon_leafoff_seasonal_change_613590_slc_5m.png
+exit 0 : nisar/code/s5_eval/_nisar_gslc_stack_pad_pit_seasonal_9t.py --area 613590 --slc
+### nisar/code/s5_eval/_nisar_steel_9t.py --area 613590 --slc
+track 26: 8 dates, SBT pixels 2948 (0.3063% of valid)
+track 90: 12 dates, SBT pixels 2432 (0.2527% of valid)
+group
+active         285
+abandoned      279
+plugged        228
+not_drilled     20
+         group  n_wells  n_decoys  canopy_cover_median  wells_sbt_any_track  decoys_sbt_any_track  odds_ratio_any  p_any  wells_sbt_2plus_tracks  decoys_sbt_2plus_tracks  odds_ratio_2plus  p_2plus  auc_brightness_wells_gt_decoys  auc_steadiness_wells_gt_decoys  p_brightness  bright_max_db_median_wells  bright_max_db_median_decoys
+0       active      285      1396                 0.88                0.095                 0.111            0.84   0.46                   0.004                    0.011              0.30     0.33                           0.482                           0.486          0.34                        4.54                         4.52
+1      plugged      228      1105                 0.84                0.118                 0.126            0.93   0.83                   0.004                    0.005              0.97     1.00                           0.510                           0.513          0.62                        4.64                         4.62
+2    abandoned      279      1347                 0.84                0.100                 0.128            0.76   0.23                   0.000                    0.005              0.00     0.61                           0.470                           0.510          0.12                        4.56                         4.66
+3  not_drilled       20        99                 0.94                0.100                 0.091            1.11   1.00                   0.000                    0.000               NaN     1.00                           0.546                           0.549          0.52                        4.56                         4.46
+                 cover        group  n_wells  wells_sbt_any_track  decoys_sbt_any_track  auc_brightness  auc_steadiness
+0    open_cover_lt0p30       active       42                0.095                 0.143           0.485           0.578
+1    open_cover_lt0p30      plugged       39                0.205                 0.149           0.560           0.496
+2    open_cover_lt0p30    abandoned       60                0.067                 0.094           0.489           0.495
+3    open_cover_lt0p30  not_drilled        5                0.200                 0.042           0.442           0.558
+4  canopy_cover_ge0p30       active      243                0.095                 0.106           0.478           0.469
+5  canopy_cover_ge0p30      plugged      189                0.101                 0.122           0.499           0.517
+6  canopy_cover_ge0p30    abandoned      219                0.110                 0.136           0.466           0.516
+7  canopy_cover_ge0p30  not_drilled       15                0.067                 0.107           0.588           0.536
+registration {'best_shift_m': [5, 15], 'best_hit_rate': 0.137, 'zero_shift_hit_rate': 0.095, 'median_hit_rate_over_shifts': 0.098}
+done nisar_steel
+exit 0 : nisar/code/s5_eval/_nisar_steel_9t.py --area 613590 --slc
+### nisar/code/s5_eval/_nisar_bright_targets_9t.py --area 613590 --slc
+track 26: 8 dates, SBT pixels 2948 (0.3063% of valid)
+track 90: 12 dates, SBT pixels 2432 (0.2527% of valid)
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\derived\613590\nisar_slc_lidar_5m\nisar_bright_targets_layers_t026_613590_slc.tif
+wrote C:\Users\colto\Documents\GitHub\lidar_project\nisar\derived\613590\nisar_slc_lidar_5m\nisar_bright_targets_layers_t090_613590_slc.tif
+{
+  "params": {
+    "da_max": 0.25,
+    "bright_db": 6.0,
+    "bg_m": 250.0,
+    "merge_m": 15.0,
+    "near_m": 15.0
+  },
+  "dates_per_track": {
+    "26": 8,
+    "90": 12
+  },
+  "track_points": 4015,
+  "targets": 3452,
+  "by_n_tracks": {
+    "1": 3274,
+    "2": 178
+  },
+  "by_context": {
+    "elsewhere": 2542,
+    "on_road": 815,
+    "at_well": 95
+  },
+  "share_by_context_in_lidar": {
+    "elsewhere": 0.699,
+    "on_road": 0.274,
+    "at_well": 0.027
+  },
+  "share_by_context_random_spots": {
+    "elsewhere": 0.71,
+    "on_road": 0.261,
+    "at_well": 0.029
+  },
+  "by_context_2plus_tracks": {
+    "elsewhere": 133,
+    "on_road": 42,
+    "at_well": 3
+  }
+}
+    target_id  n_tracks tracks  bright_db    da_min  n_px  canopy_cover  well_dist_m well_permit         well_status  pad_dist_m  road_dist_m    context
+0           1         2  26,90  24.436684  0.089842    10          0.88        135.0   121-23737  DEP Abandoned List      5009.2         31.8  elsewhere
+1           2         2  26,90  22.247032  0.047742     9          0.00         88.1   121-25150  DEP Abandoned List      4881.3         28.5  elsewhere
+2           3         2  26,90  19.886288  0.097542     8          0.20        140.3   121-23737  DEP Abandoned List      5046.2         22.7  elsewhere
+3           4         2  26,90  19.878212  0.063479    13           NaN         70.4   121-36002              Active      5212.3        204.1  elsewhere
+4           5         2  26,90  18.539286  0.176461     9          0.00        422.6   121-27170              Active      3273.4          3.1    on_road
+5           6         2  26,90  18.306984  0.109255     8          0.00        386.2   121-34453     Plugged OG Well      6236.0         69.0  elsewhere
+6           7         2  26,90  17.964666  0.063417    17          1.00        413.1   121-28038              Active      3279.3         11.2    on_road
+7           8         2  26,90  17.504814  0.125077    13          0.84        210.8   121-25150  DEP Abandoned List      5014.3         12.5    on_road
+8           9         2  26,90  17.460976  0.158381     7          0.92        153.2   121-26027  DEP Abandoned List      4704.2         15.8  elsewhere
+9          10         2  26,90  17.215950  0.066132    19          0.00         78.6   121-34102           Abandoned      5232.9         25.8  elsewhere
+10         11         2  26,90  16.245373  0.113069     7          0.80         62.3   121-33601  DEP Abandoned List      5369.5         22.0  elsewhere
+11         12         2  26,90  15.895504  0.201989     5           NaN        236.1   121-20359     Plugged OG Well      2671.1        513.8  elsewhere
+12         13         2  26,90  15.678209  0.125345     5          0.00        340.1   121-06420     Plugged OG Well      3685.3         27.9  elsewhere
+13         14         2  26,90  15.471076  0.130847     5          0.72        135.9   121-00650     Plugged OG Well      6024.7         20.0  elsewhere
+14         15         2  26,90  14.903685  0.154625     9          0.04        407.0   121-25810              Active      3552.3          1.7    on_road
+exit 0 : nisar/code/s5_eval/_nisar_bright_targets_9t.py --area 613590 --slc
+### nisar/code/s5_eval/_nisar_pad_change_9t.py --area 613590 --slc
+0 of 995 pads usable inside the window
+Traceback (most recent call last):
+  File "C:\Users\colto\Documents\GitHub\lidar_project\nisar\code\s5_eval\_nisar_pad_change_9t.py", line 249, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\colto\Documents\GitHub\lidar_project\nisar\code\s5_eval\_nisar_pad_change_9t.py", line 150, in main
+    df["season"] = df.d1.map(season)
+                   ^^^^^
+  File "C:\Python313\Lib\site-packages\pandas\core\generic.py", line 6318, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'd1'
+exit 1 : nisar/code/s5_eval/_nisar_pad_change_9t.py --area 613590 --slc
+### nisar/code/s5_eval/_nisar_slope_motion_9t.py --area 613590 --slc
+    track          d1          d2  dt_days
+0      26  2026-08-15  2026-08-27       12
+1      26  2026-08-27  2026-09-20       24
+2      26  2026-09-20  2026-10-02       12
+3      26  2026-10-02  2026-10-14       12
+4      26  2026-10-14  2026-10-26       12
+5      26  2026-10-26  2026-11-07       12
+6      90  2026-06-20  2026-07-02       12
+7      90  2026-07-02  2026-07-14       12
+8      90  2026-07-14  2026-07-26       12
+9      90  2026-07-26  2026-08-19       24
+10     90  2026-08-19  2026-08-31       12
+11     90  2026-08-31  2026-09-12       12
+12     90  2026-09-12  2026-09-24       12
+13     90  2026-09-24  2026-10-06       12
+14     90  2026-10-06  2026-10-18       12
+15     90  2026-10-18  2026-10-30       12
+16     90  2026-10-30  2026-11-11       12
+26 {'first': '2026-08-15', 'last': '2026-11-07', 'n_pairs': 6, 'days': 84, 'coherent_share': 0.683, 'disp_std_mm': 12.23}
+90 {'first': '2026-06-20', 'last': '2026-11-11', 'n_pairs': 11, 'days': 144, 'coherent_share': 0.773, 'disp_std_mm': 12.29}
+613590_slc: no summer pairs on track(s) [162]; the 090-vs-162 test cannot run
+exit 0 : nisar/code/s5_eval/_nisar_slope_motion_9t.py --area 613590 --slc
+### nisar/code/s5_eval/_nisar_gslc_interferogram_pits_9t.py --area 613590 --slc
+    track          d1          d2  dt_days
+0      26  2026-08-15  2026-08-27       12
+1      26  2026-08-27  2026-09-20       24
+2      26  2026-09-20  2026-10-02       12
+3      26  2026-10-02  2026-10-14       12
+4      26  2026-10-14  2026-10-26       12
+5      26  2026-10-26  2026-11-07       12
+6      90  2026-06-20  2026-07-02       12
+7      90  2026-07-02  2026-07-14       12
+8      90  2026-07-14  2026-07-26       12
+9      90  2026-07-26  2026-08-19       24
+10     90  2026-08-19  2026-08-31       12
+11     90  2026-08-31  2026-09-12       12
+12     90  2026-09-12  2026-09-24       12
+13     90  2026-09-24  2026-10-06       12
+14     90  2026-10-06  2026-10-18       12
+15     90  2026-10-18  2026-10-30       12
+16     90  2026-10-30  2026-11-11       12
+    track          d1          d2 pol  n_pits  tile_coh_median  pit_coh_median  ring_coh_median  coh_excess_median  wilcoxon_p  los_excess_mm_median  los_pit_minus_ring_abs_mm_median  los_decoy_abs_mm_median
+0      26  2026-08-15  2026-08-27  hh      36            0.684           0.694            0.674            -0.0310    0.111504                  1.05                              2.40                     3.16
+1      26  2026-08-15  2026-08-27  hv      36            0.646           0.683            0.618             0.0175    0.809902                  2.73                              4.96                     3.30
+2      26  2026-08-27  2026-09-20  hh      36            0.568           0.542            0.562            -0.0291    0.450683                  3.05                              5.60                     4.95
+3      26  2026-08-27  2026-09-20  hv      36            0.525           0.501            0.525             0.0144    0.846193                  0.51                              5.07                     5.59
+4      26  2026-09-20  2026-10-02  hh      36            0.546           0.534            0.530             0.0066    0.774005                 -3.97                              6.51                     6.15
+5      26  2026-09-20  2026-10-02  hv      36            0.502           0.455            0.496            -0.0149    0.592009                  2.75                              5.28                     7.75
+6      26  2026-10-02  2026-10-14  hh      36            0.524           0.473            0.480            -0.0091    0.278554                 -0.73                              6.13                     7.41
+7      26  2026-10-02  2026-10-14  hv      36            0.461           0.410            0.437            -0.0339    0.423032                 -3.60                             11.54                     8.82
+8      26  2026-10-14  2026-10-26  hh      36            0.578           0.572            0.580            -0.0240    0.432139                  0.91                              4.99                     5.11
+9      26  2026-10-14  2026-10-26  hv      36            0.496           0.494            0.483            -0.0070    0.460118                  0.84                              9.30                     6.56
+10     26  2026-10-26  2026-11-07  hh      36            0.507           0.499            0.507             0.0379    0.479305                 -1.29                              6.70                     7.90
+11     26  2026-10-26  2026-11-07  hv      36            0.490           0.523            0.492             0.0080    0.726879                  4.74                              5.20                     9.35
+12     90  2026-06-20  2026-07-02  hh      36            0.553           0.489            0.475             0.0121    0.292755                 -1.83                              5.35                     5.80
+13     90  2026-06-20  2026-07-02  hv      36            0.483           0.401            0.436            -0.0327    0.870570                  0.22                             13.29                     8.87
+14     90  2026-07-02  2026-07-14  hh      36            0.603           0.589            0.575             0.0367    0.508867                 -0.06                              3.81                     4.81
+15     90  2026-07-02  2026-07-14  hv      36            0.544           0.512            0.508             0.0114    0.703676                  0.30                              5.67                     5.77
+16     90  2026-07-14  2026-07-26  hh      36            0.712           0.734            0.685             0.0493    0.017531                  0.58                              2.45                     3.35
+17     90  2026-07-14  2026-07-26  hv      36            0.666           0.663            0.606             0.0522    0.156816                 -0.76                              3.29                     4.23
+18     90  2026-07-26  2026-08-19  hh      36            0.643           0.645            0.588             0.0390    0.450683                 -1.08                              3.16                     4.29
+19     90  2026-07-26  2026-08-19  hv      36            0.585           0.562            0.532             0.0159    0.122720                 -0.80                              3.87                     5.86
+20     90  2026-08-19  2026-08-31  hh      36            0.528           0.526            0.534            -0.0322    0.166341                  0.67                              5.05                     6.03
+21     90  2026-08-19  2026-08-31  hv      36            0.477           0.472            0.455            -0.0059    0.658087                  2.81                              6.77                     7.00
+22     90  2026-08-31  2026-09-12  hh      36            0.486           0.556            0.511             0.0334    0.432139                 -5.46                              5.73                     6.08
+23     90  2026-08-31  2026-09-12  hv      36            0.433           0.449            0.428             0.0149    0.346122                  2.06                              7.66                     7.84
+24     90  2026-09-12  2026-09-24  hh      36            0.658           0.624            0.592             0.0597    0.285596                 -1.03                              4.25                     4.45
+25     90  2026-09-12  2026-09-24  hv      36            0.590           0.544            0.541             0.0474    0.186649                  0.28                              4.32                     4.35
+26     90  2026-09-24  2026-10-06  hh      36            0.615           0.581            0.558            -0.0488    0.414034                 -0.41                              2.94                     4.62
+27     90  2026-09-24  2026-10-06  hv      36            0.549           0.538            0.525            -0.0195    0.969058                 -0.45                              4.19                     7.37
+28     90  2026-10-06  2026-10-18  hh      36            0.534           0.505            0.490            -0.0241    0.774005                  2.27                              6.80                     6.46
+29     90  2026-10-06  2026-10-18  hv      36            0.458           0.423            0.427             0.0076    0.821959                 -1.17                              6.25                     8.93
+30     90  2026-10-18  2026-10-30  hh      36            0.492           0.482            0.478             0.0032    0.738574                  0.22                              6.04                     7.01
+31     90  2026-10-18  2026-10-30  hv      36            0.425           0.398            0.406             0.0258    0.203011                 -3.40                             10.11                    11.21
+32     90  2026-10-30  2026-11-11  hh      36            0.623           0.629            0.603             0.0214    0.370733                 -1.02                              3.41                     5.17
+33     90  2026-10-30  2026-11-11  hv      36            0.557           0.522            0.514            -0.0092    0.870570                 -1.85                              5.51                     5.89
+{
+  "window_px": 3,
+  "pairs": 17,
+  "pits": 36,
+  "registration": "as delivered",
+  "shift_m": {},
+  "hh": {
+    "tile_coherence_median_over_pairs": 0.568,
+    "pit_coherence_median": 0.562,
+    "ring_coherence_median": 0.551,
+    "coh_excess_pooled_per_pit_median": 0.0004,
+    "coh_excess_pooled_ci95": [
+      -0.0155,
+      0.0134
+    ],
+    "coh_excess_pooled_wilcoxon_p": 0.8828056454658508,
+    "coh_excess_open_pits_cover_lt_0p3_median": 0.0144,
+    "n_open_pits": 2,
+    "coh_excess_closed_pits_cover_gt_0p7_median": 0.004,
+    "n_closed_pits": 19,
+    "los_excess_mm_pooled_median": -0.9,
+    "los_excess_mm_pooled_ci95": [
+      -1.2808,
+      -0.1833
+    ],
+    "single_pair_los_pit_minus_ring_abs_mm_median": 4.73,
+    "single_pair_los_decoy_abs_mm_median": 5.19
+  },
+  "hv": {
+    "tile_coherence_median_over_pairs": 0.502,
+    "pit_coherence_median": 0.508,
+    "ring_coherence_median": 0.489,
+    "coh_excess_pooled_per_pit_median": 0.0091,
+    "coh_excess_pooled_ci95": [
+      -0.008,
+      0.0235
+    ],
+    "coh_excess_pooled_wilcoxon_p": 0.33029285073280334,
+    "coh_excess_open_pits_cover_lt_0p3_median": 0.0005,
+    "n_open_pits": 2,
+    "coh_excess_closed_pits_cover_gt_0p7_median": -0.0031,
+    "n_closed_pits": 19,
+    "los_excess_mm_pooled_median": 0.51,
+    "los_excess_mm_pooled_ci95": [
+      -0.529,
+      1.8351
+    ],
+    "single_pair_los_pit_minus_ring_abs_mm_median": 5.95,
+    "single_pair_los_decoy_abs_mm_median": 6.72
+  },
+  "best_pair_hh": {
+    "track": 90,
+    "d1": "2026-07-14",
+    "d2": "2026-07-26",
+    "tile_coherence_median": 0.712
+  }
+}
+done
+exit 0 : nisar/code/s5_eval/_nisar_gslc_interferogram_pits_9t.py --area 613590 --slc
+### nisar/code/s5_eval/_nisar_pit_pool_9t.py --area 613590
+613590: 723 outer pits, 36 with an inner rim and lidar stats, 0 pool pits
+C:\Users\colto\Documents\GitHub\lidar_project\nisar\code\s5_eval\_nisar_pit_pool_9t.py:113: UserWarning: Geometry is in a geographic CRS. Results from 'centroid' are likely incorrect. Use 'GeoSeries.to_crs()' to re-project geometries to a projected CRS before this operation.
+
+  c = k.geometry.centroid
+                  metric  n_pool  n_other
+         hh_leafoff_fall       0       36
+               hh_winter       0       36
+               hh_leafon       0       36
+hh_change_leafon_vs_fall       0       36
+         hv_leafoff_fall       0       36
+               hv_winter       0       36
+               hv_leafon       0       36
+hv_change_leafon_vs_fall       0       36
+exit 0 : nisar/code/s5_eval/_nisar_pit_pool_9t.py --area 613590
+### nisar/code/s5_eval/_nisar_pol_season_canopy_9t.py --area 613590 --slc
+dropping nisar_slc_lidar_20260908_t026D_613590.tif: valid fraction below 0.5 or a bad granule
+C:\Users\colto\Documents\GitHub\lidar_project\nisar\results\613590\nisar_pol_season_by_canopy_613590_slc.csv
+exit 0 : nisar/code/s5_eval/_nisar_pol_season_canopy_9t.py --area 613590 --slc

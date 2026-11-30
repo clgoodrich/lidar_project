@@ -1,0 +1,28 @@
+{
+  "9t": {
+    "clean_equal": true,
+    "clean_max_abs": 0.0,
+    "dirty_mean_abs": 0.19677303731441498,
+    "dirty_max_abs": 4.503681182861328
+  },
+  "613590": {
+    "clean_equal": true,
+    "clean_max_abs": 0.0,
+    "dirty_mean_abs": 0.2158363163471222,
+    "dirty_max_abs": 6.255414962768555
+  },
+  "registration": {
+    "9t": {
+      "n": 48,
+      "within2p5": 46,
+      "within5": 47,
+      "max": 8.345058418010026
+    },
+    "613590": {
+      "n": 48,
+      "within2p5": 31,
+      "within5": 42,
+      "max": 29.761888380947873
+    }
+  }
+}

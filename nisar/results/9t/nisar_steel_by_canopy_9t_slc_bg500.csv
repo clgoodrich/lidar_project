@@ -1,0 +1,9 @@
+cover,group,n_wells,wells_sbt_any_track,decoys_sbt_any_track,auc_brightness,auc_steadiness
+open_cover_lt0p30,active,232,0.009,0.017,0.524,0.494
+open_cover_lt0p30,plugged,112,0.009,0.011,0.489,0.444
+open_cover_lt0p30,abandoned,69,0.043,0.015,0.525,0.488
+open_cover_lt0p30,not_drilled,5,0.0,0.0,0.384,0.464
+canopy_cover_ge0p30,active,385,0.013,0.019,0.513,0.511
+canopy_cover_ge0p30,plugged,159,0.0,0.005,0.52,0.493
+canopy_cover_ge0p30,abandoned,105,0.0,0.01,0.569,0.521
+canopy_cover_ge0p30,not_drilled,5,0.0,0.04,0.376,0.576

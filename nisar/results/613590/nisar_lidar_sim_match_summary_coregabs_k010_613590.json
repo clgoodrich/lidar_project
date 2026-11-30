@@ -11,8 +11,7 @@
     "dates": "all",
     "dates_per_track": {
       "26": 8,
-      "90": 11,
-      "162": 6
+      "90": 12
     },
     "left_out": [
       "2026-07-22 t026",
@@ -22,7 +21,7 @@
       -0.8,
       1.01
     ],
-    "datum_epoch": 2026.32,
+    "datum_epoch": 2026.69,
     "peak": "1 m search, parabola refined",
     "kappa": 0.1
   },
@@ -57,49 +56,36 @@
   },
   "block_median_m": {
     "26": {
-      "away": -0.45,
-      "along": -0.1,
-      "total": 1.7
+      "away": -0.7,
+      "along": 0.1,
+      "total": 1.78
     },
     "90": {
-      "away": -0.3,
-      "along": -0.35,
-      "total": 1.71
-    },
-    "162": {
-      "away": -0.15,
-      "along": 0.15,
-      "total": 2.22
+      "away": -0.65,
+      "along": 0.0,
+      "total": 1.9
     }
   },
   "tile": {
     "26": {
-      "dx_east_m": -0.6,
-      "dy_north_m": 0.5,
-      "away_m": -0.7,
-      "ncc_best": 0.216,
-      "ncc_zero_shift": 0.212
+      "dx_east_m": -0.9,
+      "dy_north_m": 0.3,
+      "away_m": -0.9,
+      "ncc_best": 0.196,
+      "ncc_zero_shift": 0.192
     },
     "90": {
-      "dx_east_m": 0.7,
-      "dy_north_m": 0.6,
-      "away_m": -0.8,
-      "ncc_best": 0.283,
-      "ncc_zero_shift": 0.281
-    },
-    "162": {
       "dx_east_m": 0.8,
-      "dy_north_m": 0.4,
-      "away_m": -0.9,
-      "ncc_best": 0.232,
-      "ncc_zero_shift": 0.231
+      "dy_north_m": 0.7,
+      "away_m": -1.0,
+      "ncc_best": 0.274,
+      "ncc_zero_shift": 0.273
     }
   },
-  "blocks_within_gate": 31,
-  "blocks_total": 48,
+  "blocks_within_gate": 21,
+  "blocks_total": 32,
   "corr_away_vs_canopy_by_track": {
-    "26": -0.19,
-    "90": 0.2,
-    "162": -0.52
+    "26": -0.12,
+    "90": -0.22
   }
 }
