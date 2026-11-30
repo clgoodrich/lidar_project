@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR write-up and deck follow the area naming rule
+
+- docs/area_naming_rule.md: "President Township site" and "9t" replaced by "training block", extent given once ("nine tiles, 17TPF619593 to 17TPF622596") in Previous Work and on deck slide 2. Deck v48 (question, dates, ps, plan). Write-up .docx and .pdf rebuilt: body 3 pages, References p4, Addendum p5.
+
+
 ## 2026-11-29 — NISAR beta placed on lidar; addendum on why beta is out
 
 - `_nisar_regeocode_lidar_9t.py --beta`: all 45 dates (11 beta) placed on lidar heights into nisar/derived/9t/nisar_slc_lidar_beta_5m/ (git-ignored rasters; post-June stack untouched). Beta needed -2.1 to -4.6 m slant; residuals after coreg <= 0.3 m. Per-date offsets: nisar/results/9t/nisar_slc_date_offsets_9t_beta.csv. Post-June per-track lidar offsets reused read-only.
