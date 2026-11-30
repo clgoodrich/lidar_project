@@ -18,13 +18,13 @@ This paper builds on our lidar study (Goodrich, 2026), in which we drew old well
 
 The training block, where this paper is set, is a 4.5 × 4.5 km square of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020) in President Township, Venango County (41.50° N, 79.54° W), with 506 drawn pits, 650 drawn pads, and 1,068 PA DEP well records (PA DEP, 2026). We used every usable NISAR date over the site from 20 June to 16 November 2026, which comes to 32 acquisitions across three tracks (Table 1), downloaded from the Alaska Satellite Facility (ASF, 2026). Each has two polarizations at 5-meter spacing: HH (sent and received horizontally) favors the ground, and HV (sent horizontally, received vertically) favors the canopy. The descending track sees slopes from the west and the two ascending tracks from the east; a hillside facing the radar comes back bright. Summer is 1 June to 30 September (4 to 8 dates per track) and fall, after leaf drop, 21 October to 30 November (only 2 or 3), both fixed before any test. NASA also changed its processor on 23 October (ASF, 2026); we measured the step at 0.3 to 0.4 dB, the same over open ground and forest, so it cancels when nearby ground is subtracted from the same image.
 
-Table 1. NISAR tracks over the training block.
-
 | Track | Pass | Looks toward | Incidence | Dates |
 |---|---|---|---|---|
 | 26 | Descending | East | 41° | 8 |
 | 90 | Ascending | West | 39° | 12 |
 | 162 | Ascending | West | 47° | 12 |
+
+Table 1. NISAR tracks over the training block.
 
 
 ### Can the Radar See the Ground?
@@ -55,8 +55,6 @@ The pit result raised its own question. Pits might be brighter in summer simply 
 
 ## Results
 
-Table 2. First run versus stricter controls. Steel: share of pads versus their control spots with a steady bright pixel within 5 m. Coherence: pad date-pairs with an unusually large coherence drop, against the number expected from control spots. dB rows: median brightness of feature minus ring, beyond the same for control spots. Ranges span the stricter variants.
-
 | Test | First run | Stricter controls | Reading |
 |---|---|---|---|
 | Steel at pads | 19.3% vs 16.6%, *p* = 0.12 | Slope-matched 19.6% vs 14.1%, *p* = 0.0009; terrain-corrected 12.6% vs 10.1%, *p* = 0.065 | Gap mostly from lit slopes; small residual |
@@ -65,6 +63,8 @@ Table 2. First run versus stricter controls. Steel: share of pads versus their c
 | Pads, fall HH | −0.15 dB | −0.12 to −0.13 dB | Persists |
 | Pits, summer HV | +0.16 dB | +0.16 to +0.21 dB | Persists |
 | Hollows, summer HV | Not tested | +0.09 dB (95% CI −0.29 to +0.41) | Cannot separate from pits or zero |
+
+Table 2. First run versus stricter controls. Steel: share of pads versus their control spots with a steady bright pixel within 5 m. Coherence: pad date-pairs with an unusually large coherence drop, against the number expected from control spots. dB rows: median brightness of feature minus ring, beyond the same for control spots. Ranges span the stricter variants.
 
 Matching on slope made pads look better at first, with a steady bright pixel near 19.6% of pads against 14.1% of control spots; dividing out the bright hillsides cut that to 12.6% against 10.1%. Steel on a pad's flat floor would have survived that correction, so most of it was the lit slope beside the pad; the borderline residual could be missed cut-bank lighting or a few pads with hardware. Only track 162, the most oblique, reverses, though it looks the same way as track 90, which points to an incidence-angle effect rather than steel.
 

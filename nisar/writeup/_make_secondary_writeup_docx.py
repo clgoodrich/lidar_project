@@ -146,7 +146,7 @@ while i < len(lines):
                 add_runs(p, txt, 9)
                 p.paragraph_format.space_after = Pt(1)
                 p.paragraph_format.line_spacing = 1.0
-                p.paragraph_format.keep_with_next = ri < n - 1
+                p.paragraph_format.keep_with_next = True   # captions sit below tables (user, 2026-11-29)
                 for run in p.runs:
                     run.bold = ri == 0
                 sides = (["top", "bottom"] if ri == 0 else []) + (["bottom"] if ri == n - 1 else [])
@@ -155,6 +155,7 @@ while i < len(lines):
         sp = d.add_paragraph()
         sp.paragraph_format.space_after = Pt(0)
         sp.paragraph_format.line_spacing = 0.6
+        sp.paragraph_format.keep_with_next = True
         continue
     elif ln.strip():
         p = d.add_paragraph()
@@ -171,8 +172,7 @@ while i < len(lines):
             add_runs(p, rest)
             for run in p.runs:
                 run.font.size = Pt(9.5)
-            p.paragraph_format.keep_with_next = True
-            p.paragraph_format.space_after = Pt(2)
+            p.paragraph_format.space_after = Pt(6)
         elif refs:
             add_runs(p, ln, 10)
             p.paragraph_format.space_after = Pt(4)

@@ -7,6 +7,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — User's write-up: Figure 1 added, trimmed to 3 pages, captions below
+
+- Forked nisar/writeup/Looking for Orphaned Wells from Orbit_v2.docx (user's finished draft) to _v3.docx. Inserted Figure 1 (nisar/docs/figures/nisar_tile_lidar_radar_9t.png, 3.6 in) after "Placing the Radar on the Ground". Trimmed the user's text to fit 3 pages (Previous Work merged to one paragraph; Data look-direction, penetration, placement, persistent-scatterer and first-run paragraphs condensed; fixed "late October ASF, 2026)" paren); removed an empty Heading 1, 6 empty paragraphs, restyled the Results paragraph from Heading 1 to Normal. Table captions moved below their tables. Word: 4 pages total, References on page 4.
+- Generated write-up: table captions moved below tables (md + builder). Body still 3 pages.
+
+
 ## 2026-11-29 — DEP-well steel test reframed as uninformative
 
 - User: DEP records were already shown unreliable, so why weight against them. Only the steel-at-DEP-wells test uses DEP points as truth; with the median point 36 m from its pad and a 6 m radius, it mostly samples forest beside the well. Write-up What Did Not Work now says it was uninformative rather than negative (by-status percentages dropped; a decimal-split fragment from the previous edit removed); Conclusion scoped to drawn pads; process doc section retitled "(uninformative)" with the reason; deck findings slide v51 reading and notes changed. User's v2 draft already says this; unchanged.
