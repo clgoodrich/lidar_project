@@ -113,6 +113,20 @@ while i < len(lines):
     elif ln.startswith("# "):
         p = d.add_paragraph(ln[2:], style="Title")
         after_title = True
+    elif ln.startswith("!["):   # ![caption](path): figure, then a "Figure N." caption below it
+        cap, path = re.match(r"!\[(.*)\]\((.*)\)", ln).groups()
+        pic = d.add_paragraph()
+        pic.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pic.paragraph_format.keep_with_next = True
+        pic.paragraph_format.space_after = Pt(0)
+        pic.add_run().add_picture(str((HERE / path).resolve()), width=Inches(3.6))
+        p = d.add_paragraph()
+        lab, _, rest = cap.partition(". ")
+        p.add_run(lab + ". ").bold = True
+        add_runs(p, rest)
+        for run in p.runs:
+            run.font.size = Pt(9.5)
+        p.paragraph_format.space_after = Pt(4)
     elif ln.startswith("|"):
         rows = []
         while i < len(lines) and lines[i].startswith("|"):

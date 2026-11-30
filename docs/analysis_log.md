@@ -7,6 +7,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — Write-up: missing essentials added, lidar setup cut
+
+- Added: Figure 1 (lidar hillshade vs NISAR HV, nisar/docs/figures/nisar_tile_lidar_radar_9t.png; builder now handles ![caption](path)); placement result (46 of 48 blocks within 2.5 m); season windows and fall date counts; measured processor step (0.3-0.4 dB, uniform); DEP-well steel numbers by status; Bonferroni note (1 of ~20 steel tests survives, removed by terrain correction); motion and pool-pit nulls; pit signal HV-only; AI assistance and data availability statement (after the addendum).
+- Cut to fit 3 pages: Previous Work to one paragraph; penetration section, placement explanation, first-run paragraph, track-split reading condensed; dropped the dry-fall-2027 item and the DEP-distance caveat sentence. Body 3 pages, refs p4, addendum + statement p5.
+
+
 ## 2026-11-29 — Building check dropped; Future Work leads with more NISAR dates
 
 - Rerun on the user's 21 points: 5 inside the lidar (U13, U14, U19-U21); peaks -0.9 to 10.2 dB, errors 0-32 m in no common direction, and the nDSM footprint picks up canopy near trees. User: buildings outside the lidar should never have been used. Placement check by buildings removed from write-up (What Did Not Work) and process doc; placement limit now stated with the corner-reflector step.
