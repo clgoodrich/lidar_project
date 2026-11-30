@@ -211,7 +211,7 @@ Share of pads, and of their matched control spots, with a steady bright pixel wi
 
 By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 3.5% (p = 0.007), track 162 1.9% vs 3.7% (p = 0.99).
 
-- Matching on slope made pads look better at first. Once the lit hillsides were divided out, the gap shrank from 5.5 to 2.5 percentage points. Most of what looked like steel was the lit cut bank beside the pad.
+- Matching on slope made pads look better at first: 19.6% of pads had a steady bright pixel within 5 m, against 14.1% of their control spots. Once the lit hillsides were divided out, that fell to 12.6% against 10.1%. The pads' lead shrank from 5.5 to 2.5 percentage points. Most of what looked like steel was the lit cut bank beside the pad.
 - The residual is borderline. It could be cut-bank brightening the correction missed, or a few pads with hardware.
 - Tracks 90 and 162 look in the same direction, yet only 162, the most oblique, reverses. That points to an incidence-angle or canopy-path effect rather than steel on the surface.
 - Neither filter separated pads from control spots. Twenty tests were run; only the raw slope-matched any-track result passes a Bonferroni correction, and flattening removes it.

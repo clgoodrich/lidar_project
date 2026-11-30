@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR docs: steel-at-pads numbers given their meaning
+
+- "Gap shrank from 5.5 to 2.5 percentage points" said nothing about what was counted. Write-up Results and process doc now state it: share of pads with a steady bright pixel nearby vs control spots, 19.6% vs 14.1% slope-matched, 12.6% vs 10.1% after flattening. Write-up body kept at 3 pages (dropped "about as strong as the coherence result"). PDFs rebuilt; .docx not rebuilt (open in Word).
+
+
 ## 2026-11-29 — NISAR process doc rewritten as one story
 
 - User: "DO IT ALL AND MAKE IT ALL AS ONE PROJECT". nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md rewritten (was 2026-11-23, before the 27 Nov round): steps now run placement (incl. 1.3 m datum fix) -> per-track scoring -> ring -> canopy+slope-matched control spots -> swap test (+40-control check) -> terrain flattening (Small 2011) -> HH/HV and sub-look filters -> hollows -> review; beta tests are a section of the process, not an addendum; results use matched/swap40 numbers, steel-at-pads table from v2; limitations and next steps updated; training-block naming. PDF rebuilt (Edge headless, 8 pages).

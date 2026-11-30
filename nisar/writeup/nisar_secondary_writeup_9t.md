@@ -65,7 +65,7 @@ Table 2. First run versus stricter controls. Ranges give the spread across the s
 | Pits, summer HV | +0.16 dB | +0.16 to +0.21 dB | Persists |
 | Hollows, summer HV | Not tested | +0.09 dB (95% CI −0.29 to +0.41) | Cannot separate from pits or zero |
 
-Matching on slope made the pads look better at first. Once the bright hillsides were divided out, the gap shrank from 5.5 to 2.5 percentage points. Steel on the flat part of a pad would have survived that correction, so most of what we saw was the lit slope beside the pad. The residual is borderline, about as strong as the coherence result, and could be cut-bank brightening the correction missed or a few pads with hardware. The track split points the same way. Tracks 90 and 162 look in the same direction, yet only 162, the most oblique track, reverses, which points to an incidence-angle or canopy-path effect rather than steel on the surface.
+Matching on slope made pads look better at first, with a steady bright pixel near 19.6% of pads against 14.1% of control spots; dividing out the bright hillsides cut that to 12.6% against 10.1%. Steel on the flat part of a pad would have survived that correction, so most of what we saw was the lit slope beside the pad. The residual is borderline and could be cut-bank brightening the correction missed or a few pads with hardware. The track split points the same way. Tracks 90 and 162 look in the same direction, yet only 162, the most oblique track, reverses, which points to an incidence-angle or canopy-path effect rather than steel on the surface.
 
 The hollows landed between zero and the pit value, with a 95% confidence interval wide enough to include both, so the test could not tell us whether the pit signal is about wells or about dips.
 
