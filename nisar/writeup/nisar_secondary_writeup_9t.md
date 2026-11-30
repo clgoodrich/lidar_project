@@ -74,11 +74,11 @@ The pit signal is in HV only; summer HH shows +0.03 dB. The hollows' interval in
 
 ### What Did Not Work
 
-Steel detection did not work at pads or at DEP wells, and neither filter found anything. A steady bright pixel sat within 6 meters of 1.3% of active wells against 1.8% of their control spots, 0.4% against 0.9% for plugged wells, and 1.1% against 1.2% for abandoned ones. Of about 20 steel tests, only the raw slope-matched one survives a Bonferroni correction for running so many, and terrain correction removes it. Motion also showed nothing: pits moved less than a millimeter against 5 to 6 mm of noise per date pair, and the apparent slope motion followed atmosphere, not creep. The 23 pits that hold water looked no different from other pits.
+Steel detection did not work at pads, and neither filter found anything. A test at DEP well points was uninformative rather than negative, because the points sit a median 36 meters from their pads, far outside the 6-meter search radius. Of about 20 steel tests, only the raw slope-matched one survives a Bonferroni correction for running so many, and terrain correction removes it. Motion also showed nothing: pits moved less than a millimeter against 5 to 6 mm of noise per date pair, and the apparent slope motion followed atmosphere, not creep. The 23 pits that hold water looked no different from other pits.
 
 ### Limitations
 
-Only 469 of the 650 pads had five slope-matched control spots, and the ones that dropped out are likely the steepest. NISAR collects no VV polarization over North America, and a vertical casing couples weakly to HH. Most importantly, nothing here has been checked against hardware on the ground. We can say pads and pits differ from chance, but we cannot point to a pad and say it has a pumpjack on it.
+Only 469 of the 650 pads had five slope-matched control spots, and the ones that dropped out are likely the steepest. NISAR collects no VV polarization over North America, and a vertical casing couples weakly to HH. Most importantly, nothing has been checked against hardware on the ground: pads and pits differ from chance, but we cannot point to a pad with a pumpjack on it.
 
 ## Future Work
 
@@ -86,7 +86,7 @@ First, more NISAR dates: we have 8 to 12 per track, the steel screen wants 20 to
 
 ## Conclusion
 
-NISAR does not see well hardware on the training block; what first looked like steel at pads was mostly lit hillside. Two signals persist under every control we tried, pads darker in fall and pits brighter in summer HV, and whether the pit signal marks wells or any wet dip is still open.
+NISAR shows no well hardware at the drawn pads; what first looked like steel was mostly lit hillside. Two signals persist under every control we tried, pads darker in fall and pits brighter in summer HV, and whether the pit signal marks wells or any wet dip is still open.
 
 ## References
 

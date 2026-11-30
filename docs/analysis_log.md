@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — DEP-well steel test reframed as uninformative
+
+- User: DEP records were already shown unreliable, so why weight against them. Only the steel-at-DEP-wells test uses DEP points as truth; with the median point 36 m from its pad and a 6 m radius, it mostly samples forest beside the well. Write-up What Did Not Work now says it was uninformative rather than negative (by-status percentages dropped; a decimal-split fragment from the previous edit removed); Conclusion scoped to drawn pads; process doc section retitled "(uninformative)" with the reason; deck findings slide v51 reading and notes changed. User's v2 draft already says this; unchanged.
+
+
 ## 2026-11-29 — Write-up: missing essentials added, lidar setup cut
 
 - Added: Figure 1 (lidar hillshade vs NISAR HV, nisar/docs/figures/nisar_tile_lidar_radar_9t.png; builder now handles ![caption](path)); placement result (46 of 48 blocks within 2.5 m); season windows and fall date counts; measured processor step (0.3-0.4 dB, uniform); DEP-well steel numbers by status; Bonferroni note (1 of ~20 steel tests survives, removed by terrain correction); motion and pool-pit nulls; pit signal HV-only; AI assistance and data availability statement (after the addendum).

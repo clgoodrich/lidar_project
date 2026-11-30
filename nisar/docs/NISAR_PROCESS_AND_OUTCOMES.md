@@ -218,7 +218,7 @@ By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 
 - Tracks 90 and 162 look in the same direction, yet only 162, the most oblique, reverses. That points to an incidence-angle or canopy-path effect rather than steel on the surface.
 - Neither filter separated pads from control spots. Twenty tests were run; only the raw slope-matched any-track result passes a Bonferroni correction, and flattening removes it.
 
-### Steel at DEP well points
+### Steel at DEP well points (uninformative)
 
 | Rule | Value | Source |
 |---|---|---|
@@ -235,7 +235,7 @@ By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 
 | Plugged | 271 | 0.4% | 0.9% | 0.71 |
 | Abandoned | 174 | 1.1% | 1.2% | 1.00 |
 
-Wells sit at chance. This test cannot rule out wellhead steel on its own: only 25% of DEP points fall inside a drawn pad, and the median point is 36 m from the pad edge, far outside the 6 m radius.
+**This test is uninformative, not negative.** Wells sit at chance, but only 25% of DEP points fall inside a drawn pad and the median point is 36 m from the pad edge, far outside the 6 m radius. The circle around a DEP point mostly lands on forest beside the well, so this test cannot show whether wellhead steel is there. The tests on drawn pads are the ones that count.
 *Limit.* The steadiness cutoff was designed for about 30 dates. The block has 8 to 12 per track.
 
 **A check with a known answer.** A building marked at 41.502787, −79.519712 has a steady bright pixel 2.5 m away on track 162. A building is far bigger than a wellhead, so this does not show the test would catch small steel.
@@ -256,7 +256,7 @@ A pit would have to move far more than a millimetre to stand out from 5 to 7 mm 
 
 ## 7. What it adds up to
 
-- NISAR does not see well hardware on the training block, at pads or at DEP well points.
+- NISAR does not see well hardware at the drawn pads on the training block. The test at DEP well points could not tell, because the points sit too far from the wells.
 - What first looked like steel at pads was mostly the lit faces of the hills they are cut into.
 - Two signals persist under every control we tried: pads read darker in fall, and pits read brighter in summer HV.
 - Whether the pit signal belongs to wells or to any wet dip is still open.
