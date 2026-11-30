@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — Building labels put up for user review
+
+- User never reviewed the 9 NAIP "building" labels behind the 26 Nov placement check. nisar/results/9t/nisar_building_checks_points_9t.gpkg: layer `buildings` (T2-T25 radar pixel centres, user_confirmed=no; point5 user-confirmed) and `circles_15m`. Same NAIP 2022-06-19 imagery as 400 m chips: nisar/results/9t/naip_building_chips/naip_2022_building_<chip>_9t.tif. Script nisar/code/s7_analysis/_nisar_building_naip_check_9t.py. Building sentences in write-up/process doc stand until the user reviews.
+
+
 ## 2026-11-29 — NISAR docs: every number says what it measures
 
 - Write-up: Table 2 caption now defines each row (steel = share of pads vs control spots with a steady bright pixel within 5 m; coherence = pad date-pairs with an unusual drop vs expected from control spots; dB = median feature-minus-ring beyond control spots); both AUCs say what they compare. Hollows sentence shortened to keep the body at 3 pages. docx/pdf rebuilt.
