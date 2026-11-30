@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — NISAR process doc rewritten as one story
+
+- User: "DO IT ALL AND MAKE IT ALL AS ONE PROJECT". nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md rewritten (was 2026-11-23, before the 27 Nov round): steps now run placement (incl. 1.3 m datum fix) -> per-track scoring -> ring -> canopy+slope-matched control spots -> swap test (+40-control check) -> terrain flattening (Small 2011) -> HH/HV and sub-look filters -> hollows -> review; beta tests are a section of the process, not an addendum; results use matched/swap40 numbers, steel-at-pads table from v2; limitations and next steps updated; training-block naming. PDF rebuilt (Edge headless, 8 pages).
+
+
 ## 2026-11-29 — NISAR write-up and deck follow the area naming rule
 
 - docs/area_naming_rule.md: "President Township site" and "9t" replaced by "training block", extent given once ("nine tiles, 17TPF619593 to 17TPF622596") in Previous Work and on deck slide 2. Deck v48 (question, dates, ps, plan). Write-up .docx and .pdf rebuilt: body 3 pages, References p4, Addendum p5.
