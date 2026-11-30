@@ -7,6 +7,13 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+## 2026-11-29 — Building placement check rerun on the user's 18 buildings
+
+- User replaced the 9 unreviewed NAIP labels (most were not buildings) with 18 points of their own in nisar/results/9t/nisar_building_checks_points_9t.gpkg (layer buildings; U13 = old point5).
+- `_nisar_building_geoloc_9t.py --slc --user-points` (user points read in the map/lidar frame): only U13 and U14 are inside the lidar tile. Their brightest pixels within 15 m are -0.9 to 6.0 dB over background (real bright targets 12-28 dB), so the peaks are not reliable. U13: t026 1.2 m, t162 0.1 m from the lit wall; t090 11-16 m off. U14: 5-32 m off. Files nisar/results/9t/nisar_building_geoloc_per_building_9t_slc_user.csv, ..._summary_9t_slc_user.json.
+- Write-up What Did Not Work and process doc updated (2 of 18 inside lidar, too dim to locate). PDFs/docx rebuilt. User's v2 draft has an unfinished building sentence; left as is.
+
+
 ## 2026-11-29 — Building labels put up for user review
 
 - User never reviewed the 9 NAIP "building" labels behind the 26 Nov placement check. nisar/results/9t/nisar_building_checks_points_9t.gpkg: layer `buildings` (T2-T25 radar pixel centres, user_confirmed=no; point5 user-confirmed) and `circles_15m`. Same NAIP 2022-06-19 imagery as 400 m chips: nisar/results/9t/naip_building_chips/naip_2022_building_<chip>_9t.tif. Script nisar/code/s7_analysis/_nisar_building_naip_check_9t.py. Building sentences in write-up/process doc stand until the user reviews.

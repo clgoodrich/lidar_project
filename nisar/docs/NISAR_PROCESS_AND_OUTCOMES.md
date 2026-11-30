@@ -238,7 +238,7 @@ By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 
 Wells sit at chance. This test cannot rule out wellhead steel on its own: only 25% of DEP points fall inside a drawn pad, and the median point is 36 m from the pad edge, far outside the 6 m radius.
 *Limit.* The steadiness cutoff was designed for about 30 dates. The block has 8 to 12 per track.
 
-**A check with a known answer.** A building marked at 41.502787, −79.519712 has a steady bright pixel 2.5 m away on track 162. A building is far bigger than a wellhead, so this does not show the test would catch small steel. Of the other buildings, 8 of 9 sit outside the lidar coverage, so a wider building check was not possible.
+**A check with a known answer.** A building marked at 41.502787, −79.519712 has a steady bright pixel 2.5 m away on track 162. A building is far bigger than a wellhead, so this does not show the test would catch small steel. For the placement check we marked 18 buildings on 2022 aerial photos. Only 2 sit inside the lidar coverage, which the check needs for the building's walls. Their brightest nearby pixels were only 0 to 6 dB above background, against 12 to 28 dB for real bright targets, so the check could not locate them reliably.
 
 ### Pool pits
 

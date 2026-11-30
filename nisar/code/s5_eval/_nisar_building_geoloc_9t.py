@@ -85,13 +85,21 @@ def main():
     for t, g in idx.groupby("track"):
         p = np.mean([np.abs(stack[f][0]).astype(np.float64) ** 2 for f in g.file], axis=0)
         mean_db[int(t)] = 10 * np.log10(np.where(p > 0, p, np.nan))
-    b = pd.read_csv(OUT / "nisar_top_targets_naip_classes_9t.csv")
-    b = b[b["class"] == "building"].reset_index(drop=True)
+    USER = "--user-points" in sys.argv   # 2026-11-29: buildings placed by the user in QGIS (map frame)
+    sfx = "_user" if USER else ""
+    if USER:
+        import geopandas as gpd
+        g = gpd.read_file(OUT / "nisar_building_checks_points_9t.gpkg", layer="buildings")
+        b = pd.DataFrame(dict(chip=[f"U{i + 1:02d}" for i in range(len(g))], x=g.geometry.x, y=g.geometry.y))
+    else:
+        b = pd.read_csv(OUT / "nisar_top_targets_naip_classes_9t.csv")
+        b = b[b["class"] == "building"].reset_index(drop=True)
     dsm, dem = rasterio.open(D1 / "dsm_9t_1m.tif"), rasterio.open(D1 / "dem_9t_1m.tif")
     rows = []
     for r in b.itertuples():
         dx, dy = A.radar_shift(r.x, r.y)
-        fp = footprint(r.x - dx, r.y - dy, dsm, dem)  # NAIP points are in the radar frame
+        # NAIP points are radar pixel centres (radar frame); user points sit on the building (lidar frame)
+        fp = footprint(r.x, r.y, dsm, dem) if USER else footprint(r.x - dx, r.y - dy, dsm, dem)
         if fp is None:
             rows.append(dict(chip=r.chip, status="outside lidar tile or no patch"))
             continue
@@ -114,7 +122,7 @@ def main():
                                  err_ew_m=round(px - wall[LIT_WALL[t]], 2), err_ns_m=round(py - cy, 2),
                                  err_ew_centroid_m=round(px - cx, 2)))
     df = pd.DataFrame(rows)
-    df.to_csv(OUT / "nisar_building_geoloc_per_building_9t_slc.csv", index=False)
+    df.to_csv(OUT / f"nisar_building_geoloc_per_building_9t_slc{sfx}.csv", index=False)
     ok = df[df.status == "ok"]
     summ = {}
     for (frame, t), g in ok.groupby(["frame", "track"]):
@@ -128,7 +136,7 @@ def main():
     out = dict(params=dict(search_m=SEARCH_M, ndsm_min_m=ND_MIN, pixel_m=float(tf.a), lit_wall=LIT_WALL),
                n_buildings=int(len(b)), n_in_lidar=int(ok.chip.nunique()),
                skipped=df[df.status != "ok"].chip.tolist(), summary=summ)
-    (OUT / "nisar_building_geoloc_summary_9t_slc.json").write_text(json.dumps(out, indent=1))
+    (OUT / f"nisar_building_geoloc_summary_9t_slc{sfx}.json").write_text(json.dumps(out, indent=1))
     print(ok[ok.frame == "shifted"].to_string())
     print(json.dumps(out, indent=1))
 

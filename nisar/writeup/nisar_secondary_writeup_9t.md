@@ -73,7 +73,7 @@ The hollows' interval includes both zero and the pit value, so they cannot tell 
 
 ### What Did Not Work
 
-Steel detection did not work at pads or at DEP wells, and neither filter found anything. The DEP-point test could not rule out wellhead steel on its own, because DEP points sit far outside the 6-meter hit radius (see Previous Work). The building check we hoped would confirm our placement also failed, since 8 of the 9 usable buildings sit outside the lidar coverage.
+Steel detection did not work at pads or at DEP wells, and neither filter found anything. The DEP-point test could not rule out wellhead steel on its own, because DEP points sit far outside the 6-meter hit radius (see Previous Work). The building check we hoped would confirm our placement also failed, since only 2 of the 18 buildings we marked sit inside the lidar coverage, and neither stood out clearly enough to locate.
 
 ### Limitations
 

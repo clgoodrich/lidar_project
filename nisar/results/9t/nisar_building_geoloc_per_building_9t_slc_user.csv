@@ -1,0 +1,29 @@
+chip,status,frame,track,lit_wall,area_m2,height_m,width_ew_m,near_m,peak_db,err_ew_m,err_ns_m,err_ew_centroid_m
+U01,outside lidar tile or no patch,,,,,,,,,,,
+U02,outside lidar tile or no patch,,,,,,,,,,,
+U03,outside lidar tile or no patch,,,,,,,,,,,
+U04,outside lidar tile or no patch,,,,,,,,,,,
+U05,outside lidar tile or no patch,,,,,,,,,,,
+U06,outside lidar tile or no patch,,,,,,,,,,,
+U07,outside lidar tile or no patch,,,,,,,,,,,
+U08,outside lidar tile or no patch,,,,,,,,,,,
+U09,outside lidar tile or no patch,,,,,,,,,,,
+U10,outside lidar tile or no patch,,,,,,,,,,,
+U11,outside lidar tile or no patch,,,,,,,,,,,
+U12,outside lidar tile or no patch,,,,,,,,,,,
+U13,ok,shifted,26.0,west,262.0,5.2,19.0,0.3,3.4,1.25,-0.61,-8.31
+U13,ok,shifted,90.0,east,262.0,5.2,19.0,0.3,4.3,-11.37,-16.1,-1.93
+U13,ok,shifted,162.0,east,262.0,5.2,19.0,0.3,4.8,0.1,-0.9,9.54
+U13,ok,no_shift,26.0,west,262.0,5.2,19.0,0.3,3.4,0.44,0.4,-9.11
+U13,ok,no_shift,90.0,east,262.0,5.2,19.0,0.3,4.3,-12.17,-15.09,-2.73
+U13,ok,no_shift,162.0,east,262.0,5.2,19.0,0.3,4.8,-0.7,0.11,8.74
+U14,ok,shifted,26.0,west,1211.0,18.9,38.0,0.4,6.0,6.3,3.51,-16.15
+U14,ok,shifted,90.0,east,1211.0,18.9,38.0,0.4,-0.9,-5.07,-11.91,10.48
+U14,ok,shifted,162.0,east,1211.0,18.9,38.0,0.4,0.0,-31.7,13.41,-16.15
+U14,ok,no_shift,26.0,west,1211.0,18.9,38.0,0.4,6.0,5.5,4.52,-16.95
+U14,ok,no_shift,90.0,east,1211.0,18.9,38.0,0.4,-0.9,-5.87,-10.9,9.68
+U14,ok,no_shift,162.0,east,1211.0,18.9,38.0,0.4,0.0,-32.5,14.42,-16.95
+U15,outside lidar tile or no patch,,,,,,,,,,,
+U16,outside lidar tile or no patch,,,,,,,,,,,
+U17,outside lidar tile or no patch,,,,,,,,,,,
+U18,outside lidar tile or no patch,,,,,,,,,,,
