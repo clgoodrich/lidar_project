@@ -6,6 +6,12 @@ Append-only record of every processing decision, parameter choice, and run
 result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
+## 2026-11-30 — Documentation: master index added
+
+- New `docs/README.md`: one index for the whole project (readout, living records, experiments by topic, foundations, run guides, plans, audience products, NISAR subproject, old records, data layout). No files moved.
+- Also not logged earlier: AGU poster second review round (softer precision wording for both areas, comma-separated byline) and body text reduced to 26 pt with larger Figure 5.
+
+---
 ## 2026-11-30 — NISAR: old findings/methods archived; new ones written
 
 - Archived (tools/apply_moves.py, phase `nisar_docs_archive_20261130`): `nisar/docs/NISAR_FINDINGS.md` → `nisar/archive/prediction/NISAR_FINDINGS_prediction_20261027.md`; `nisar/docs/NISAR_METHODS.md` → `nisar/archive/prediction/NISAR_METHODS_prediction_20261026.md`; `nisar/writeup/nisar_project_status_brief.md` → `nisar/archive/prediction/nisar_status_brief_prediction.md`. Why: October prediction-era records using beta dates and NASA placement.

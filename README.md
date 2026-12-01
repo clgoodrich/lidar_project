@@ -1,6 +1,6 @@
 # lidar_project
 
-**Last updated: 2026-11-29.** This README describes the repository as it stands today. For the single most complete account (data, metadata, code, results, corrections, limits) read [`docs/project_readout_full_20261129.md`](docs/project_readout_full_20261129.md). For a fast, dense brief written for another model read [`docs/lidar_methodology_brief.md`](docs/lidar_methodology_brief.md).
+**Last updated: 2026-11-30.** Documentation index for the whole project: [`docs/README.md`](docs/README.md). This README describes the repository as it stands today. For the single most complete account (data, metadata, code, results, corrections, limits) read [`docs/project_readout_full_20261129.md`](docs/project_readout_full_20261129.md). For a fast, dense brief written for another model read [`docs/lidar_methodology_brief.md`](docs/lidar_methodology_brief.md).
 
 Terrain-only feature detection from airborne lidar, with a radar side study, under one toolchain (Python, PDAL, GDAL, WhiteboxTools, PyTorch).
 
