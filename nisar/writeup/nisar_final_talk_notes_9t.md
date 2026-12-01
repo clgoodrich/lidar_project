@@ -22,7 +22,21 @@ Background for each slide of the 1 December 2026 talk (nisar_final_talk_slides_9
 
 **Expected signal for pits and pads: a few tenths of a dB.** Every radar image is covered in speckle, a random grain from the many small reflectors in each pixel. Even after averaging 8 to 12 dates, ground brightness on the block spreads by about 2.3 dB around its local median. A pit or pad was expected to differ from its surroundings by only a few tenths of a dB, about ten times smaller than that spread. So no single site can show it, and hundreds have to be pooled.
 
-**0.14 dB and 0.07 dB.** The smallest shift our test can detect. Measured against its surroundings, the per-site difference spreads by about 0.9 dB for pits and 0.5 dB for pads. A test with 80% power at the usual 5% level needs a shift of about 2.8 standard errors, and using the median instead of the mean costs a factor of about 1.25. With 506 pits that gives about 0.14 dB; with about 645 pads that have a full ring of ground around them, about 0.07 dB.
+**0.14 dB and 0.07 dB: the smallest shift we can reliably detect.** It is the smallest shift our test would catch most of the time, given how much single sites scatter and how many we pool. It comes from four pieces.
+
+First, how much one site scatters. For each pit we measured pit minus ring, minus the same at its control spots. Across pits that number has a standard deviation of about 0.9 dB. For pads it is about 0.5 dB, because pads are bigger and average out more speckle. A single site is hopeless: a 0.2 dB effect is buried in 0.9 dB of scatter.
+
+Second, pooling shrinks the uncertainty. The uncertainty of an average, its standard error, is the scatter divided by the square root of the number of sites. For pits that is 0.9 divided by the square root of 506, or 0.040 dB. For pads it is 0.5 divided by the square root of 645, or 0.020 dB.
+
+Third, how many standard errors a shift must be. To keep false alarms at 5% (two-sided), a shift must sit 1.96 standard errors from zero to count as significant. To catch a real shift 80% of the time (80% power), it needs another 0.84 standard errors. Together that is 2.8 standard errors.
+
+Fourth, the median. We use the median rather than the mean because a few odd sites cannot throw it off. The price is that a median is noisier: for bell-shaped data its standard error is about 1.25 times larger (the square root of π/2).
+
+Putting it together, pits give 0.040 × 2.8 × 1.25, about 0.14 dB, and pads give 0.020 × 2.8 × 1.25, about 0.07 dB. If pits really were 0.14 dB brighter, we would have about an 80% chance of finding it significant. A smaller real effect could still show, but less reliably, and one much smaller would mostly be missed.
+
+How the results compare: pits came out at +0.21 dB and pads at −0.13 dB, both above their thresholds, so the test had enough sites to see them. The 89 hollows have far fewer sites, so their threshold is much larger. That is why their +0.09 dB, with a range of −0.29 to +0.41, cannot tell "like pits" from "nothing".
+
+One caveat: this is a design-stage estimate. The final tests used the shuffle test with 40 control spots per site, so the real power differs a little, but it is the same size.
 
 **Steel: 6.5 to 7.2 dB.** A metal object should give a strong echo that stays steady. The bar is three robust standard deviations above the median brightness within 250 m. One robust standard deviation on the block is 2.2 to 2.4 dB depending on the track, so three is 6.5 to 7.2 dB. Three standard deviations is the usual outlier rule; only about 0.13% of pixels pass it by chance. A robust standard deviation is 1.4826 times the median absolute deviation; it equals the ordinary standard deviation for a bell curve but is not inflated by a few very bright targets.
 
