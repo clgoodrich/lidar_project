@@ -1,6 +1,6 @@
 # The NISAR work in plain language
 
-Written 2026-11-15. Rewritten 2026-11-23 and again 2026-11-29, when the second round of tests (27 Nov) and the beta-date tests (29 Nov) were folded in. Earlier versions are in git history.
+Written 2026-11-15. Rewritten 2026-11-23 and again 2026-11-29, when the second round of tests (27 Nov) and the beta-date tests (29 Nov) were folded in. Updated 2026-11-30: DEP-point steel rates now taken from `nisar_steel_summary_9t_slc.json` (the 26 Nov rerun), matching the talk and the findings document. Earlier versions are in git history.
 
 Three rules are in force.
 - Only NISAR dates from 2026-06-01 onward are used for any result. Section 5 explains why, and what we found when we tested the earlier dates.
@@ -231,9 +231,9 @@ By track, after flattening: track 26 6.4% vs 4.6% (p = 0.067), track 90 6.2% vs 
 
 | Well group | Wells | Hit, any track | Control spots | p |
 |---|---|---|---|---|
-| Active | 617 | 1.3% | 1.8% | 0.49 |
-| Plugged | 271 | 0.4% | 0.9% | 0.71 |
-| Abandoned | 174 | 1.1% | 1.2% | 1.00 |
+| Active | 618 | 1.5% | 1.6% | 0.86 |
+| Plugged | 271 | 0.4% | 1.4% | 0.23 |
+| Abandoned | 173 | 1.7% | 0.7% | 0.18 |
 
 **This test is uninformative, not negative.** Wells sit at chance, but only 25% of DEP points fall inside a drawn pad and the median point is 36 m from the pad edge, far outside the 6 m radius. The circle around a DEP point mostly lands on forest beside the well, so this test cannot show whether wellhead steel is there. The tests on drawn pads are the ones that count.
 *Limit.* The steadiness cutoff was designed for about 30 dates. The block has 8 to 12 per track.

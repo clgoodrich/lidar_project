@@ -6,6 +6,13 @@ Append-only record of every processing decision, parameter choice, and run
 result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
+## 2026-11-30 — NISAR talk: 10-slide PowerPoint, notes, process doc DEP rates
+
+- Talk deck rebuilt as 10 slides to the course cap: `nisar/writeup/nisar_final_talk_slides_9t.pptx` (rendered slide images + speaker notes). Placement schematic now shows the bare-earth surface (`nisar/code/s7_analysis/_nisar_process_figures.py`, `nisar/docs/figures/nisar_position_cross_section.png`).
+- `nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md` and `NISAR_FINDINGS.md`: DEP-point steel rates now from `nisar_steel_summary_9t_slc.json` (active 1.5 vs 1.6%, plugged 0.4 vs 1.4%, abandoned 1.7 vs 0.7%). Why: match the cited result file and the talk.
+- New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
+
+---
 ## 2026-11-30 — Documentation: master index added
 
 - New `docs/README.md`: one index for the whole project (readout, living records, experiments by topic, foundations, run guides, plans, audience products, NISAR subproject, old records, data layout). No files moved.
