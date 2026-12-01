@@ -216,7 +216,7 @@ def main() -> int:
 
     # ---- panel 3: the same shapes, dimensioned ---------------------------
     ax = axes[1]
-    ax.set_title("The same pit, measured\n9t medians in brackets", loc="left",
+    ax.set_title("The same pit, measured\ntraining-block medians in brackets", loc="left",
                  fontsize=14, fontweight="bold", color=INK, pad=8)
     draw_poly(ax, rim_g, OUTLINE, 3.0, fill=0.10)
     draw_poly(ax, floor_g, FLOOR, 3.0, fill=0.22)

@@ -1,4 +1,4 @@
-"""Cut v21 (45 slides) to a 10-minute talk: title + 11 content slides + references.
+"""Cut v21 (45 slides) to a 10-minute talk: title + 14 content slides + references.
 Run: python docs/presentation/v21_remotesensing/_cut_10min.py
 Output: docs/presentation/v21_remotesensing/RemoteSensing_option2_v21_10min.pptx"""
 from pathlib import Path
@@ -7,7 +7,7 @@ from pptx.util import Emu, Pt
 from pptx.dml.color import RGBColor
 from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
 D = Path(__file__).resolve().parent
-KEEP = [1, 3, 9, 10, 20, 30, 33, 34, 35, 37, 38, 39, 43]   # v21 slide numbers
+KEEP = [1, 3, 7, 9, 10, 20, 26, 28, 30, 33, 34, 35, 37, 38, 39, 43]   # v21 slide numbers
 p = Presentation(D / "RemoteSensing_option2_v21.pptx")
 lst = p.slides._sldIdLst
 ids = list(lst)
@@ -15,6 +15,39 @@ for i, sid in enumerate(ids, 1):
     if i not in KEEP:
         p.part.drop_rel(sid.rId)
         lst.remove(sid)
+
+# spatial block split (v21 slide 28): training-block wording and a short script
+def find(prefix):
+    return [x for x in p.slides if any(sh.has_text_frame and sh.text_frame.text.startswith(prefix) for sh in x.shapes)][0]
+s28 = find("Preprocessing")
+for sh in s28.shapes:
+    if sh.has_text_frame:
+        for para in sh.text_frame.paragraphs:
+            for r in para.runs:
+                r.text = r.text.replace("The tile is cut into a 12x12 grid.", "The training block is cut into a 12x12 grid of 375 m squares.")
+s28.notes_slide.notes_text_frame.text = "\n\n".join([
+    "Why the scores are honest.",
+    "The training block is cut into a regular 12 by 12 grid of 375 m squares. Whole squares go to training or testing, never individual pits.",
+    "Splitting pit by pit would put a training pit 30 m from a test pit, on the same hillside in the same light. "
+    "The model would be recognizing the hillside, not the pit, and the score would look excellent and mean nothing.",
+    "We train five models. Each holds one group of squares back and is scored only on those, so every pit is scored once, by a model that never saw it.",
+    "If asked: the grid is regular so nobody chose the boundaries, and the draw is random from a fixed seed. It is one draw, "
+    "but what protects the result is that the pieces are blocks of ground, not pits."])
+
+# network slide (v21 slide 30): short script for the 10-minute talk
+s30 = find("Model building")
+s30.notes_slide.notes_text_frame.text = "\n\n".join([
+    "The network: a U-Net.",
+    "Seven terrain layers go in. For every half-meter cell it returns one probability per class. It is U-shaped because it zooms out to see a hollow on a hillside, then zooms back in to place the edge.",
+    "Pits cover about 0.2% of the ground, so a model that says not a pit everywhere is 99.8% correct. A focal loss fixes that: it counts background a twentieth as much as pit floor or rim, and it shrinks the penalty on easy pixels so training concentrates on the hard ones near pit edges.",
+    "We train on 128 m cut-outs centered near annotated pits, shifted by up to 30 m so the model learns what a pit looks like rather than that the answer is in the middle. Cut-outs never reach into the held-out blocks."])
+
+# pit morphology slide (v21 slide 26): figure regenerated with "training-block medians" in place of the internal tile name
+s26 = find("Measured pit morphology")
+for sh in s26.shapes:
+    if sh.shape_type == 13 and abs(sh.width / sh.height - 1560 / 840) < 0.08:
+        part = s26.part.related_part(sh._element.blipFill.blip.rEmbed)
+        part._blob = (D.parents[1] / "presentation" / "figures_30to45min" / "v6" / "median_pit_plan_view_9t_05.png").read_bytes()
 
 # 'What the numbers say' (v21 slide 37) as a table
 ROWS = [("", "Recall", "Recall at IoU 0.5", "Precision", "Flagged"),
