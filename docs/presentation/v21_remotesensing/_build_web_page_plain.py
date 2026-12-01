@@ -219,15 +219,15 @@ header{padding-top:4rem;padding-bottom:2rem} h1{font-size:2rem;line-height:1.25;
 .by{margin:0;color:#444} nav{margin:2rem 0 0} nav ol{columns:2;margin:.5rem 0 0;padding-left:1.4rem;font-size:.95rem} nav a{color:#111}
 section{min-height:100vh;padding:4rem 0;border-top:1px solid #ccc} h2{font-size:1.5rem;font-weight:normal;margin:0 0 1rem;padding-bottom:.3rem;border-bottom:1px solid #111}
 h3{font-size:1.05rem;font-weight:normal;font-style:italic;margin:1.4rem 0 .3rem}
-p,li{margin:.6rem 0} figure{position:relative;left:50%;transform:translateX(-50%);width:min(96vw,1500px);margin:1.5rem 0;text-align:center} figure img{max-width:100%;max-height:88vh;height:auto}
+p,li{margin:.6rem 0} figure{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,1000px);margin:1.5rem 0;text-align:center} figure img{max-width:100%;max-height:59vh;height:auto}
 figcaption{max-width:46rem;margin-left:auto;margin-right:auto}
-figure.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:center} figure.pair img{max-height:82vh;width:100%;object-fit:contain}
+figure.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:center} figure.pair img{max-height:55vh;width:100%;object-fit:contain}
 figcaption,.cap{font-size:.9rem;color:#333;text-align:left;margin-top:.5rem}
 table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.95rem} th{font-weight:normal;font-style:italic;border-top:1px solid #111;border-bottom:1px solid #111;padding:.4rem .6rem}
 td{padding:.35rem .6rem;text-align:center} td:first-child,th:first-child{text-align:left} tr.band td{font-style:italic;text-align:left;padding-top:.8rem} table tr:last-child td{border-bottom:1px solid #111}
-.cmp{position:relative;left:50%;transform:translateX(-50%);width:min(96vw,118vh,1400px);margin:1.2rem 0 0;aspect-ratio:1192/883;overflow:hidden}
+.cmp{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,79vh,940px);margin:1.2rem 0 0;aspect-ratio:1192/883;overflow:hidden}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none} .cmp .over{clip-path:inset(0 0 0 0)}
-.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} #cmprange{width:min(96vw,118vh,1400px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
+.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} #cmprange{width:min(64vw,79vh,940px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
 #refs p{font-size:.85rem;margin:.4rem 0;padding-left:1.5rem;text-indent:-1.5rem} footer{padding-bottom:3rem;color:#444;font-size:.85rem}
 """
 JS = """
