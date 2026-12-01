@@ -30,7 +30,8 @@ Updated 2026-11-30. Training block (nine tiles, 17TPF619593 to 17TPF622596), Jun
 1. `nisar/writeup/nisar_secondary_writeup_9t.md` (.docx, .pdf). The 3-page write-up.
 2. `nisar/docs/nisar_technical_writeup_9t.md` and `nisar/docs/nisar_pipeline_spec_9t.md`. Technical detail and every number.
 3. `docs/iterations/nisar_branch2_secondary_9t.md`. The 26–29 Nov tests, including beta.
-- Older, prediction-era (October): `nisar/docs/NISAR_FINDINGS.md`, `nisar/docs/NISAR_METHODS.md`, `nisar/writeup/nisar_project_status_brief.md`. Kept for the record; superseded.
+- Current methods and findings, in full detail: `nisar/docs/NISAR_METHODS.md`, `nisar/docs/NISAR_FINDINGS.md` (rewritten 2026-11-30).
+- Older, prediction-era (October), archived: `nisar/archive/prediction/NISAR_FINDINGS_prediction_20261027.md`, `NISAR_METHODS_prediction_20261026.md`, `nisar_status_brief_prediction.md`.
 4. `nisar/reviews/nisar_adversarial_20261109/REPORT.md`. An independent adversarial review, and what was fixed.
 
 ## What is in the folder
