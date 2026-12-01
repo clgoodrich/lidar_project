@@ -142,6 +142,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-11-30 - Poster: co-author review edits applied
+
+Co-author Craig Glennie added to the byline. Added an Abstract under the headline; reworded Data, Methods, Validation, Conclusions and Results per the review; "every well leaves a pit, pad and road" became "terrain features associated with historic well sites"; U-Net++ sentence softened; Table 2 columns now read "Recall at IoU >= 0.3 / 0.5" and the note separates table precision from average precision; test-tile selection (most hand-drawn pads) stated as a representativeness caveat. Hero figure shrunk (HERO_H 8.0 to 6.9) and Figures 4-6 trimmed to fit. Rendered through PowerPoint: all columns clear the footer rule. Builder: agu_poster/_make_agu_poster.py.
+
 ## 2026-11-29 (later) - Poster and talk renamed: training block and Tile 616591
 
 "Area A" and "Tile B" were relative names. They now read **Training block** (repo `9t`; nine 1.5 km tiles, 17TPF619593 to 17TPF622596, x 619,500-624,000, y 4,593,000-4,597,500) and **Tile 616591** (17TPF616591, one tile inside the 613590 block, x 616,500-618,000, y 4,591,500-4,593,000, 1.5 km west of the block). Changed in the poster builder, three figure scripts, the three v21 deck scripts, README and the full readout; poster, v21 deck and figures re-rendered. Both 9t and 613590 are nine-tile blocks. Older iteration docs and log entries keep the old names (append-only). Poster heading "Testing Area" is now "Testing Tile". Results text trimmed to fit.
