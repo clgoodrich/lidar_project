@@ -20,7 +20,7 @@ Points to make:
 - Motion: over 12 mm in 12 days, twice the 6 mm phase noise of one date pair.
 - The figure is our SAR product: HV backscatter from track 162, 8 summer dates, which we placed on the lidar ground and averaged. The valleys match the lidar. Terrain lighting dominates, and speckle hides anything under tens of metres.
 
-Numbers: 650 pads and 506 pits drawn by hand; 1,068 DEP wells. Our U-Nets find 90% of pits and 77% of pads at 10 false alarms per km². Only 25% of DEP points fall inside a drawn pad.
+Numbers: 650 pads and 506 pits drawn by hand; 1,068 state (DEP) well records. Our U-Nets find 90% of the drawn pits and 77% of the drawn pads while allowing 10 false alarms per km². Only 25% of the 1,068 state well points fall inside a drawn pad.
 
 Possible questions:
 - Why not use the DEP points? They sit a median 36 m from the drawn pad, and even active wells are a median 29 m off.
@@ -31,10 +31,11 @@ Possible questions:
 Points to make:
 - These are all three NISAR tracks over the block. We did not choose among them.
 - We use both look directions because a slope that is bright from one side is dark from the other. A pit edge or pad cut hidden from one direction can show from the other.
-- We use GSLC images for analysis and RSLC images to redo the placement on the lidar.
+- We use NASA's map-ready images (GSLC) for analysis, and the raw images before NASA placed them on a map (RSLC), so we could redo the placement on the lidar ourselves.
 - Only dates from 1 June 2026 are used, and the rule is enforced in code.
-- NASA changed processor version on 23 October. The step is the same over forest and open ground, so it cancels against the ring.
-- The beta dates are left out. Their brightness is off by 1 to 3 dB, and the error changes from date to date, even after we place them on the lidar.
+- NASA updated its processing software on 23 October (not on the slide, say it). It made images 0.27 to 0.38 dB darker, the same over forest and open ground, so it cancels when we subtract the ring of ground around each feature.
+- NASA's early test (beta) images, October 2025 to January 2026, are left out. Their brightness is off by 1 to 3 dB compared with the same date a year later, and the error changes from date to date, even after we place them on the lidar.
+- HH and HV: HH is sent and received level and favours ground and objects; HV is sent level, received upright, and favours canopy. NISAR has no VV channel over North America (not on the slide, say it).
 - Check data: lidar, DEP wells, NOAA rain gauges and NAIP photos.
 
 Why two ascending tracks:
@@ -43,7 +44,7 @@ Why two ascending tracks:
 - Each track adds a date every 12 days, and dates are our main limit.
 - The two tracks also check each other. In the slope test they agreed at r = 0.33, and the motion had the same sign on every slope direction. Creep would flip sign, so that ruled it out.
 
-Numbers: track 26 descending, 41°, 8 dates; track 90 ascending, 39°, 12 dates; track 162 ascending, 47°, 12 dates. 32 dates from 20 June to 16 November, with 2 or 3 fall dates per track. Processor step −0.27 to −0.38 dB. Beta to 2026 step HH +0.9 dB (SD 0.6), HV +2.1 dB (SD 1.2).
+Numbers: track 26 travels south (descending), views at 41° from vertical, 8 dates; track 90 travels north (ascending), 39°, 12 dates; track 162 north, 47°, 12 dates. 32 dates from 20 June to 16 November, with only 2 or 3 fall dates per track. Software update made images 0.27 to 0.38 dB darker. 2026 images read brighter than the same date's test image a year earlier by 0.9 dB in HH and 2.1 dB in HV on average, and that gap varies by 0.6 and 1.2 dB (standard deviation) from pair to pair.
 
 Possible questions:
 - Why no spring 2026? It has not been released. ASF is holding February to May for reprocessing in 2027.
@@ -56,11 +57,11 @@ Points to make:
 - NASA's images sat 8 to 12 m off the lidar, always away from the satellite and more under taller trees.
 - That is what an elevation model partway up the canopy does to a side-looking radar.
 - A pit is a few 5 m pixels wide, so at that error we would be measuring the rim or the forest.
-- We wrote our own geocoder. With NASA's heights it reproduces NASA's image to 0.02 pixel. Then we gave it the lidar ground.
-- A review caught a 1.3 m datum shift, which is now removed.
+- We wrote our own placement code. Given NASA's own heights it reproduces NASA's image to within 0.02 of a pixel, so we trusted it. Then we gave it the lidar ground.
+- A review caught a 1.3 m offset between the lidar's and the radar's map coordinate systems, which is now removed.
 - On canopy: trees add little brightness, and leaf change does not follow canopy. L-band reaches the ground, but trunks dilute small contrasts.
 
-Numbers: 46 of 48 blocks within 2.5 m, half a pixel, with a median of 1.0 to 1.4 m. The 2 to 4 m range offsets match the dry-air delay to 0.7 m RMS. Canopy AUC 0.50 to 0.56; summer-to-fall HV change AUC 0.48 to 0.52.
+Numbers: each track was split into 16 blocks, 48 in all; 46 of the 48 agree with a radar image predicted from the lidar to within 2.5 m, half a pixel, and the typical offset is 1.0 to 1.4 m. Each track still needed a 2 to 4 m shift, which matches the delay dry air adds to the signal to within 0.7 m. Canopy: the chance that a forest pixel is brighter than an open one is 0.50 to 0.56, where 0.5 means no difference; for the summer-to-fall change in HV it is 0.48 to 0.52, so leaf drop barely matters.
 
 Possible questions:
 - Is the placement independently checked? No. The check uses the same lidar simulation, and there is no surveyed point on the block. A corner reflector is a next step.
@@ -75,7 +76,7 @@ Points to make:
 - Steps 5 and 6 changed the steel result: control spots matched on slope, and dividing out terrain lighting.
 - Step 9 keeps each feature paired with its own controls. For season effects the date is the sample, not the site.
 
-Numbers: about 40 MB per polarisation per date, read from 22.6 GB files, under 2 GB in all. Control spots 150 to 600 m away, canopy within 0.15, slope within 5°. Steadiness under 0.25 (Ferretti 2001); brightness 3 robust SD above the 250 m median. 16% of the block dropped as shadow or layover.
+Numbers: about 40 MB per channel per date, read from 22.6 GB files, under 2 GB of data in all. Control spots are 150 to 600 m away, with tree cover within 0.15 (on a 0 to 1 scale) and slope within 5° of the feature. A pixel counts as steady when the spread of its brightness over dates, divided by its mean, is under 0.25 (Ferretti 2001); pure speckle sits near 0.52. It must also be 3 robust standard deviations (6.5 to 7.2 dB) brighter than the median within 250 m. 16% of the block's pixels are hidden from the radar and dropped.
 
 Possible questions:
 - Why a swap test? The first steel test pooled the tracks into a Fisher test whose counts were not independent. The swap test keeps each feature paired with its controls.
@@ -89,11 +90,11 @@ Points to make:
 - Then we subtract the same measure at matched control spots, 40 per site for brightness.
 - Each test has a physical reason and a check: pits against natural hollows, pads against rain, steel after removing terrain lighting, and motion against the sign flip that creep must show.
 
-Numbers: rings of 20 to 60 m for pads and 10 to 30 m for pits. 89 hollows, 23 pool pits, 28 pit interferogram pairs.
+Numbers: the ring is 20 to 60 m out for pads and 10 to 30 m for pits. 89 natural hollows with no well; 23 pits with flat, water-like floors; 28 date pairs for pit motion.
 
 Possible questions:
 - Why 40 controls? With five, a result can shift with the draw. The pit and pad results held at 40.
-- What counts as a coherence event? A drop that only 1% of control-spot pairs reach.
+- What counts as a coherence event? A date pair where a pad's coherence dropped further than 99 of every 100 control-spot pairs did.
 
 ## Slide 7. Results (1:00)
 
@@ -104,13 +105,13 @@ Points to make:
 - Two brightness signals hold. Pads are darker in fall. Date by date, rain brightens them, and on dry dates fall pads are still darker than summer, so it is about half wet ground and half leaf-off season. Pits are brighter in summer HV, but natural hollows sit between zero and the pit value, so the link to wells is not settled.
 - There are too few pool pits to tell. The motion results are moisture and atmosphere, not creep.
 
-Numbers:
-- DEP active wells 1.5% against 1.6% of controls.
-- Pads 19.3% against 16.6% (p 0.12); slope-matched 19.6% against 14.1% (p 0.0009); flattened 12.6% against 10.1% (p 0.065).
-- Coherence 220 against 182 events (p 0.007); slope-matched 205 against 182 (p 0.056).
-- Pads in fall HH −0.13 dB (−0.17 to −0.06). Dry 29 September to 4 November −0.29 dB on all 10 dates; rainy 7 November +0.41 dB. Rain Spearman +0.63. Dry fall against dry summer p 0.0004.
-- Pits in summer HV +0.21 dB (+0.13 to +0.28). Hollows +0.09 dB (−0.29 to +0.41).
-- Pit motion −0.24 mm against 5.6 mm noise. Slopes r 0.33, same sign on every aspect.
+Numbers (p is the chance of a difference this large if the features were no different from their control spots):
+- Steel at state well points: 1.5% of 618 active wells against 1.6% of their control spots had a steady bright pixel within 6 m. Plugged wells 0.4% against 1.4%; abandoned 1.7% against 0.7%.
+- Steel at drawn pads, share with a steady bright pixel: first run 19.3% of pads against 16.6% of control spots (p 0.12); control spots matched on slope, 19.6% of 469 pads against 14.1% (p 0.0009); slope lighting removed, 12.6% against 10.1% (p 0.065).
+- Coherence: date pairs where a pad dropped further than 99% of control-spot pairs. First run 220 at pads against 182 expected (p 0.007); slope-matched 205 against 182 (p 0.056).
+- Pad brightness, pad minus its ring beyond the same at control spots: −0.13 dB in fall HH (pads darker; likely range −0.17 to −0.06). On the 10 dry dates from 29 September to 4 November, −0.29 dB on every one; on rainy 7 November, +0.41 dB. Rank correlation between overnight rain and pad brightness across 32 dates: +0.63. Dry fall against dry summer pads: p 0.0004.
+- Pit brightness, same measure: +0.21 dB in summer HV (pits brighter; likely range +0.13 to +0.28). 89 natural hollows with no well: +0.09 dB (−0.29 to +0.41).
+- Pit motion against its ring: −0.24 mm, against 5.6 mm of noise in one date pair. On steep slopes tracks 90 and 162 agree only loosely (correlation 0.33), and slopes facing east, west and north-south all moved −6 to −8 mm.
 
 Possible questions:
 - Why did slope matching make steel look stronger? Matched controls sit on hillsides too, but a pad's own cut bank is steeper and faces the radar.
@@ -125,10 +126,10 @@ Points to make:
 - The rule: a signal is rejected if it follows slope, rain, processor version, DEP error or a single track rather than the feature.
 - Slope matching weakened coherence but raised raw steel. Flattening is what cut the steel lead.
 - Tracks 90 and 162 both look west, yet only 162 reverses. It is the most oblique at 47°, which points to geometry, not steel.
-- Neither steel filter, HH/HV or sub-look, found anything at pads.
-- Small steel hides because a forest pixel holds about +6 dBsm of clutter. Passing the rule needs +13 to +16 dBsm, a tank or building. HH couples weakly to a vertical pipe, and there is no VV.
+- Neither steel filter found anything at pads. One keeps pixels with a high HH-to-HV ratio, because metal returns mostly the channel it was sent; the other splits each image into two halves of the radar aperture, because steel looks alike in both and forest does not.
+- Small steel hides because a 5 m forest pixel already echoes as strongly as a 4 m² metal plate (+6 dBsm). To stand out by 7 dB, about five times stronger, a target needs +13 to +16 dBsm: a tank or building, not a well pipe. NISAR's channels also see upright pipes poorly, and there is no VV.
 
-Numbers: by track after flattening, track 26 6.4% against 4.6%, track 90 6.2% against 3.5% (p 0.007), track 162 1.9% against 3.7% (p 0.99). HH/HV 11.7% against 9.6% (p 0.096). Sub-look AUC 0.505; composite AUC 0.48.
+Numbers: share of pads against control spots with a steady bright pixel after removing slope lighting, by track: track 26 6.4% against 4.6%, track 90 6.2% against 3.5% (p 0.007), track 162 1.9% against 3.7% (p 0.99). With the HH-to-HV filter: 11.7% of pads against 9.6% of control spots (p 0.096). Split-image score: the chance a pad scores higher than one of its control spots is 0.505, where 0.5 means no difference.
 
 Possible questions:
 - What is sub-look? Two images made from halves of the radar aperture. A hard target looks alike in both; forest gives different speckle in each.
@@ -142,7 +143,7 @@ Points to make:
 - Too few dates: we have 8 to 12 per track where the steadiness rule was built for 20 to 30. We state the limit and keep collecting.
 - We also hit three more: rain, DEP position and placement. Each has its own check.
 
-Numbers: track 162 is coherent over only 39% of the block. The steel lead fell from 5.5 to 2.5 points.
+Numbers: track 162 stays coherent over only 39% of the block's area. The pads' lead over control spots in steady bright pixels fell from 5.5 to 2.5 percentage points.
 
 Possible question:
 - What would you do differently? Match controls on slope from the start, and score steel on drawn pads rather than DEP points.
@@ -165,14 +166,14 @@ Why L-band and not C- or X-band?
 - The trade-off: NISAR collects only HH and HV over North America, with no VV, so vertical pipes couple weakly. A 5 m pixel still mixes about +6 dBsm of trunk and branch clutter with any small target.
 
 How big is the signal compared with the noise, and over what time?
-- Speckle in one pixel is several dB, and phase noise in one pair is about 5.6 mm.
-- Our pit and pad contrasts are 0.13 to 0.21 dB, or −0.29 dB on dry fall dates. They are invisible at one site and only show when we pool 500 to 650 sites over 8 to 12 passes from June to November 2026.
+- Ground brightness spreads by about 2.3 dB around its local median even after averaging 8 to 12 dates, and phase noise in one date pair is about 5.6 mm.
+- Our pit and pad contrasts (feature minus ring, beyond control spots) are 0.13 to 0.21 dB, or −0.29 dB for pads on dry fall dates. They are invisible at one site and only show when we pool 500 to 650 sites over 8 to 12 passes from June to November 2026.
 - For steel, passing 3 robust SD (6.5 to 7.2 dB) needs a target of about +13 to +16 dBsm, a building or tank battery rather than a bare casing.
 - The steadiness screen needs 20 to 30 dates, which is about 8 to 12 months at a 12-day revisit.
 
 Which step is most likely to fail at this site, and how would you notice?
-- Placement. NASA's elevation model sits partway up the canopy and shifts pixels 8 to 12 m away from the radar. We noticed it from block cross-correlation against a lidar brightness simulation, which failed our 2.5 m rule. We fixed it by re-placing the RSLC images on the lidar bare earth, and 46 of 48 blocks now pass.
-- Terrain lighting posing as steel, or rain posing as season. We noticed because pad hits clustered on cut banks facing the radar and track 162 reversed. Terrain flattening cut the lead from 5.5 to 2.5 points (p 0.065).
+- Placement. NASA's height map sits partway up the canopy and shifts pixels 8 to 12 m away from the radar. We noticed it by comparing each image with a radar image predicted from the lidar, block by block, which failed our 2.5 m rule. We fixed it by placing the raw images on the lidar ground ourselves, and 46 of 48 blocks now pass.
+- Terrain lighting posing as steel, or rain posing as season. We noticed because pad hits clustered on cut banks facing the radar and track 162 reversed. Removing slope lighting cut the pads' lead from 5.5 to 2.5 percentage points (12.6% of pads against 10.1% of control spots, p 0.065).
 
 What result would show the design does not work?
 - A contrast that disappears once controls are matched on slope or the terrain is flattened.
@@ -181,7 +182,7 @@ What result would show the design does not work?
 - A contrast that matches well-free hollows. Hollows read +0.09 dB against +0.21 dB for pits, so this one is still open.
 
 What would a second track, a second sensor or ground data add?
-- More tracks: we already use all three. Opposite look directions show slopes hidden from the other pass. Comparing track 90 (39°) with track 162 (47°) exposed an incidence-angle effect; track 162 is coherent over only 39% of the block and reversed at pads.
+- More tracks: we already use all three. Opposite look directions show slopes hidden from the other pass. Comparing track 90 (39°) with track 162 (47°) exposed an incidence-angle effect; track 162 stays coherent over only 39% of the block's area and reversed at pads (1.9% of pads against 3.7% of control spots).
 - Ground or aerial truth is the most valuable now: leaf-off imagery or field checks to tag pads that actually hold hardware, since DEP points are a median 36 m from their pads and their status may be stale. A surveyed corner reflector would give an independent placement check.
 - A second sensor: Sentinel-1 (C-band, VV and VH) covers the unreleased February to May 2026 gap and gives VV, which suits vertical casings in the open, though it penetrates canopy much less.
 
