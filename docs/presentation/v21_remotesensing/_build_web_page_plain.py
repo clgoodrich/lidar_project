@@ -1,6 +1,6 @@
 """Build the plain-style scrolling web page of the 10-minute talk from the deck.
 Input : docs/presentation/v21_remotesensing/RemoteSensing_option2_v21_10min.pptx
-Output: C:/Users/colto/Documents/GitHub/remote_sensing_class/plain.html (shares assets/ with index.html)
+Output: C:/Users/colto/Documents/GitHub/remote_sensing_class/index.html (plain style)
 Run   : python docs/presentation/v21_remotesensing/_build_web_page.py
 """
 import html, io, re
@@ -275,5 +275,5 @@ page = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta 
         f"<main>{body_html}<section id=\"refs\"><h2>References</h2>{refs}</section></main>"
         "<footer>Features shown are candidates, not confirmed wells.</footer>"
         f"<script>{JS}</script></body></html>")
-(OUT / "plain.html").write_text(page, encoding="utf-8")
-print("wrote", OUT / "plain.html", len(parts), "sections")
+(OUT / "index.html").write_text(page, encoding="utf-8")
+print("wrote", OUT / "index.html", len(parts), "sections")
