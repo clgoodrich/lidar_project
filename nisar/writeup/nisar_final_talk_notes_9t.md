@@ -62,7 +62,7 @@ One caveat: this is a design-stage estimate. The final tests used the shuffle te
 
 **HH and HV.** The two channels NISAR records over North America. HH is sent and received with the wave level to the ground; it favours ground and objects. HV is sent level and received upright; it favours tree canopy, which scrambles the wave's orientation. There is no VV channel here, which matters for upright pipes (slide 8).
 
-**Map-ready and raw images.** NASA provides images already placed on a map (geocoded single-look complex, GSLC, 5 m pixels) and raw images in the radar's own geometry (RSLC). We used the map-ready ones for analysis and the raw ones to redo the placement ourselves (slide 4).
+**Map-ready and un-mapped images.** NASA provides images already placed on a map (Level 2 geocoded single-look complex, GSLC, 5 m pixels) and un-mapped images still in the radar's own slanted geometry (Level 1 RSLC). We used the map-ready ones for analysis and the un-mapped ones to redo the placement ourselves (slide 4). Neither is truly raw: the rawest product, Level 0, is the recorded echoes before any image is formed, and we never used it.
 
 **Download size.** Each NASA file is 22.6 GB for a whole frame. We read only the chunks over the block, about 40 MB per channel per date, under 2 GB in all.
 
@@ -78,7 +78,7 @@ One caveat: this is a design-stage estimate. The final tests used the shuffle te
 
 **The 8 to 12 m offset.** NASA's map-ready images sat 8 to 12 m off the lidar on every track. The offset always pointed away from the satellite and grew under taller trees. That is what a height map that sits too high produces: NASA's height map sits partway up the canopy in forest, and because the radar looks from the side, a height error moves each pixel sideways, even on flat ground. A pit is only a few 5 m pixels across, so at that error every test would measure the rim or the forest.
 
-**Our placement code.** It takes NASA's raw image and places each pixel on the lidar ground instead of NASA's height map. We proved it first: given NASA's own heights, it reproduces NASA's image to within 0.02 of a pixel. Only then did we swap in the lidar.
+**Our placement code.** It takes NASA's un-mapped Level 1 image and places each pixel on the lidar ground instead of NASA's height map. We proved it first: given NASA's own heights, it reproduces NASA's image to within 0.02 of a pixel. Only then did we swap in the lidar.
 
 **Height conversion.** Lidar heights are measured from sea level; the satellite uses height above a mathematical ellipsoid. We converted with NOAA's Geoid12B model first. Otherwise a 33 m offset would be left for the alignment to absorb.
 
@@ -170,7 +170,7 @@ One caveat: this is a design-stage estimate. The final tests used the shuffle te
 
 **The rule.** A signal is rejected if it follows slope, rain, the software update, state well position error or a single track rather than the feature.
 
-**Slope-matched controls.** Weakened the coherence lead (p 0.007 to 0.056) but raised raw steel (19.6% vs 14.1%), because of the cut banks.
+**Slope-matched controls.** Weakened the coherence lead (p 0.007 to 0.056) but raised the uncorrected steel result (19.6% vs 14.1%), because of the cut banks.
 
 **Terrain flattening.** Cut the steel lead from 5.5 to 2.5 percentage points (slide 5, step 6).
 
@@ -180,7 +180,7 @@ One caveat: this is a design-stage estimate. The final tests used the shuffle te
 
 **Two steel filters.** The HH-to-HV ratio keeps pixels in the block's top 10% for that ratio (above 8 to 9 dB), because metal returns mostly the channel it was sent while canopy mixes them: 11.7% of pads vs 9.6% of control spots (p 0.096). The split-image (sub-look) test makes two images from the two halves of the radar's aperture and measures how well they agree; steel looks alike in both, forest does not (Touzi et al., 1999). Its score separated pads from control spots no better than chance (AUC 0.505, where 0.5 means no difference).
 
-**About 20 steel tests.** With that many, one p below 0.05 is expected by chance. Only the raw slope-matched result passes a Bonferroni correction (dividing 0.05 by the number of tests), and flattening removes it.
+**About 20 steel tests.** With that many, one p below 0.05 is expected by chance. Only the uncorrected slope-matched result passes a Bonferroni correction (dividing 0.05 by the number of tests), and flattening removes it.
 
 **NASA software changes.** The 23 October step is even over forest and open ground, so it cancels. The early test images were rejected (slide 3).
 
