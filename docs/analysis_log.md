@@ -13,6 +13,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — Talk v21 cut to a 10-minute version
+
+- `docs/presentation/v21_remotesensing/_cut_10min.py` keeps 13 of the 45 v21 slides (v21 numbers 1, 3, 9, 19, 20, 30, 33, 34, 35, 37, 38, 39, 43): title, problem, pipeline, RRIM, own labels, network, testing tile, pit and pad results, numbers, limits, next, references. Output `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21_10min.pptx` (8.3 MB). Speaker notes total about 1,300 words, roughly 9 to 10 minutes. v21 itself is unchanged.
+
+---
 ## 2026-12-01 — Talk v21: precision wording matches the poster
 
 - `docs/presentation/v21_remotesensing/_build_v21_remotesensing.py`: "precision at least 52%/54%" and "lower bound" replaced by "may be underestimated" (both areas), as on the poster. Deck rebuilt, 45 slides. The "tile with the most hand-drawn pads" explanation was already in v21.
