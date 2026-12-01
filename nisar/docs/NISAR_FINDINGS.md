@@ -146,9 +146,9 @@ AUC is the chance that a pad scores higher than one of its control spots. 0.5 me
 
 | Well group | Wells | Hit, any track | Control spots | p |
 |---|---|---|---|---|
-| Active | 617 | 1.3% | 1.8% | 0.49 |
-| Plugged | 271 | 0.4% | 0.9% | 0.71 |
-| Abandoned | 174 | 1.1% | 1.2% | 1.00 |
+| Active | 618 | 1.5% | 1.6% | 0.86 |
+| Plugged | 271 | 0.4% | 1.4% | 0.23 |
+| Abandoned | 173 | 1.7% | 0.7% | 0.18 |
 
 **Why uninformative, not negative.**
 
