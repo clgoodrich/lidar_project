@@ -13,6 +13,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — AGU poster: figures renumbered in reading order
+
+- Reviewer comment: figures read 2, 3, 4, 1, 5, 6. Renumbered in place in `agu_poster/agu_poster_filled_44in.pptx` (old 2 to 1, 3 to 2, 4 to 3, 1 to 4; 5 and 6 unchanged) so the layout edits made in PowerPoint were kept. The Acknowledgements reference now reads Figure 4. `agu_poster/_make_agu_poster.py` carries the same numbers, but it has not been re-run (it would overwrite the PowerPoint layout edits). PDF and preview re-exported.
+
+---
 ## 2026-12-01 — Plain-style version of the talk web page
 
 - `docs/presentation/v21_remotesensing/_build_web_page_plain.py` builds `C:/Users/colto/Documents/GitHub/remote_sensing_class/plain.html` (shares `assets/` with `index.html`): serif text, no cards or stat tiles, plain table, numbered figure captions, numbered contents list. Same content and order as `index.html`. Not pushed.

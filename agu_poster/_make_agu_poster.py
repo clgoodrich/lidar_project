@@ -78,15 +78,15 @@ FIG_FILES = {
 
 # Numbered captions in reading order. Scale and data source are stated for every map.
 CAPS = {
-    "hero": ("Figure 1.", "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
+    "hero": ("Figure 4.", "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
              "(b) Red relief image map from bare-earth lidar. (c) Pad probability with hand-drawn pads (yellow dashed). "
              "(d) Pit probability with hand-drawn pits (blue), shown from black 0 to white 0.5. Mean of the five fold models. Bar 100 m, north up."),
-    "intro": ("Figure 2.", "Documented orphan and abandoned wells (yellow points) in western Pennsylvania, on a "
+    "intro": ("Figure 1.", "Documented orphan and abandoned wells (yellow points) in western Pennsylvania, on a "
               "satellite base map. North is up. Source: Pennsylvania DEP records."),
-    "signs": ("Figure 3.", "Hand-drawn labels on a red relief image map (Chiba et al. 2008). From left to right: pit (blue), pad (yellow) and road (white). "
+    "signs": ("Figure 2.", "Hand-drawn labels on a red relief image map (Chiba et al. 2008). From left to right: pit (blue), pad (yellow) and road (white). "
               "A pit is a bowl with a raised rim, a pad is the flat work area and a road is the track to it. Panels are 60, 180 and 180 m wide."),
     "valid": ("Figure 5.", "Spatial cross-validation on 375 m blocks. Blue blocks are held out, grey blocks train the model, white blocks are unused."),
-    "transfer": ("Figure 4.", "Northern 750 m of Tile 616591, unseen in training. (a) Red relief image map with hand-drawn pads (yellow dashed) "
+    "transfer": ("Figure 3.", "Northern 750 m of Tile 616591, unseen in training. (a) Red relief image map with hand-drawn pads (yellow dashed) "
                  "and pits (blue). (b) Pads and pits predicted by the five fold models at the training-block cutoffs. Bar 250 m."),
     "errors": ("Figure 6.", "Three 50 m windows from held-out ground in the training block. (a) Found pit. (b) Missed pit. "
                "(c) Model pit with no hand label, which counts against precision. Blue fill is the model pit, blue outline the hand-drawn pit floor. Bars 10 m."),
@@ -396,7 +396,7 @@ def main() -> None:
         "Yokoyama, R., Shirasawa, M., & Pike, R. J. (2002). Visualizing topography by openness: A new application of image processing to digital elevation models. Photogrammetric Engineering & Remote Sensing, 68(3), 257–265.",
     ]
     ACK = ("Lidar from the USGS 3D Elevation Program, project PA_WesternPA_2019_D20. Well records from the Pennsylvania Department of Environmental Protection. "
-           "Aerial photograph in Figure 1: USDA Farm Service Agency, National Agriculture Imagery Program (NAIP), June 2022.")
+           "Aerial photograph in Figure 4: USDA Farm Service Agency, National Agriculture Imagery Program (NAIP), June 2022.")
     RW = 32.6
     for head, x, w, note in (("References", X0, RW, None), ("Acknowledgements", X0 + RW + 0.8, X1 - X0 - RW - 0.8, ACK)):
         text_box(s, x, FOOT_TOP - 0.1, w, 0.8, head, 40, INK)
