@@ -96,14 +96,10 @@ CAPS = {
 SECTIONS = [
     ("Why orphan wells stay hidden", C1, BODY_TOP, [
         ("fig", "intro", 2.5, "Map of Pennsylvania documented orphan wells"),
-        ("text", "Hazard. Thousands of undocumented wells in western Pennsylvania can leak methane and brine.|"
-                 "Why current data fall short. Canopy hides about half of the pads from satellites (Ramachandran et al. 2024), "
-                 "and legacy well coordinates can be off by tens to hundreds of metres.|"
-                 "Prior lidar work. NETL traces trails and access roads to well sites from free state lidar across Pennsylvania, New York, "
-                 "Kentucky, West Virginia and Ohio (Gorantla et al. 2024). A 2017 drone survey of 1860s wells at Pioneer Run "
-                 "found an open well bore from an unnatural depression in the relief image (Sams et al., n.d.).|"
-                 "Approach. Map the terrain features associated with historic well sites (pits, pads and access roads) from leaf-off USGS 3DEP lidar, "
-                 "with trained U-Nets, and test on ground they have not seen."),
+        ("text", "Undocumented oil and gas wells in western Pennsylvania can leak methane and brine.|"
+                 "Forest canopy can obscure well pads in satellite imagery (Ramachandran et al. 2024), while historical well coordinates may be inaccurate by tens to hundreds of metres.|"
+                 "Previous studies have used lidar-derived terrain models to identify access roads and surface depressions associated with historic wells (Gorantla et al. 2024; Sams et al., n.d.).|"
+                 "Here, we use leaf-off airborne lidar and trained U-Nets to map potential well-site features, then evaluate the models on spatially held-out data."),
     ]),
     ("Data", C1, None, [
         ("fig", "signs", 2.7, "Pit, pad, road on RRIM"),
@@ -139,11 +135,11 @@ SECTIONS = [
     ]),
     ("Results", C3, LOWER, [
         ("table", None, 4.3, None),
-        ("fig", "errors", 2.8, "Found, missed, unlabelled"),
+        ("fig", "errors", 2.5, "Found, missed, unlabelled"),
         ("text", "In spatial cross-validation, the models detected 93% of labelled pits and 91% of labelled pads at an IoU of 0.3. Pit predictions flagged 0.13% of evaluated ground. Average precision was 0.82 for pits and 0.75 for pads.|"
                  "On the independent Tile 616591, the ensemble detected 61 of 62 labelled pits (98%) and 76 of 86 labelled pads (88%). At IoU 0.5, recall was 94% for pits and 67% for pads. "
                  "Differences in how pad boundaries are drawn may contribute to the lower pad score.|"
-                 "Measured precision may be underestimated, because some unmatched predictions could be real features absent from the labels.|"
+                 "Measured precision may be underestimated in both the training block and the test tile, because some unlabelled predictions could be real features.|"
                  "Roads were not labelled on the test tile. In cross-validation the road model detected 98% of 735 held-out road segments while flagging 5.0% of evaluated ground."),
     ]),
 ]
@@ -153,11 +149,11 @@ TABLE = [("", "Recall at IoU ≥ 0.3", "Precision", "Recall at IoU ≥ 0.5", "Fl
          ("Pits, training block", "93%", "63%", "82%", "0.13%"),
          ("Pads, training block", "91%", "59%", "77%", "10%"),
          ("Roads, training block", "98%", "\u2014", "\u2014", "5.0%"),
-         ("Pits, Tile 616591", "98%", "\u226552%", "94%", "0.14%"),
-         ("Pads, Tile 616591", "88%", "\u226554%", "67%", "11%")]
+         ("Pits, Tile 616591", "98%", "52%", "94%", "0.14%"),
+         ("Pads, Tile 616591", "88%", "54%", "67%", "11%")]
 TABLE_NOTE = ("Table 1. Training block: five-fold cross-validation (503 pits, 650 pads, 735 road segments). Tile 616591: unseen in training, "
               "five-model ensemble (62 pits, 86 pads). A detection matches a hand outline when intersection over union (IoU) "
-              "is at least 0.3. Flagged is the share of scored ground above the cutoff. Precision is the share of detections matching a hand outline (a lower bound), not the average precision in the text. "
+              "is at least 0.3. Flagged is the share of scored ground above the cutoff. Precision is the share of detections matching a hand outline, not average precision. It may be underestimated in both areas, because some unlabelled predictions could be real features. "
               "Roads: 40 m segments, cutoff 0.20, no precision.")
 SPEC_NOTE = ("Model settings for each sign: cell size, training patch width, network classes and focal loss weight of each class.")
 SPEC = [("Sign", "Grid, patch", "Classes", "Focal weights"),
@@ -376,7 +372,7 @@ def main() -> None:
                 text_box(s, x, top + h + 0.2, CW, 2.4,
                          "[Table note: define each column]" if outline else TABLE_NOTE[9:], 24, GREY,
                          lead=None if outline else "Table 2.")
-                top += h + 2.7
+                top += h + 3.0
             else:
                 th = text_height(key_or_text)
                 text_box(s, x, top, CW, th + 0.2, next(stand_texts) if outline else key_or_text, BODY_PT,
