@@ -56,10 +56,10 @@ ABS_H = 1.9
 HERO_H = 6.9               # hero figure height, figure is 27.6 x 9.4 in
 LOWER = BODY_TOP + 2.7 + ABS_H + 0.1 + HERO_H + 0.9     # top of the col 2 / col 3 sections under the hero
 
-HEAD_PT, BODY_PT, CAP_PT = 50, 28, 24
+HEAD_PT, BODY_PT, CAP_PT = 50, 26, 24
 HEAD_H = 1.05              # one-line statement heading at 54 pt
 LINE = BODY_PT * 1.2 / 72  # body line height, in
-CHARS = 74                 # body characters per line across one column at 44 pt (Calibri, measured)
+CHARS = 80                 # body characters per line across one column at 44 pt (Calibri, measured)
 
 TITLE = "Detecting orphaned oil and gas wells under forest canopy with airborne lidar and U-Nets"
 ABSTRACT = ("Orphaned oil and gas wells can leak methane, and many in western Pennsylvania are undocumented. We trained U-Net models on terrain layers from leaf-off USGS lidar to find the pits, pads and access roads "
@@ -123,15 +123,15 @@ SECTIONS = [
                  "The larger 26 million parameter U-Net++ gave little improvement in pit IoU (0.561 versus 0.559), suggesting that added model complexity alone may not improve performance."),
     ]),
     ("Validation and transfer", C2, None, [
-        ("fig", "valid", 0.75, "Five test sets of 375 m blocks"),
+        ("fig", "valid", 1.8, "Five test sets of 375 m blocks"),
         ("text", "We used five-fold spatial cross-validation with 375 m blocks, split by block and never by well. An inner validation set selected the epoch and the F2-based probability threshold "
                  "(F2 weights recall four times as heavily as precision); the held-out fold was used for neither. The five trained models were then applied to the test tile without retuning."),
     ]),
     ("Conclusions", C2, None, [
         ("text", "Lidar terrain layers and U-Nets can identify potential well-site features beneath forest canopy. "
                  "Pits showed high recall and required the smallest flagged search area in this study.|"
-                 "Limits. Results are limited to one lidar survey and one annotator, and the predicted features have not been field-verified.|"
-                 "Next. Field-check candidates, test transfer to other oil and gas fields, and investigate relationships with methane emissions."),
+                 "Limits. One lidar survey and one annotator; predicted features are not yet field-verified.|"
+                 "Next. Field-check candidates, test transfer to other oil and gas fields, and investigate links to methane emissions."),
     ]),
     ("Results", C3, LOWER, [
         ("table", None, 4.3, None),
