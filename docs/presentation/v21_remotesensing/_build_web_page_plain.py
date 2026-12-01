@@ -110,6 +110,7 @@ pics = [sh for sh in full.slides[5].shapes if sh.shape_type == 13 and sh.width >
 sat = save_img(pics[0], "why_lidar_forest_aerial")
 hill = save_img(pics[1], "why_lidar_ground_hillshade")
 shutil.copy(D / "figures" / "label_overview_training_block.png", ASSETS / "label_overview_training_block.png")
+Image.open(D.parents[2] / "agu_poster" / "figures" / "poster_hero_tileB_naip.png").convert("RGB").save(ASSETS / "conclusions_tile616591_window.jpg", quality=88)
 
 
 def figure(src, cap, alt=""):
@@ -179,7 +180,12 @@ LABELS = side("what-we-drew", "What we drew by hand",
                      "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
                      "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
 CONCLUSIONS = sec("conclusions", "Conclusions",
-                  '<ol><li>In cross-validation on the training block, the models found 93% of hand-drawn pits while flagging 0.13% of the ground, '
+                  figure("assets/conclusions_tile616591_window.jpg",
+                         "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
+                         "(b) Red relief image map from bare-earth lidar. (c) Pad probability with hand-drawn pads (yellow dashed). "
+                         "(d) Pit probability with hand-drawn pits, shown from black to white at 0.5. Mean of the five fold models. Bar 100 m, north up.",
+                         "Tile 616591 window: aerial photo, relief map, pad and pit probability")
+                  + '<ol><li>In cross-validation on the training block, the models found 93% of hand-drawn pits while flagging 0.13% of the ground, '
                   '91% of pads and 98% of road segments.</li>'
                   '<li>On Tile 616591, which no model saw in training, they found 98% of pits and 88% of pads.</li>'
                   '<li>Lidar terrain layers and U-Nets can identify potential well-site features beneath forest canopy. Pits needed the smallest search area.</li>'
