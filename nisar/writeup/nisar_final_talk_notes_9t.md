@@ -14,7 +14,10 @@ Points to make:
 - The site is our training block: nine lidar tiles, 4.5 km square, near 41.50° N, 79.54° W. It is forest and steep valleys with about 150 years of drilling.
 - Lidar finds pits and pads under the canopy, but it was flown once, in 2019. NISAR passes every 12 days at no cost.
 - L-band is a 24 cm wave and passes through leaves better than shorter radar.
-- The expected sizes set the design. Pits and pads should differ by 0.1 to 0.5 dB, so we have to pool hundreds of sites. Steel should be 6.5 to 7.2 dB above its surroundings and steady. Motion has to exceed 12 mm in 12 days to beat 5 to 7 mm of noise per pair.
+- The expected sizes come from our own data and set the design.
+- Pits and pads: a few tenths of a dB. Ground brightness spreads by about 2.3 dB even after averaging, so one site is invisible. The per-site excess spreads by 0.9 dB for pits and 0.5 dB for pads, so pooling 506 pits can detect about 0.14 dB and 645 pads about 0.07 dB (2.8 standard errors for 80% power at 5%, times 1.25 for the median).
+- Steel: 6.5 to 7.2 dB above nearby ground. That is 3 robust standard deviations of ground brightness, 2.2 to 2.4 dB each. Only about 0.13% of pixels pass by chance.
+- Motion: over 12 mm in 12 days, twice the 6 mm phase noise of one date pair.
 - The figure is our SAR product: HV backscatter from track 162, 8 summer dates, which we placed on the lidar ground and averaged. The valleys match the lidar. Terrain lighting dominates, and speckle hides anything under tens of metres.
 
 Numbers: 650 pads and 506 pits drawn by hand; 1,068 DEP wells. Our U-Nets find 90% of pits and 77% of pads at 10 false alarms per km². Only 25% of DEP points fall inside a drawn pad.

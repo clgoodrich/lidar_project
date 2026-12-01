@@ -39,10 +39,10 @@ Each step has four parts:
 
 | Feature | Expected signal | Physical reason |
 |---|---|---|
-| Pits | 0.1 to 0.5 dB brighter or darker than their surroundings | Wet floor, open gap, banks that face the radar |
-| Pads | 0.1 to 0.5 dB, and loss of phase coherence when work happens | Cleared, graded ground with no trunks; disturbance scrambles the surface |
-| Steel | 6.5 to 7.2 dB above the local background, steady over dates | Metal corners reflect strongly and the same way every pass |
-| Motion | Over 12 mm in 12 days to stand out | One pair's phase noise is 5 to 7 mm |
+| Pits | A few tenths of a dB; detectable shift about 0.14 dB (506 pits, per-pit spread 0.9 dB, 2.8 SE × 1.25) | Wet floor, open gap, banks that face the radar |
+| Pads | A few tenths of a dB, detectable shift about 0.07 dB (645 pads, spread 0.5 dB); loss of coherence when work happens | Cleared, graded ground with no trunks; disturbance scrambles the surface |
+| Steel | 6.5 to 7.2 dB above the local background (3 robust SD; 1 SD is 2.2 to 2.4 dB), steady over dates | Metal corners reflect strongly and the same way every pass |
+| Motion | Over 12 mm in 12 days to stand out | Twice the phase noise of one pair, about 6 mm |
 
 ---
 
