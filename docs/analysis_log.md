@@ -13,6 +13,13 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — Talk web page (scrolling) built
+
+- `docs/presentation/v21_remotesensing/_build_web_page.py` builds `C:/Users/colto/Documents/GitHub/remote_sensing_class/index.html` and `assets/` from the 10-minute deck. Each section is at least one screen tall; figure-led sections use full width; the network diagram is left out of the page (text kept); speaker notes sit behind a toggle.
+- Added to the page only (not in the deck): "Why lidar?" with a drag-and-scroll reveal between the aerial photo and the lidar hillshade (images from v21 slide 6), and "What we drew by hand" using the new figure `docs/presentation/v21_remotesensing/figures/label_overview_training_block.png` (pits, pads, roads, drainage on hillshade, a 1.2 km window of the training block), made by `_fig_label_overview.py`. Palette: pits #1A3CFF, pads #FFE000, roads white, drainage magenta dashed; no red/green; not run through the all-pairs validator.
+- Not pushed to GitHub yet.
+
+---
 ## 2026-12-01 — 10-minute talk: three slides added
 
 - `_cut_10min.py` now keeps 16 slides: added study area (v21 7), pit morphology (v21 26) and the spatial block split (v21 28). Block-split slide reworded to "training block ... 375 m squares" with a 150-word script (was 490, with stray text). Network slide script cut from 370 to about 150 words. Notes total about 1,480 words, roughly 10 minutes.
