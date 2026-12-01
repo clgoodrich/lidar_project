@@ -249,7 +249,7 @@ def main() -> None:
     place(logo, X0, (HEAD[0] + HEAD[1] - lh) / 2, lw, lh)
     tx = X0 + lw + 0.8
     text_box(s, tx, HEAD[0] + 0.3, X1 - tx, 3.0, "[Poster title]" if outline else TITLE, 88, WHITE, bold=True)
-    text_box(s, tx, HEAD[0] + 3.5, X1 - tx, 1.0, "[Authors]" if outline else "Colton Goodrich and Craig Glennie", 50, WHITE)
+    text_box(s, tx, HEAD[0] + 3.5, X1 - tx, 1.0, "[Authors]" if outline else "Colton Goodrich, Craig Glennie", 50, WHITE)
     text_box(s, tx, HEAD[0] + 4.5, X1 - tx, 0.8,
              "[Affiliation]" if outline else "Cullen College of Engineering, University of Houston", 38, WHITE)
 
