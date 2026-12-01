@@ -13,6 +13,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — 10-minute talk revised
+
+- `_cut_10min.py`: RRIM slide (v21 19) replaced by the eleven-derivatives slide (v21 10); "What the numbers say" is now a table (recall, recall at IoU 0.5, precision, flagged; training block and Tile 616591) with a precision-may-be-underestimated footnote. Heading now "Every score is on ground the models did not train on". Same heading fixed in `_build_v21_remotesensing.py`; the full v21 deck was not rebuilt, so it still shows the old heading.
+
+---
 ## 2026-12-01 — Talk v21 cut to a 10-minute version
 
 - `docs/presentation/v21_remotesensing/_cut_10min.py` keeps 13 of the 45 v21 slides (v21 numbers 1, 3, 9, 19, 20, 30, 33, 34, 35, 37, 38, 39, 43): title, problem, pipeline, RRIM, own labels, network, testing tile, pit and pad results, numbers, limits, next, references. Output `docs/presentation/v21_remotesensing/RemoteSensing_option2_v21_10min.pptx` (8.3 MB). Speaker notes total about 1,300 words, roughly 9 to 10 minutes. v21 itself is unchanged.

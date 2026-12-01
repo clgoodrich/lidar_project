@@ -266,7 +266,7 @@ set_notes(d, "Northern 750 m of Tile 616591. Left: red relief map with hand-draw
           "Per-model mean recall 0.863, SD 0.014.\n\nSource: data/613590/results/tile616591/summary_tile616591.json.")
 
 d = made[38]
-set_par(d, "TextBox 2", 0, "Pits and pads scored on blocks they never saw, and on Tile 616591, which they never saw at all")
+set_par(d, "TextBox 2", 0, "Every score is on ground the models did not train on")
 set_par(d, "TextBox 2", 1, BULLET + "Pits – cross-validation on the training block recovered 467 of 503 drawn pits, 93%; precision 63%")
 set_par(d, "TextBox 2", 2, BULLET + "Pads – 593 of 650, 91%; precision 59%")
 set_par(d, "TextBox 2", 3, BULLET + "Roads – 722 of 735 fully withheld segments, 98%, flagging 5.0% of the ground")
