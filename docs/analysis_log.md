@@ -13,6 +13,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — Plain-style version of the talk web page
+
+- `docs/presentation/v21_remotesensing/_build_web_page_plain.py` builds `C:/Users/colto/Documents/GitHub/remote_sensing_class/plain.html` (shares `assets/` with `index.html`): serif text, no cards or stat tiles, plain table, numbered figure captions, numbered contents list. Same content and order as `index.html`. Not pushed.
+
+---
 ## 2026-12-01 — Talk web page revised
 
 - Lidar/aerial reveal now reveals the ground (slider right or scroll down). Study area is a labelled fact list. Speaker notes removed from the page. Network diagram restored. Recall and precision definitions added above the results table. "What it does not say" and "What would move it next" merged into "Limits and next steps", followed by a new "Conclusions" section (four headline numbers plus three points). These sections exist on the page only, not in the 10-minute deck.
