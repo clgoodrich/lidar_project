@@ -119,13 +119,16 @@ CAPS = {
     "Testing Tile": "Tile 616591 relative to the training block.",
     "Tile 616591 – Pits": "Tile 616591: hand-drawn pits and the model's pit probability.",
     "Tile 616591 – Pads": "Tile 616591: hand-drawn pads and the model's pad probability.",
-    "Study Area": "Study counties in Pennsylvania, and the 4.5 km training block with DEP well records.",
+    "Study Area": "Left: the 4.5 km Venango County lidar tile (training block) with DEP well records. Right: the study counties in Pennsylvania.",
 }
 
 
 def figs_for(t, imgs):
     if not imgs:
         return ""
+    if t == "Study Area":   # the two maps side by side under one caption
+        return ('<figure class="pair"><div>' + "".join(f'<img src="{i}" alt="{esc(t)}" loading="lazy">' for i in imgs) + '</div>'
+                f'<figcaption>Figure @@N@@. {esc(CAPS[t])}</figcaption></figure>')
     return "".join(bare(i, t) for i in imgs[:-1]) + figure(imgs[-1], CAPS.get(t, t))
 
 
@@ -205,6 +208,7 @@ section{min-height:100vh;padding:4rem 0;border-top:1px solid #ccc} h2{font-size:
 h3{font-size:1.05rem;font-weight:normal;font-style:italic;margin:1.4rem 0 .3rem}
 p,li{margin:.6rem 0} figure{margin:1.5rem -6rem;text-align:center} figure img{max-width:100%;max-height:72vh;height:auto}
 @media(max-width:900px){figure{margin-left:0;margin-right:0}}
+figure.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:center} figure.pair img{max-height:55vh;width:100%;object-fit:contain}
 figcaption,.cap{font-size:.9rem;color:#333;text-align:left;margin-top:.5rem}
 table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.95rem} th{font-weight:normal;font-style:italic;border-top:1px solid #111;border-bottom:1px solid #111;padding:.4rem .6rem}
 td{padding:.35rem .6rem;text-align:center} td:first-child,th:first-child{text-align:left} tr.band td{font-style:italic;text-align:left;padding-top:.8rem} table tr:last-child td{border-bottom:1px solid #111}
