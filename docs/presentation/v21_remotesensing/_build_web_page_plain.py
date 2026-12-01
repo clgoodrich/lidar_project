@@ -145,6 +145,14 @@ def figs_for(t, imgs):
     return "".join(bare(i, t) for i in imgs[:-1]) + figure(imgs[-1], CAPS.get(t, t))
 
 
+SIDE = ("Why we drew our own labels", "What we drew by hand", "Preprocessing — the spatial block split")
+
+
+def side(sid, title, text, fig):
+    """Text on the left, figure on the right, in a wide container."""
+    return (f'<section id="{sid}" class="wide"><div class="side"><div class="st"><h2>{esc(title)}</h2>{text}</div>{fig}</div></section>')
+
+
 def sec(sid, title, inner):
     return f'<section id="{sid}"><h2>{esc(title)}</h2>{inner}</section>'
 
@@ -165,11 +173,11 @@ LIDAR = sec("why-lidar", "Why lidar?",
             '<input id="cmprange" type="range" min="0" max="100" value="0" aria-label="Reveal the lidar ground surface">'
             '<p class="cap">Figure @@N@@. The same location as an aerial photograph (forest canopy) and as lidar hillshade (the ground beneath). '
             'Drag the slider or scroll to move between them.</p>')
-LABELS = sec("what-we-drew", "What we drew by hand",
-             '<p>Every pit, pad, road and drainage line in the training block was outlined by hand on bare-earth lidar.</p>'
-             + figure("assets/label_overview_training_block.png",
-                      "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
-                      "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
+LABELS = side("what-we-drew", "What we drew by hand",
+              '<p>Every pit, pad, road and drainage line in the training block was outlined by hand on bare-earth lidar.</p>',
+              figure("assets/label_overview_training_block.png",
+                     "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
+                     "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
 CONCLUSIONS = sec("conclusions", "Conclusions",
                   '<ol><li>In cross-validation on the training block, the models found 93% of hand-drawn pits while flagging 0.13% of the ground, '
                   '91% of pads and 98% of road segments.</li>'
@@ -197,6 +205,13 @@ for n, t, body, imgs, table, notes in sections:
         inner = f'{sub}</p>{DEFS}{table}<p class="cap">{foot.replace("<p>", "").replace("</p>", "")}</p>'
     elif t == "Study Area":
         inner = STUDY + figs_for(t, imgs)
+    elif t in SIDE:
+        parts.append(side(f"s{n}", t, body, figs_for(t, imgs)))
+        order.append((f"s{n}", t))
+        if t == "Why we drew our own labels":
+            parts.append(LABELS)
+            order.append(("what-we-drew", "What we drew by hand"))
+        continue
     else:
         inner = body + figs_for(t, imgs)
     parts.append(sec(f"s{n}", t, inner))
@@ -222,6 +237,9 @@ h3{font-size:1.05rem;font-weight:normal;font-style:italic;margin:1.4rem 0 .3rem}
 p,li{margin:.6rem 0} figure{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,1000px);margin:1.5rem 0;text-align:center} figure img{max-width:100%;max-height:59vh;height:auto}
 figcaption{max-width:46rem;margin-left:auto;margin-right:auto}
 figure.pair>div{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;align-items:center} figure.pair img{max-height:55vh;width:100%;object-fit:contain}
+section.wide{border-top:0} .side{position:relative;left:50%;transform:translateX(-50%);width:min(92vw,1250px);display:grid;grid-template-columns:5fr 6fr;gap:2.5rem;align-items:center;border-top:1px solid #ccc;padding-top:3rem}
+.side figure{left:0;transform:none;width:auto;margin:0} .side figure img{max-height:68vh} .side .st h2{margin-top:0}
+@media(max-width:900px){.side{grid-template-columns:1fr}}
 figcaption,.cap{font-size:.9rem;color:#333;text-align:left;margin-top:.5rem}
 table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.95rem} th{font-weight:normal;font-style:italic;border-top:1px solid #111;border-bottom:1px solid #111;padding:.4rem .6rem}
 td{padding:.35rem .6rem;text-align:center} td:first-child,th:first-child{text-align:left} tr.band td{font-style:italic;text-align:left;padding-top:.8rem} table tr:last-child td{border-bottom:1px solid #111}
