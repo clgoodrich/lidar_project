@@ -13,6 +13,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — Talk v21: precision wording matches the poster
+
+- `docs/presentation/v21_remotesensing/_build_v21_remotesensing.py`: "precision at least 52%/54%" and "lower bound" replaced by "may be underestimated" (both areas), as on the poster. Deck rebuilt, 45 slides. The "tile with the most hand-drawn pads" explanation was already in v21.
+
+---
 ## 2026-11-30 — Documentation: master index added
 
 - New `docs/README.md`: one index for the whole project (readout, living records, experiments by topic, foundations, run guides, plans, audience products, NISAR subproject, old records, data layout). No files moved.

@@ -230,29 +230,28 @@ set_notes(d, "The training block (4.5 km square, nine tiles, 17TPF619593 to 17TP
 
 d = made[33]
 set_par(d, "TextBox 1", 0, "Tile 616591 – Pits")
-set_par(d, "TextBox 3", 0, "62 pits drawn, never trained on  ·  recall 98% (61 of 62)  ·  94% at IoU 0.5  ·  precision at least 52%")
+set_par(d, "TextBox 3", 0, "62 pits drawn, never trained on  ·  recall 98% (61 of 62)  ·  94% at IoU 0.5  ·  precision 52%, possibly underestimated")
 swap_picture(d, FIG / "tileB_pits_rrim_vs_prob.png")
 set_notes(d, "Pit results on Tile 616591, a 400 m window with hand-drawn pits in blue.\n\n"
           "The five-model ensemble finds 61 of the 62 drawn pits (98%) at intersection over union 0.3, and 94% at 0.5. "
           "Pit probability is shown from black 0 to white 0.5.\n\n"
-          "Precision is at least 52%. It is a lower bound, because Tile 616591 may not be fully drawn, so some unmatched detections "
-          "may be real pits we did not draw. The cutoff flags 0.14% of the tile.\n\nThe models never saw this tile.")
+          "Precision is 52%, and may be underestimated, because some unlabelled detections may be real pits we did not draw. The cutoff flags 0.14% of the tile.\n\nThe models never saw this tile.")
 
 d = made[34]
 set_par(d, "TextBox 1", 0, "Tile 616591 – Pads")
-set_par(d, "TextBox 3", 0, "86 pads drawn, never trained on  ·  recall 88% (76 of 86)  ·  67% at IoU 0.5  ·  precision at least 54%")
+set_par(d, "TextBox 3", 0, "86 pads drawn, never trained on  ·  recall 88% (76 of 86)  ·  67% at IoU 0.5  ·  precision 54%, possibly underestimated")
 swap_picture(d, FIG / "tileB_pads_rrim_vs_prob.png")
 set_notes(d, "Pad results on Tile 616591, same 400 m window, hand-drawn pads dashed yellow. Pad probability runs from black 0 to white 1.\n\n"
           "The ensemble finds 76 of the 86 drawn pads (88%) at intersection over union 0.3, and 67% at 0.5. "
           "Where a pad ends and a wide road begins is an arbitrary line, so pad edges differ from ours even when the pad is found.\n\n"
-          "Precision is at least 54%, a lower bound. The cutoff flags 11% of the tile.")
+          "Precision is 54%, and may be underestimated for the same reason. The cutoff flags 11% of the tile.")
 
 d = made[37]
 set_par(d, "TextBox 1", 0, "Tile 616591 – what was found")
 set_par(d, "TextBox 1", 1, "Five models that never saw this tile, run at the training-block cutoffs, nothing retuned")
 set_par(d, "TextBox 1", 2, BULLET + "Pits: 118 predicted against 62 drawn, recall 98%, single models average 96% (SD 2 points)")
 set_par(d, "TextBox 1", 3, BULLET + "Pads: 142 predicted against 86 drawn, recall 88%, single models average 86% (SD 1 point)")
-set_par(d, "TextBox 1", 4, BULLET + "Precision is a lower bound (52% pits, 54% pads): the tile may not be fully drawn")
+set_par(d, "TextBox 1", 4, BULLET + "Precision may be underestimated (52% pits, 54% pads): some unlabelled detections could be real")
 drop_par(d, "TextBox 1", 5)
 swap_picture(d, POSTER_FIG / "poster_pred_tile616591.png")
 pic = next(s for s in d.shapes if s.shape_type == 13)
@@ -261,9 +260,9 @@ pic.width, pic.height = int(10.5 * 914400), int(10.5 * 914400 / ar)
 pic.left, pic.top = int((13.333 - 10.5) / 2 * 914400), int(3.2 * 914400)
 set_notes(d, "Northern 750 m of Tile 616591. Left: red relief map with hand-drawn pads (yellow dashed) and pits (blue). "
           "Right: pads and pits predicted by the five fold models.\n\n"
-          "Ensemble pits: cutoff 0.41, 118 predicted, 62 drawn, recall 0.984 at IoU 0.3, 0.935 at IoU 0.5, precision at least 0.517. "
+          "Ensemble pits: cutoff 0.41, 118 predicted, 62 drawn, recall 0.984 at IoU 0.3, 0.935 at IoU 0.5, precision 0.517. "
           "Per-model mean recall 0.961, SD 0.022.\n\n"
-          "Ensemble pads: cutoff 0.54, 142 predicted, 86 drawn, recall 0.884 at IoU 0.3, 0.674 at IoU 0.5, precision at least 0.535. "
+          "Ensemble pads: cutoff 0.54, 142 predicted, 86 drawn, recall 0.884 at IoU 0.3, 0.674 at IoU 0.5, precision 0.535. "
           "Per-model mean recall 0.863, SD 0.014.\n\nSource: data/613590/results/tile616591/summary_tile616591.json.")
 
 d = made[38]
@@ -272,7 +271,7 @@ set_par(d, "TextBox 2", 1, BULLET + "Pits – cross-validation on the training b
 set_par(d, "TextBox 2", 2, BULLET + "Pads – 593 of 650, 91%; precision 59%")
 set_par(d, "TextBox 2", 3, BULLET + "Roads – 722 of 735 fully withheld segments, 98%, flagging 5.0% of the ground")
 set_par(d, "TextBox 2", 4, BULLET + "Tile 616591, never trained on: pits 98% (61 of 62), pads 88% (76 of 86)")
-set_par(d, "TextBox 2", 5, BULLET + "Tile 616591 flags 0.14% of the ground for pits and 11% for pads; precision is at least 52% and 54%, measured against what one person drew")
+set_par(d, "TextBox 2", 5, BULLET + "Tile 616591 flags 0.14% of the ground for pits and 11% for pads; precision is 52% and 54% and may be underestimated, measured against what one person drew")
 set_notes(d, "The numbers, in plain terms, from the AGU poster.\n\n"
           "Pits: found 467 of the 503 drawn pits in the training block cross-validation, 93%, precision 63%. Pads: 593 of 650, 91%, precision 59%. "
           "Roads: 722 of 735 whole-road-withheld segments, 98%, flagging 5% of the ground. Roads are scored on the training block only.\n\n"
@@ -281,7 +280,7 @@ set_notes(d, "The numbers, in plain terms, from the AGU poster.\n\n"
 
 d = made[39]
 set_par(d, "TextBox 2", 0, "Four limits, stated plainly")
-set_par(d, "TextBox 2", 3, BULLET + "Precision is a lower bound: Tile 616591 may not be fully drawn")
+set_par(d, "TextBox 2", 3, BULLET + "Precision may be underestimated in the training block and Tile 616591: some unlabelled detections could be real")
 tb = shape(d, "TextBox 2").text_frame
 tb._txBody.append(copy.deepcopy(tb.paragraphs[3]._p))
 p = tb.paragraphs[4]
@@ -290,7 +289,7 @@ for r in p.runs[1:]:
     r.text = ""
 set_notes(d, "Nothing here is a confirmed well: no field visit, no records check. Everything is a candidate.\n\n"
           "One annotator drew all the labels, so every score is measured against one person's judgment. "
-          "Precision is a lower bound because Tile 616591 may not be fully drawn.\n\n"
+          "Precision may be underestimated in both areas, because some unlabelled predictions could be real features.\n\n"
           "Roads and drainage are scored on the training block only. Tile 616591 holds no road or drainage labels.\n\n"
           "Two areas in one county, from one 2019 survey, is not evidence of regional generalization.")
 
