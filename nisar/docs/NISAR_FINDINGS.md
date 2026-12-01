@@ -1,226 +1,286 @@
-# NISAR L-band radar: findings (9t, Venango County, Pennsylvania)
+# NISAR on the training block: findings, what they mean, and why we believe them
 
-> **Superseded (note added 2026-11-30).** This is the October prediction-era record, kept as written. Current results: `nisar/docs/NISAR_PROCESS_AND_OUTCOMES.md`, `nisar/writeup/nisar_secondary_writeup_9t.md`, `nisar/docs/nisar_technical_writeup_9t.md`. Numbers here may use beta dates or NASA placement and should not be quoted.
+Written 2026-11-30. This replaces the October findings record, which is archived at `nisar/archive/prediction/NISAR_FINDINGS_prediction_20261027.md`.
+How each test works is in `nisar/docs/NISAR_METHODS.md`. Section numbers like "Methods 7.3" point there.
 
-Written 2026-10-27. Methods and file lists are in `nisar/docs/NISAR_METHODS.md`. Full tables are in `nisar/docs/iterations/nisar_checks_9t.md`.
+All results use NISAR dates from 2026-06-01 onward on the training block: nine lidar tiles, 17TPF619593 to 17TPF622596, in Venango County. Every number names its result file in section 12.
 
-## Bottom line
+---
 
-The results do not justify adding NISAR to the lidar detector. No design we tried showed a reliable gain.
+## 1. The answer in short
 
-That is a narrower claim than "NISAR adds nothing". Some of the tests could not have shown a gain, because the lidar baseline was already near 1.0 (pads against other clearings, the U-Net fusion). The tile-wide pad design (lidar 0.93) and the held-out pit test (lidar 0.88) had room. Neither showed a gain. A small benefit is not excluded.
+- **NISAR does not see well hardware at the drawn pads.** What first looked like steel was mostly the lit faces of the hills the pads are cut into.
+- **The steel test at DEP well points could not tell either way.** The points sit a median 36 m from their pads, far outside the 6 m search circle.
+- **Two small signals hold under every control we tried.**
+  - Pits read about 0.2 dB brighter than their control spots in summer HV.
+  - Pads read about 0.13 dB darker in fall HH, after leaf drop.
+- **Whether the pit signal belongs to wells or to any wet dip is still open.** Natural hollows sit between zero and the pit value.
+- **The main limit is dates.** We have 8 to 12 per track and 2 or 3 in fall. The steel screen was built for 20 to 30.
 
-Dropping repeated decoy locations moves the radar-alone scores (pits 0.83 to 0.77, pads with local decoys 0.48 to 0.60). It does not move the gain over lidar (pits -0.004, pads -0.008). Radar-alone scores depend on the decoy set and should not be quoted as headlines. See `docs/iterations/outside_review_response_20261103.md`, section 8.
+In simple terms: the radar sees that pits and pads differ a little from the forest around them, when you average hundreds of them. It cannot point to one pad and say there is steel on it.
 
-On its own the radar does carry some signal. It separates pads from other clearings at 0.80 and held-out pits from decoys at 0.658. That signal is redundant where lidar exists.
+---
 
-The follow-up checks of 2026-10-27 tested the cases where it might matter:
-- **Where lidar is weak.** On the pads the U-Net missed (47) the gain over lidar is +0.001. In the lidar-weak quartile it is +0.015 in one design and +0.003 in the other. Both are far below the +0.05 gate.
-- **Where lidar is absent.** Free Sentinel-2 imagery does as well as the radar, or better. Against other clearings they tie (0.78 and 0.80, 60 pads). Against matched decoys Sentinel-2 wins (0.84 against 0.62). The radar adds nothing to Sentinel-2.
-- **The tile-wide pad score.** The 0.64 against decoys anywhere is a place effect. The radar score rises from chance to 0.71 as decoys move from 100 m to over 3.5 km away. Map x/y and Sentinel-2 rise the same way.
+## 2. Placement: the foundation everything else rests on
 
-The radar varies more with optical vegetation indices than with lidar canopy height. In closed forest, raw HV is mostly terrain illumination. We did not separate the ground and canopy contributions, so we do not know where the returns originate.
-
-## What we tested
-
-- **Question.** Does NISAR carry a signal that identifies well pads, pits, wells and pumpjacks, and can it help the lidar detector?
-- **Radar.** NISAR L-band (24 cm wavelength, 1.257 GHz), left-looking. No S-band data is used.
-- **Products.** L2 GSLC and SLC at 5 m, HH and HV polarisation. Tracks 26, 90 and 162, with 8, 11 and 14 dates.
-- **Area.** Tile 9t, Venango County. The lidar tile is 4.5 km square (619500 to 624000 E, 4593000 to 4597500 N, EPSG:6346). The NISAR window cut around it is 4.9 km square (EPSG:32617). Older text that says a 4.9 km tile means the NISAR window. A second tile, 613590, was used for one held-out test.
-- **Status of the data.** Beta (not fully calibrated) and provisional (fully calibrated, partly validated, per ASF). Mixing the two levels is a known risk. Validated reprocessing of these dates is scheduled for 2027.
-- **Registration.** The NASA product sat about 10 m off the lidar. After placing the radar on lidar heights, 46 of 48 blocks on 9t and 31 of 48 on 613590 agree within 2.5 m with a lidar simulation. That is agreement with the simulation, not an independent check of position.
-
-## How results are scored
-
-- Each target pad or pit is compared with decoy locations that match its canopy cover (±0.05) and slope (±1°).
-- AUC is the chance that a target scores higher than a decoy. 0.5 is chance.
-- The model is gradient boosting with 5-fold spatial block cross-validation (500 m blocks, 250 m buffer).
-- Controls are a lidar-only model, a richer lidar model (26 texture bands), a map-coordinates-only model and a placebo.
-- The gate was set in advance. NISAR plus rich lidar must beat rich lidar alone by 0.05.
-
-## Findings
-
-### 1. Pads
-
-| Design | NISAR AUC | Note |
+| Check | Result | File |
 |---|---|---|
-| Decoys drawn anywhere on the tile | 0.64 | Looks like a signal |
-| Decoys drawn near their own target | 0.48 | Chance |
-| Same footprint and matched incidence, tile-wide | 0.657 | |
-| Same footprint and matched incidence, local | 0.490 | Chance |
-| Pad footprint moved 150 to 300 m (placebo) | 0.504 | Chance |
-| Placebo scored by map coordinates alone | 0.890 | The coordinates find the fake pads |
-| Decoys only from other clearings (60 pads) | 0.80 | Rich lidar 0.99, combined 0.99 |
+| NASA's images against the lidar | 8 to 12 m off, always away from the satellite, larger under taller canopy | `nisar/results/9t/nisar_lidar_sim_match_summary_coregabs_k010_9t.json` |
+| Our geocoder with NASA's heights | Reproduces NASA's image to 0.02 pixel | same |
+| Our images against the lidar simulation | 46 of 48 blocks within 2.5 m; median block offset 1.0 to 1.4 m per track | same |
+| Range offset against dry-air delay | 2 to 4 m per track, matching to 0.7 m RMS | `nisar/code/s7_analysis/_nisar_tropo_offset_check_9t.py` output |
+| Known building at 41.502787, −79.519712 (UTM 623545 E, 4595631 N) | A steady bright pixel 2.5 m away on track 162 | `nisar/results/9t/nisar_steel_summary_9t_slc.json` |
 
-- The tile-wide 0.64 disagrees with the local 0.48. The distance-band test (section 5) explains it. The radar separates a pad from ground far away because far ground is a different place, not because the pad looks different.
-- The placebo shows that a model can score well by location alone. The radar does not.
-- The clearing test separates pads from other clearings at 0.80. Lidar does the same job at 0.99, and adding the radar does not change that.
-- That test is ceiling-limited. With lidar at 0.99, the largest possible gain is +0.01, so the +0.05 gate could not be met. It is uninformative about a gain, not evidence against one.
-- Only 60 pads are in the clearing test, so it has little power.
-- DEP well status (for example orphan-list wells) shows no radar signal beyond lidar. Only 9 pads sit on orphan-list wells, too few to score.
+**What it means.** A target now stays in its own pixel. Fixing the placement removed an early pad darkening and an abandoned-well lead, both of which had come from measuring the wrong ground.
 
-### 2. Pits
+**Why we believe it.** The geocoder was proved on NASA's own heights before the lidar went in, and the leftover offset has a physical cause (dry air).
 
-- NISAR against decoys scores 0.829 with the first design. It falls to 0.568 once decoys take the pit's own footprint and matched incidence.
-- That drop mixes two changes. The match changed, and the pit subset shrank from 489 to 173. On one fixed set of 173 pits the NISAR score reads 0.811 on the full set, 0.756 on the 173 pits with the original decoys and 0.643 with the shape and incidence decoys (repeat-averaged scores). About one third of the drop is sample, two thirds is decoy design. The radar stays above chance, and adds nothing to lidar in any row.
-- A frozen model trained on 9t pits was tested on 36 pits of tile 613590. NISAR alone scored 0.658, rich lidar 0.881 and the combination 0.865. The gate failed.
-- The gain over rich lidar was -0.017, with a bootstrap interval of -0.055 to +0.020. The gate of +0.05 was not met, and a smaller gain is not excluded.
-- Rich lidar at 0.881 left room for the gate, so this is the one test that could clearly fail.
-- The three predictions written before the run all held. The pre-registration covers this classifier only, since 613590 pits had been scored by earlier tests. Saved row predictions are a 2026-11-03 rerun that reproduces the original numbers. Gain -0.017, block bootstrap 95% -0.055 to +0.020. This excludes +0.05 for these 36 pits. It is not proof of equivalence or a bound for other regions. The pre-registration is `nisar/docs/iterations/nisar_heldout_613590_prereg.md`.
-- There is no pad held-out test, because 613590 has no pad annotations.
+**Why it is not settled.** The check uses the same simulation that set the offsets. One building passes, but a building is far bigger than a wellhead and sits in the open. No surveyed point exists on the block.
 
-### 3. Combining radar and lidar
+---
 
-- Repeated cross-validation (10 repeats) gives a gain over lidar of -0.01 to +0.003.
-- Block-clustered band tests cut the pad bands that look significant from 229 to 20, and the local-decoy bands from 137 to 0.
-- The lidar U-Net was retrained with an isolated sampler so it cannot read held-out pixels. At the F1-selected threshold its recall at IoU 0.3 is 0.872 and its precision is 0.592, which gives an F1 of about 0.705. (An earlier version of this file called 0.888 the F1. That is the original sampler's recall.)
-- Fusion with the U-Net score gives NISAR plus U-Net 0.995 against U-Net alone 0.999. This is ceiling-limited. The largest possible gain is +0.001.
-- The radar alone separates the U-Net's true pad candidates from its false ones at AUC 0.72. The score alone does this at 0.849. Score plus radar gives 0.831, which is lower. That may be overfitting on a small sample. It does not show the radar has zero information.
-- Precision at 70% recall changes by +0.034, with an interval from -0.008 to +0.061. The honest reading is no detectable gain, with a gain of up to about 0.06 not excluded.
-- Repeated cross-validation puts the gain near zero, which argues against the +0.05 gate. It does not exclude a smaller benefit.
+## 3. Pit and pad brightness
 
-The radar carries some information by itself. These tests found no reliable extra information beyond lidar. They do not prove the radar is fully redundant.
+Excess: the median of each feature's brightness minus its ring, beyond the same at its control spots. Negative means darker. Swap test, 40 control spots per site.
 
-### 4. What the radar sees
-
-The question was whether returns come from the ground, the tree tops or the vegetation in between. We compared whole-tile 50 m block averages of the radar with lidar and Sentinel-2 optical layers.
-
-Share of HV variance explained (R²). These are descriptive fits. Each is an ordinary least squares fit scored on the same blocks it was fitted on, so they are not validated predictive performance. The lidar terms are canopy height, canopy cover, ground slope and ground elevation, all entered linearly. The optical terms are NDVI for June, September and October, the June-minus-October NDVI change, a moisture index and near-infrared.
-
-| Area | Optical only | Lidar only | Both |
-|---|---|---|---|
-| Whole tile | 0.52 | 0.04 | 0.54 |
-| Closed canopy (cover > 0.8) | 0.22 | 0.17 | 0.33 |
-| Open ground (cover < 0.25) | 0.82 | 0.26 | not reported here |
-
-- HV correlates with June NDVI at +0.47 overall, +0.35 in closed canopy and +0.66 in open ground.
-- HV also correlates with the June-minus-October NDVI change at +0.39. That change marks leaf-dropping stands.
-- HH shows the same pattern, weaker. Optical explains 0.42 and lidar 0.03.
-- Shifting the optical by 4 pixels (40 m at 10 m pixels) moves the correlation by only 0.03. This is a weak check. The 50 m block averaging absorbs most of such a shift, so it cannot show that small features are aligned.
-- Lidar canopy height explains almost none of the radar variance in this analysis.
-- In closed canopy, adding lidar to the optical layers raises R² from 0.22 to 0.33. That is a meaningful descriptive contribution. It is not proof of ground scattering.
-- Ground elevation was the strongest lidar term in closed canopy. The follow-up audit (section 5) shows this was terrain illumination. Adding the simulated terrain gain to the lidar layers lifts held-out R² in closed canopy from 0.07 to 0.57. An earlier version of this file guessed it meant stand type. That guess was wrong.
-
-What this supports: HV co-varies more with optical vegetation indices than with lidar canopy height, at 50 m, on this tile.
-
-What it does not support:
-- It does not show that the return comes mostly from vegetation or that the radar cannot see the forest ground. The ground and canopy contributions were not separated, and correlation with optical does not give an energy split. Shared moisture, land cover and terrain effects can create the same association.
-- It does not show the radar ignores canopy height in general. L-band HV is known to saturate at moderate biomass. Mature hardwood stands are probably past that point, so height would explain little inside closed canopy whatever the scattering mechanism. The height result may be saturation, not a response to vegetation type.
-- The whole-tile lidar R² of 0.04 was checked. On unseen 1 km squares, canopy cover alone gives a negative R² with both a linear and a gradient-boosting fit. A nonlinear cover effect is not hiding in it.
-- Optical NDVI also carries an open-versus-forest signal, so "optical only" partly measures structure.
-- June 2026 minus October 2025 mixes seasonal and interannual differences.
-
-### 5. Follow-up checks (2026-10-27, after two outside reviews)
-
-Tables, scripts and reproduce commands: `nisar/docs/iterations/nisar_followup_checks_9t.md`. Scores here are averaged over repeated cross-validation runs. Near-chance scores read slightly higher than single runs.
-
-**Where lidar is weak (pads, 633 against matched decoys).**
-
-| Subset | Pads | Rich lidar | NISAR + rich lidar, gain (95% interval) |
-|---|---|---|---|
-| U-Net missed | 47 | 0.907 | +0.001 (-0.014, +0.026) |
-| In canopy (cover > 0.5) | 277 | 0.980 | 0.000 (-0.007, +0.006) |
-| Lidar-weak quartile | 159 | 0.880 | +0.015 (+0.003, +0.036) |
-
-- The lidar-weak gain is one of six subsets and is 30% of the gate. In the local-decoy design it is +0.003 (-0.026, +0.029). A control with shuffled radar rows gives -0.001. The tile-wide design rewards place (below), so this gain is not credited to the radar.
-- A first definition of "missed" at probability 0.3 was wrong. Neighbouring pads merge into one blob and fall below IoU 0.3, so 30% looked missed. At 0.5, 7.4% are missed.
-- Pads that lidar cannot see at all are not in the labels, so none of this covers them.
-
-**Radar against optical, no lidar features.**
-
-| Feature set | Against matched decoys (633) | Against other clearings (60) |
-|---|---|---|
-| NISAR all bands | 0.622 | 0.795 |
-| Sentinel-2 | 0.840 | 0.781 |
-| NISAR + Sentinel-2 | 0.834 | 0.809 |
-| NISAR six plain backscatter layers | 0.462 | 0.524 |
-
-- Radar adds nothing to Sentinel-2 (-0.006, interval -0.020 to +0.020, and +0.029, interval -0.046 to +0.118).
-- Against clearings the two tie. 60 pads cannot separate them.
-- The radar's 0.80 comes from its texture bands. The plain backscatter layers score near chance.
-- The matched-decoy design still uses lidar cover and slope to choose decoys.
-
-**Why the tile-wide score is 0.64.**
-
-| Decoy distance | 100 to 500 m | 1 to 1.5 km | 2.5 to 3.5 km | over 3.5 km |
+| Feature | Measure | Excess (dB) | 95% interval | Swap p |
 |---|---|---|---|---|
-| NISAR | 0.44 | 0.53 | 0.68 | 0.71 |
-| Sentinel-2 | 0.72 | 0.60 | 0.85 | 0.91 |
-| Map x/y | 0.38 | 0.65 | 0.92 | 0.96 |
+| Pits (506) | Summer HV | **+0.21** | +0.13 to +0.28 | <0.001 |
+| Pits | Summer HH | +0.03 | −0.09 to +0.14 | 0.45 |
+| Pits | Fall HH | +0.01 | −0.14 to +0.14 | 0.90 |
+| Pits | Fall HV | +0.11 | +0.01 to +0.18 | 0.06 |
+| Pads (650) | Fall HH | **−0.13** | −0.17 to −0.06 | <0.001 |
+| Pads | Fall HV | **−0.11** | −0.16 to −0.07 | <0.001 |
+| Pads | Summer HH | +0.03 | −0.02 to +0.08 | 0.20 |
+| Pads | Summer minus fall, HH | +0.17 | +0.10 to +0.21 | <0.001 |
 
-- Pads sit in particular parts of the tile. Far ground differs in stand type and setting. The radar sees that difference, not the pad.
-- Sentinel-2 explains at least as much at every distance. The radar adds nothing to it.
+**How stable these are.** Across the first run, slope-matched control spots, terrain flattening, per-track scoring and 40 control spots:
+- pads in fall HH stay at −0.12 to −0.15 dB;
+- pits in summer HV stay at +0.16 to +0.21 dB.
 
-**Terrain and registration.**
-- The radar set already holds terrain-flattened HH and the simulated terrain gain for each track. Adding flattened HV changes no score by more than 0.002.
-- A test of registration from lidar objects (9,592) against steady bright radar points found no peak. This neither confirms nor refutes the 10 m residual. The object set is probably mostly shrubs and tree edges. No shift was applied.
-- In closed forest the terrain gain explains most of raw HV (held-out R² 0.57 with lidar). After flattening, lidar explains 0.19, optical 0.16 to 0.24, both 0.35 to 0.43. More than half stays unexplained.
+**What the pit signal may be.**
+- A clean canopy gap would lower HV, not raise it. So a gap alone does not explain it.
+- Likely causes are shrubs or rough canopy edges around old pits, bounce between pit banks and trunks, or a pit wall that faces the radar.
 
-**Optical audit.**
-- The scene metadata confirm the reflectance offset is already removed (boa offset applied, all three scenes). The June scene has no cirrus. Same-year optical gives the same R² as the version with October.
-- On unseen 1 km squares, optical explains 0.44 to 0.55 of HV over the tile. Lidar layers alone explain under 0.02. The optical lead holds.
+**What the pad signal may be.**
+- In fall, bare trunks in the ring give strong trunk-ground double bounce in HH. A cleared pad has no trunks, so it reads darker.
+- That fits the season: summer shows no pad contrast.
 
-**Pad test on a second tile.** Blocked by missing labels. 161 candidates for review are in `nisar/results/613590/nisar_pad_review_candidates_613590.gpkg`. The plan is fixed in section 6 of the iteration doc.
+**Limit.** Every contrast is a few tenths of a dB, far below what one site can show against speckle. They are pooled evidence, not a per-site marker. Fall rests on 2 or 3 dates per track.
 
-### 6. Signal quality
+### 3.1 Date by date, and rain
 
-- The data are single-look speckle (equivalent number of looks about 0.85). Neighbouring pixels correlate at 0.38.
-- The impulse response is 3.9 m in slant range (about 5.3 to 6.2 m on the ground) by 5.7 m in azimuth, from bright uncontrolled scatterers.
-- Occupied bandwidth is 31 to 33 MHz against a nominal 40 MHz. We found no radio interference.
-- Per-date HV offsets have a standard deviation of 1.1 to 1.8 dB between dates. Normalising each date changes no AUC by more than 0.015.
-- Line-of-sight motion was kept exploratory. Removing it changes AUC by -0.005 and +0.010.
+| Dates | n | Median pad excess, HH (dB) |
+|---|---|---|
+| Summer | 19 | −0.00 (dates scatter ±0.08) |
+| 29 Sep to 4 Nov | 10 | −0.29, all 10 negative, all 3 tracks |
+| 7 to 16 Nov | 3 | +0.08 (7 Nov is +0.41) |
 
-## Caveats
+| Rain check | Result |
+|---|---|
+| Rain the night before against per-date excess, all dates | Spearman +0.63 (32 dates) |
+| Summer wet (≥ 1 mm) against dry | +0.06 against −0.05 dB, p 0.004 |
+| 29 Sep to 4 Nov | All 10 dates under 1 mm the night before |
+| 7 Nov | 2.7 mm that night, 10 mm over 3 days |
+| Dry fall against dry summer | −0.29 against −0.05 dB, p 0.0004 |
 
-- The tile-wide pad score (0.64) is a place effect (distance bands, section 5). It should not be quoted as a NISAR result.
-- Pad and clearing tests have small samples (about 60 pads in the clearing test, 47 pads the U-Net missed).
-- The weak-lidar subsets are six looks at the same data with no multiplicity correction.
-- The optical comparison uses one scene per season. September NDVI is saturated (above 0.95) and carries no information, so the signal comes from June.
-- The radar and optical both reflect vegetation. The comparison shows correlation, not cause.
-- The data are beta and provisional, with per-track brightness offsets.
-- There is no calibrated HV noise floor.
-- The annotations were drawn from lidar, and the lidar dates to 2019. The tests show recovery of lidar-visible features. They are weaker evidence about independently verified wells or features changed since 2019.
-- A registration error of about 10 m is two radar pixels. It is substantial for pit-scale targets, and we have not corrected it. The point-target test to confirm it was null and uninformative.
-- Several tests are ceiling-limited. The pad clearing test (lidar 0.99) and the U-Net fusion (0.999) could not have met the +0.05 gate.
+**What it means.**
+- Wet ground brightens pads against forest. Bare soil wets at once and reflects more at L-band.
+- The clean fall darkening ran through a dry spell, and the 7 Nov reversal is a rain date.
+- With rain held equal, fall pads are still darker by about 0.24 dB.
+- So the pad pattern is roughly half wet ground, half season.
 
-## Mistakes caught along the way
+**Limit.** The 29 Sep to 4 Nov window was picked after looking, so its p-values describe rather than prove. Gauges are a few km away and report daily, not at pass time.
+**Test stated in advance.** Pads should read dark on dry dates in September to November 2027.
 
-- The pad and pit scores were first inflated by decoys that differed from targets in more than location. The corrected design is the one reported here.
-- The U-Net sampler could read held-out pixels. It was fixed and the fusion rerun.
-- `skew7` and `kurt7` were not true window moments. They were fixed, and the headline moved by 0.005 or less.
-- In the optical test we first masked thin cirrus, which removed most of the September scene. We then subtracted a reflectance offset these scenes do not use, which pushed NDVI above 1. Both were fixed.
-- We first said the radar "follows the terrain" and then that it "looks like trees". Neither held up against the numbers.
-- The first version of this file called 0.888 the isolated U-Net's F1. It is the original sampler's recall. The isolated F1 is about 0.705.
-- A first "U-Net missed" definition at probability 0.3 counted merged blobs as misses (30% missed). It was redone at 0.5 (7.4%).
-- We guessed that the ground-elevation term in closed forest meant stand type. The audit shows it was terrain illumination.
+### 3.2 Natural hollows
 
-## Not done
+The 89 well-free hollows read **+0.09 dB** in summer HV (95% interval −0.29 to +0.41).
 
-The seven follow-up checks are run (section 5). What remains:
+**What it means.** That sits between zero and the pit value and includes both. With 89 hollows the test cannot tell whether the pit signal marks wells or any wet dip. A second lidar block with more hollows would settle it.
 
-- A pad held-out test on a second tile with independently verified pads. It needs labels. Review the 161 candidates in `nisar/results/613590/nisar_pad_review_candidates_613590.gpkg`.
-- A registration estimate that works. The lidar-object test was null. It needs surveyed structures or corner reflectors.
-- A larger set of pads against other clearings. At 60 pads, radar and Sentinel-2 tie.
-- Pit decoys with footprint matching alone and incidence matching alone.
-- Pads that lidar cannot see at all (the labels come from lidar), and old or revegetated pads with known ages.
-- A split of ground and canopy return. R² does not give one.
-- A calibrated HV noise floor, and line-of-sight motion as connected-network displacement.
-- Change detection through time, and spring dates (flooded-forest double bounce).
-- Any S-band data.
+### 3.3 Pool pits
 
-## Files
+23 of 500 pits qualify as pool pits. No measure separates them from other pits (all p above 0.19).
+**Why no answer.** With 23 sites, a few tenths of a dB cannot be told from chance. The lidar is from 2019, so a pool then may not be a pool now.
 
-- Methods and file list: `nisar/docs/NISAR_METHODS.md`
-- All check tables: `nisar/docs/iterations/nisar_checks_9t.md`
-- Follow-up checks, all tables and reproduce commands: `nisar/docs/iterations/nisar_followup_checks_9t.md`
-- Follow-up results: `nisar/archive/prediction/results/9t/nisar_pad_weak_lidar_auc_9t_slc_cv5_iso_tau0p50.csv`, `nisar_pad_radar_vs_optical_auc_9t_slc.csv`, `nisar_pad_distance_bands_auc_9t_slc.csv`, `nisar_pit_fixed_subset_auc_9t_slc.csv`, `nisar_vs_optical_heldout_r2_9t_slc.csv`, `nisar_registration_points_shift_9t_slc.csv`
-- Follow-up scripts: `nisar/archive/prediction/code/_nisar_weak_lidar_9t.py`, `_nisar_radar_vs_optical_pads_9t.py`, `_nisar_pad_distance_bands_9t.py`, `_nisar_pit_fixed_subset_9t.py`, `_nisar_vs_optical_heldout_9t.py`, `_nisar_hvflat_9t.py`, `_nisar_registration_points_9t.py`
-- Held-out pre-registration: `nisar/docs/iterations/nisar_heldout_613590_prereg.md`
-- Radar against canopy and terrain: `nisar/results/9t/nisar_vs_canopy_corr_9t_slc.csv`
-- Radar against optical: `nisar/results/9t/nisar_vs_optical_corr_9t_slc.csv`
-- Figure, radar against canopy height: `nisar/results/9t/figures/nisar_vs_canopy_hexbin_9t_slc.png`
-- Figure, one 1 km window (NDVI, HV, canopy height, hillshade): `nisar/results/9t/figures/nisar_vs_optical_window_9t_slc.png`
-- Cross sections: `data/9t/results/cross_sections/figures/cross_section_line4_ground_canopy_nisar_9t.png` and `cross_section_nisar_all_lines_hh_hv_canopy_9t.png` in the same folder
-- 613590 held-out pit results: `nisar/results/613590/nisar_pit_heldout_*_613590_slc`
-- Scripts: `nisar/code/s5_eval/_nisar_vs_canopy_9t.py`, `_nisar_vs_optical_9t.py`, `_nisar_pad_fp_screen_9t.py`, `_nisar_feat_heldout_9t.py`
-- Commits on `reorg/phase4`: `30cccb8` (checks), `80d6a1b` (canopy test), `ed5ba4a` (optical comparison)
+---
+
+## 4. Steel at drawn pads
+
+Share of pads, and of their matched control spots, with a steady bright pixel within the pad plus 5 m.
+
+| Screen | Pads | Control spots | p |
+|---|---|---|---|
+| First run, pooled, canopy-matched (Fisher test) | 19.3% | 16.6% | 0.12 |
+| Slope-matched, any track (469 pads) | 19.6% | 14.1% | 0.0009 |
+| Plus terrain flattening, any track | 12.6% | 10.1% | 0.065 |
+| Plus HH/HV filter, any track | 11.7% | 9.6% | 0.096 |
+| Sub-look coherence score | AUC 0.505 | | 0.26 |
+| Composite score | AUC 0.48 | | 0.74 |
+
+AUC is the chance that a pad scores higher than one of its control spots. 0.5 means the score cannot tell them apart.
+
+**By track, after flattening.**
+
+| Track | Pads | Control spots | p |
+|---|---|---|---|
+| 26 | 6.4% | 4.6% | 0.067 |
+| 90 | 6.2% | 3.5% | 0.007 |
+| 162 | 1.9% | 3.7% | 0.99 |
+
+**What happened, in order.**
+1. Matching control spots on slope made pads look *stronger*: a 5.5-point lead, p 0.0009. Slope-matched controls sit on hillsides too, but the pad's own cut bank is steeper and faces the radar.
+2. Dividing out terrain lighting cut the lead to 2.5 points. Most of what looked like steel was the lit cut bank beside the pad. Steel on the flat pad floor would have survived that correction.
+3. Neither filter meant to separate steel from forest separated pads from control spots.
+4. Tracks 90 and 162 look in the same direction, yet only 162, the most oblique at 47°, reverses. That points to an incidence-angle or canopy-path effect, not steel on the surface.
+5. About 20 steel tests were run. Only the raw slope-matched result passes a Bonferroni correction, and flattening removes it.
+
+**What it means.** The residual is borderline. It could be cut-bank lighting the correction missed, or a few pads with hardware. The data rule out "most pads hold a steady bright target". They do not rule out "a few pads with large equipment do".
+
+**Why a few could hide.** Control spots are hit about 10 to 17% of the time, because a pad covers about 70 pixels. Leaf-on photos show equipment on only 3 or 4 of 60 open pads. A real 3 to 6% hardware rate would be buried under that background.
+
+---
+
+## 5. Steel at DEP well points: uninformative
+
+| Well group | Wells | Hit, any track | Control spots | p |
+|---|---|---|---|---|
+| Active | 617 | 1.3% | 1.8% | 0.49 |
+| Plugged | 271 | 0.4% | 0.9% | 0.71 |
+| Abandoned | 174 | 1.1% | 1.2% | 1.00 |
+
+**Why uninformative, not negative.**
+
+| DEP group | Wells | Inside a drawn pad | Median distance to pad edge |
+|---|---|---|---|
+| All | 1,068 | 25% | 36 m |
+| Active | 616 | 33% | 29 m |
+| Plugged | 271 | 18% | 43 m |
+| DEP abandoned list | 151 | 10% | 47 m |
+
+- The 6 m circle around a DEP point mostly lands on forest beside the well.
+- So the test checks DEP points, not wellheads. The drawn-pad test (section 4) is the one that counts.
+
+---
+
+## 6. Why a wellhead is hard to see, even in the open
+
+1. **Too weak against the forest.** A 5 × 5 m forest pixel at about −8 dB holds about +6 dBsm of clutter. Passing the 6.5 to 7.2 dB rule needs a target of roughly +13 to +16 dBsm, about a 1.5 to 2 m corner reflector or a tank battery. A 15 to 20 cm casing 1 m high falls short unless it forms a clean corner with the ground.
+2. **Wrong polarisation for a pipe.** NISAR collects HH and HV over North America, not VV. A vertical pipe couples weakly with HH.
+3. **No steel left.** Plugged casings are cut or buried. Pumpjacks move between passes, which breaks steadiness.
+4. **Trees block the view.** Leaf drop can make a real target under canopy look unsteady.
+5. **Too few dates.** The 0.25 steadiness cutoff was designed for about 30.
+
+The data cannot yet tell causes 3 to 5 apart.
+
+---
+
+## 7. Pad coherence
+
+| Control spots | Pad pairs | Events | Expected from control spots | Swap p |
+|---|---|---|---|---|
+| Canopy only (first run) | 18,172 | 220 | 182 | 0.007 |
+| Canopy and slope | 18,200 | 205 | 182 | 0.056 |
+
+**What it means.** Pads lose coherence slightly more often than control spots, but with slope-matched controls the result is borderline. 46% of first-run events fell on pads with an active DEP well, against 35% of all pads. No dated well activity exists to test that. Vegetation, traffic and weather are all plausible.
+
+---
+
+## 8. Motion
+
+| Test | Result | What it means |
+|---|---|---|
+| Pit interferograms, 28 pairs | Pit against ring −0.24 mm HH (95% interval −0.43 to −0.02) | Not motion. One pair's noise is about 5.6 mm, and soil moisture alone shifts L-band phase this much (De Zan et al., 2014) |
+| Slope motion, tracks 90 and 162 | Agreement r = 0.33 (0.20 to 0.45). Steep slopes move −5.9 mm facing east, −8.1 mm facing west, −8.0 mm facing north or south | Not creep. Creep must flip sign with aspect, and it does not. One sign everywhere fits a summer-to-fall change in a layered atmosphere over the valleys |
+
+Track 162 is coherent over only 39% of the block, and only 257 pixels pass the coherence rule on both tracks.
+
+---
+
+## 9. Data checks
+
+### 9.1 Processor version
+
+| Track | HH step, all pixels | Open ground | Closed forest |
+|---|---|---|---|
+| 26 | −0.38 dB | −0.39 | −0.39 |
+| 162 | −0.27 dB | −0.28 | −0.26 |
+| 90 | not measurable (18 Oct is itself 1.0 dB dark) | | |
+
+**What it means.** The step is the same over open ground and forest, so it is a flat gain change. It cancels in every feature-minus-ring contrast, and per-date scaling removes it from steadiness. The fall pad darkening also runs across the switch, so it is not the switch.
+
+### 9.2 Beta dates: not usable
+
+| Test | Result |
+|---|---|
+| 1. Beta against 2026, same date a year apart | 2026 brighter by HH +0.9 dB (SD 0.6) and HV +2.1 dB (SD 1.2), varying by date. Open against forest is uniform (HH −0.05, HV −0.02 dB) |
+| 2. Contrasts with beta seasons (NASA placement) | Pads darker in every season. Pits brighter only in beta HH (fall +0.23 dB) |
+| 3. Steel with beta added (NASA placement) | Steady bright pixels fell from about 10,400 to about 200; wells 0 to 0.3% hits |
+| 4. Season or beta? | At steady 2026 targets, beta read 5.5 to 7.7 dB dimmer. The brightest beta pixel within 15 m matched to 0.2 dB. Targets are there, about one pixel away |
+| 5. Beta on the lidar ground | Shifts of 2 to 4.6 m. Steady targets still 1 to 3 dB dimmer (track 90 1.0, track 162 1.3 to 2.0, track 26 3.1). Beta shows no pad signal (fall +0.04, winter −0.04 dB) |
+
+**Decision.** Not usable in their current form. Brightness is off by 1 to 2 dB with a date-varying error. Steady targets read 1 to 3 dB off even on the lidar, which breaks the steel screen. Their pad contrast disagrees with 2026. And every beta date is a year earlier and mostly winter, so ground change and processing cannot be told apart.
+
+---
+
+## 10. What did not work, and what we learned from it
+
+| What | What went wrong | What we changed |
+|---|---|---|
+| October prediction design | Scores of 0.71 to 0.88 came from location, optimistic cross-validation and mismatched sample sizes | Archived. The question became contrasts at known sites |
+| NASA placement | 8 to 12 m off under canopy | Our own geocoder on lidar ground |
+| Canopy-only control spots | Pads sat on different slopes from their controls | Matched on canopy and slope |
+| Pooled Fisher test | Counts were not independent across tracks | Matched swap test |
+| Datum | Vectors 1.3 m off the radar grid | Routed through ITRF2014 |
+| Steadiness | N standard deviation, 7% low at 8 dates | N−1, with per-date scaling |
+| Slope motion | Assumed a right-looking radar | Left-looking geometry; now read as atmosphere |
+| 15 m hit radius | Set before lidar placement | 6 m |
+| Downloader | Missed the standard collection, so late October and November | Searches all three collections |
+| Fall pit contrast of +0.25 dB | Came from beta dates | Withdrawn |
+| Building placement check | Labels from processing were never reviewed; almost no buildings sit inside the lidar | Dropped 2026-11-29 |
+| Strongest-40 target labels | Assigned by eye, never reviewed by the project lead | Not used as evidence |
+
+---
+
+## 11. Limits, needs and next steps
+
+**Limits.**
+- 8 to 12 dates per track, 2 or 3 in fall.
+- Placement is not checked against a surveyed point.
+- Only 469 of 650 pads had five slope-matched control spots. Road access is not matched.
+- No VV polarisation over North America.
+- L-band phase can lose stability under leaves within 12 days.
+- The 2019 lidar may not show the ground as it is now.
+- Nothing has been checked against hardware on the ground.
+
+| Next step | Why |
+|---|---|
+| Keep collecting NISAR dates on all three tracks (first priority) | The steel screen was built for 20 to 30 dates; each 12-day pass adds one per track at no cost |
+| Pads labelled with and without hardware from leaf-off imagery | The only way to test a steel detector against a known answer |
+| A second lidar block with more natural hollows | Settles whether pit brightness marks wells or dips |
+| A corner reflector or surveyed point | An independent placement check |
+| Dry fall dates in 2027 | Tests the season half of the pad result, stated before the data exist |
+| Persistent-scatterer motion | Needs about 20 dates per track |
+
+**Withdrawn from earlier versions** (dates before June 2026 or areas outside the training block): the fall HH pit contrast of +0.25 dB, winter pad brightness and coherence, the 8 wet and 5 dry reference pits, the 346-band feature set and its PCA, 613590 / Warren / McKean results, and the Sentinel-1 cross-check on 2017 to 2026 dates.
+
+---
+
+## 12. Result files
+
+| Result | File |
+|---|---|
+| Placement | `nisar/results/9t/nisar_lidar_sim_match_summary_coregabs_k010_9t.json` |
+| Pit and pad brightness, matched and 40-control | `nisar/results/9t/v2/nisar_gslc_stack_pad_pit_vs_decoy_summary_by_season_matched_9t_slc_5m.csv`, `..._swap40_9t_slc_5m.csv` |
+| Per date and rain | `nisar/results/9t/nisar_pad_season_per_date_9t_slc.csv`, `nisar/results/9t/nisar_pad_weather_per_date_9t.csv` |
+| Hollows | `nisar/results/9t/v2/nisar_gslc_stack_pad_pit_vs_decoy_summary_by_season_hollows_floor10_matched_9t_slc_5m.csv` |
+| Pool pits | `nisar/results/9t/nisar_pit_pool_radar_9t.csv` |
+| Steel at pads | `nisar/results/9t/v2/nisar_steel_pads_v2_tests_9t_slc.csv` |
+| Sub-look | `nisar/results/9t/v2/nisar_sublook_summary_9t.json` |
+| Steel at DEP points | `nisar/results/9t/nisar_steel_summary_9t_slc.json` |
+| DEP distance to pads | `nisar/results/9t/nisar_dep_well_pad_distance_9t.gpkg` |
+| Pad coherence | `nisar/results/9t/v2/nisar_pad_change_matched_summary_9t_slc.json` |
+| Motion | `nisar/results/9t/nisar_gslc_interferogram_pits_vs_decoys_win3_9t_slc_5m_summary.json`, `nisar/results/9t/nisar_slope_motion_summary_9t_slc.json` |
+| Processor step | `nisar/results/9t/nisar_processor_step_summary_9t_slc.json` |
+| Beta tests | `nisar/results/9t/*_beta*` |

@@ -327,7 +327,7 @@ These used dates before June 2026 or areas outside the training block, so they a
 | Pad coherence | `nisar/results/9t/v2/nisar_pad_change_matched_summary_9t_slc.json` |
 | Steel at pads, flattening, filters | `nisar/code/s5_eval/_nisar_steel_pads_v2_9t.py`, `nisar/results/9t/v2/nisar_steel_pads_v2_tests_9t_slc.csv` |
 | Terrain flattening test | `nisar/code/s5_eval/_nisar_flatten_gain_test_9t.py` |
-| Sub-look coherence | `nisar/code/s5_eval/_nisar_sublook_9t.py`, `nisar/results/9t/v2/nisar_sublook_summary_9t.json` |
+| Sub-look coherence | `nisar/code/s7_analysis/_nisar_sublook_9t.py`, `nisar/results/9t/v2/nisar_sublook_summary_9t.json` |
 | Steel at wells | `nisar/code/s5_eval/_nisar_steel_9t.py`, `nisar/results/9t/nisar_steel_summary_9t_slc.json` |
 | Beta tests | `nisar/code/s7_analysis/_nisar_beta_gate_9t.py`, `_nisar_beta_year_pairs_9t.py`; `nisar/results/9t/*_beta*` |
 | Pool pits | `nisar/results/9t/nisar_pit_pool_radar_9t.csv` |

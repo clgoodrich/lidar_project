@@ -6,6 +6,14 @@ Append-only record of every processing decision, parameter choice, and run
 result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
+## 2026-11-30 — NISAR: old findings/methods archived; new ones written
+
+- Archived (tools/apply_moves.py, phase `nisar_docs_archive_20261130`): `nisar/docs/NISAR_FINDINGS.md` → `nisar/archive/prediction/NISAR_FINDINGS_prediction_20261027.md`; `nisar/docs/NISAR_METHODS.md` → `nisar/archive/prediction/NISAR_METHODS_prediction_20261026.md`; `nisar/writeup/nisar_project_status_brief.md` → `nisar/archive/prediction/nisar_status_brief_prediction.md`. Why: October prediction-era records using beta dates and NASA placement.
+- New `nisar/docs/NISAR_METHODS.md`: every step with what / how / why / limit, scripts, thresholds and sources, software and data volume.
+- New `nisar/docs/NISAR_FINDINGS.md`: every current result with what it means, why we believe it, what did not work, limits and next steps. Numbers taken from NISAR_PROCESS_AND_OUTCOMES.md and the technical write-up (newest: pits +0.21 dB summer HV, pads −0.13 dB fall HH, hollows +0.09 dB, steel 19.6/14.1 → 12.6/10.1, coherence 205 vs 182 p 0.056, placement 46/48).
+- Fixed the sub-look script path in NISAR_PROCESS_AND_OUTCOMES.md (s7_analysis, not s5_eval).
+
+---
 
 ## 2026-11-30 — NISAR technical docs brought up to date
 

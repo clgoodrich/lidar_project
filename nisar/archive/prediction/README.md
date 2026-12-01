@@ -29,3 +29,9 @@ Each script adds `nisar/code/s5_eval` to the path, so it still imports the share
 Run from the repository root, for example `python nisar/archive/prediction/code/_nisar_feat_heldout_9t.py --slc`.
 Reruns write to `nisar/results/<area>/`, not back into this folder.
 The import of every script was checked after the move. Full reruns were not.
+
+## Added 2026-11-30
+
+- `NISAR_FINDINGS_prediction_20261027.md`, `NISAR_METHODS_prediction_20261026.md` and `nisar_status_brief_prediction.md` are the October records, kept as written. They use beta dates and NASA placement, so their numbers should not be quoted.
+- The current documents reuse the names `nisar/docs/NISAR_FINDINGS.md` and `nisar/docs/NISAR_METHODS.md`.
+- Moves logged under phase `nisar_docs_archive_20261130` (ledger `docs/_ledgers/nisar_docs_archive_20261130_moves.csv`).

@@ -1,0 +1,4 @@
+phase,old_path,new_path,reason
+nisar_docs_archive_20261130,nisar/docs/NISAR_FINDINGS.md,nisar/archive/prediction/NISAR_FINDINGS_prediction_20261027.md,"October prediction-era findings, superseded; archived 2026-11-30 at user request"
+nisar_docs_archive_20261130,nisar/docs/NISAR_METHODS.md,nisar/archive/prediction/NISAR_METHODS_prediction_20261026.md,"October prediction-era methods, superseded; archived 2026-11-30 at user request"
+nisar_docs_archive_20261130,nisar/writeup/nisar_project_status_brief.md,nisar/archive/prediction/nisar_status_brief_prediction.md,"prediction-era status brief, superseded; archived 2026-11-30 at user request"
