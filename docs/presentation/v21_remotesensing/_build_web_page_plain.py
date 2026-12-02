@@ -184,18 +184,20 @@ LABELS = side("what-we-drew", "What we drew by hand",
               figure("assets/label_overview_training_block.png",
                      "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
                      "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
+shutil.copy(D / "figures" / "nisar_polarizations_training_block.png", ASSETS / "nisar_polarizations_training_block.png")
 EXTRA = sec("extra-checks", "Extra checks: optical and radar",
             '<p>Two side checks, neither used in the model.</p>'
             '<h3>Leaf-off optical imagery</h3>'
-            '<p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn outlines in red. '
+            '<p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn roads in red and pits in white. '
             'Lidar gives the shape of the ground; leaf-off imagery could add what covers it. We have not yet tested this.</p>'
             + figure("assets/leaf_off_google_earth_study_area.jpg",
-                     "Leaf-off imagery of the study area with hand-drawn outlines in red. Imagery: Google Earth, 5 April 2014.",
+                     "Leaf-off imagery of the study area with hand-drawn roads (red) and pits (white). Imagery: Google Earth, 5 April 2014.",
                      "Google Earth leaf-off imagery with hand-drawn outlines")
             + '<h3>NISAR radar</h3>'
             '<p>We also checked the new NISAR L-band radar satellite over the training block (dates from June 2026). Averaged over hundreds of features, pits read about 0.2 dB brighter than matched control spots in summer, '
             'and pads about 0.13 dB darker in fall after leaf drop. These are small but hold under every control we tried. '
-            'They are weak supporting evidence that the drawn features differ from their surroundings. NISAR cannot flag a single well, and some of the early signal turned out to be sunlit hillsides.</p>')
+            'They are weak supporting evidence that the drawn features differ from their surroundings. NISAR cannot flag a single well, and some of the early signal turned out to be sunlit hillsides.</p>'
+            + figure("assets/nisar_polarizations_training_block.png", "NISAR L-band over the training block, summer 2026 mean, 5 m. (a) HH. (b) HV. (c) Composite of HH, HV and their difference. Track 162, bar 1 km.", "NISAR HH, HV and composite"))
 CONCLUSIONS = sec("conclusions", "Conclusions",
                   figure("assets/conclusions_tile616591_window.jpg",
                          "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "

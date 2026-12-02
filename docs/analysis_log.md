@@ -8,6 +8,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 ---
 
 
+
+## 2026-12-01 - Web page: NISAR polarization figure, new optical screenshot
+
+- New figure `docs/presentation/v21_remotesensing/figures/nisar_polarizations_training_block.png` (script `docs/presentation/v21_remotesensing/_fig_nisar_pol.py`): summer 2026 mean (post-June only), track 162, 5 m; HH, HV, and composite (HH, HV, HH minus HV). Source rasters `nisar/derived/9t/nisar_slc_lidar_5m/nisar_{hh,hv}_summer_2026_track162_9t_slc_5m.tif`. Added to the "Extra checks" section of the web page.
+- Optical figure rebuilt from the updated Google Earth screenshot; caption now says roads red, pits white (read from the image, to confirm).
+
 ## 2026-12-01 - Pit shape figure: left panel on RRIM
 
 - `docs/presentation/figures_30to45min/_median_pit_plan_view_9t.py` now draws the left panel on the training-block RRIM (`data/9t/derived/05/rrim_openness_9t_05.tif`) instead of grey hillshade, titled "Red relief image map". Output `docs/presentation/figures_30to45min/v6/median_pit_plan_view_9t_05.png`; 10-minute deck and web page rebuilt.
