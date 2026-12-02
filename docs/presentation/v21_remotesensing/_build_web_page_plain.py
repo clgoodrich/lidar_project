@@ -131,7 +131,7 @@ CAPS = {
     "The Problem": "An oil field in western Pennsylvania in the 1800s.",
     "Pipeline Overview": "Processing pipeline, from lidar to candidate polygons.",
     "Step 1: terrain derivatives": "Eleven views of one hillside. Blue borders mark the seven layers fed to the U-Net.",
-    "Why we drew our own labels": "DEP well records plotted on lidar hillshade.",
+    "Why we drew our own labels": "DEP well records plotted on a red relief image map (RRIM) from bare-earth lidar. Blue dots are records; the two yellow dashed rings mark records with no pit within 50 m.",
     "Measured pit morphology": "Measured pit shape. The median pit is 0.54 m deep, 15.3 m across the rim and 5.8 m across the floor.",
     "Preprocessing — the spatial block split": "The training block cut into 375 m squares. Each square is assigned whole to train, validation, test or unused.",
     "Model building — the network": "U-Net: seven terrain channels in, three classes out.",
@@ -184,13 +184,18 @@ LABELS = side("what-we-drew", "What we drew by hand",
               figure("assets/label_overview_training_block.png",
                      "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
                      "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
-LEAFOFF = sec("leaf-off-optical", "Optical imagery in leaf-off conditions",
-              '<p>Leaf-off optical imagery may give a second way to characterize these features. With the canopy bare, the same pads, roads and pits are often visible in an ordinary aerial image, '
-              'as in this Google Earth view from April 2014 with our hand-drawn outlines in red.</p>'
-              '<p>Lidar gives the shape of the ground. Leaf-off imagery could add what the surface is covered with, such as bare soil, vegetation or standing water. We have not yet tested this.</p>'
-              + figure("assets/leaf_off_google_earth_study_area.jpg",
-                       "Leaf-off imagery of the study area with hand-drawn outlines in red. Imagery: Google Earth, 5 April 2014.",
-                       "Google Earth leaf-off imagery with hand-drawn outlines"))
+EXTRA = sec("extra-checks", "Extra checks: optical and radar",
+            '<p>Two side checks, neither used in the model.</p>'
+            '<h3>Leaf-off optical imagery</h3>'
+            '<p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn outlines in red. '
+            'Lidar gives the shape of the ground; leaf-off imagery could add what covers it. We have not yet tested this.</p>'
+            + figure("assets/leaf_off_google_earth_study_area.jpg",
+                     "Leaf-off imagery of the study area with hand-drawn outlines in red. Imagery: Google Earth, 5 April 2014.",
+                     "Google Earth leaf-off imagery with hand-drawn outlines")
+            + '<h3>NISAR radar</h3>'
+            '<p>We also checked the new NISAR L-band radar satellite over the training block (dates from June 2026). Averaged over hundreds of features, pits read about 0.2 dB brighter than matched control spots in summer, '
+            'and pads about 0.13 dB darker in fall after leaf drop. These are small but hold under every control we tried. '
+            'They are weak supporting evidence that the drawn features differ from their surroundings. NISAR cannot flag a single well, and some of the early signal turned out to be sunlit hillsides.</p>')
 CONCLUSIONS = sec("conclusions", "Conclusions",
                   figure("assets/conclusions_tile616591_window.jpg",
                          "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
@@ -213,6 +218,8 @@ for n, t, body, imgs, table, notes in sections:
         ln, lb = LIM["a"]
         lb = lb.split("</p>", 1)[1]
         body = body.split("</p>", 1)[1]
+        parts.append(EXTRA)
+        order.append(("extra-checks", "Extra checks: optical and radar"))
         body = body.replace("</ul>", "<li>Test leaf-off optical imagery alongside lidar to characterize features</li></ul>", 1)
         parts.append(sec(f"s{ln}", "Limits and next steps", f'<h3>What this does not say</h3>{lb}<h3>What would move it next</h3>{body}'))
         order.append((f"s{ln}", "Limits and next steps"))
@@ -225,13 +232,14 @@ for n, t, body, imgs, table, notes in sections:
     elif t == "Study Area":
         inner = STUDY + figs_for(t, imgs)
     elif t in SIDE:
+        if t == "Why we drew our own labels":
+            shutil.copy(D / "figures" / "dep_records_rrim_training_block.png", ASSETS / "dep_records_rrim_training_block.png")
+            imgs = ["assets/dep_records_rrim_training_block.png"]
         parts.append(side(f"s{n}", t, body, figs_for(t, imgs)))
         order.append((f"s{n}", t))
         if t == "Why we drew our own labels":
             parts.append(LABELS)
             order.append(("what-we-drew", "What we drew by hand"))
-            parts.append(LEAFOFF)
-            order.append(("leaf-off-optical", "Optical imagery in leaf-off conditions"))
         continue
     else:
         inner = body + figs_for(t, imgs)

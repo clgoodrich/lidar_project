@@ -6,6 +6,12 @@ Append-only record of every processing decision, parameter choice, and run
 result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
+
+## 2026-12-01 - Web page: DEP records on RRIM; optical and NISAR moved to extra checks
+
+- DEP well records figure redrawn on the training-block RRIM (`docs/presentation/v21_remotesensing/figures/dep_records_rrim_training_block.png`, script `docs/presentation/v21_remotesensing/_fig_dep_records_rrim.py`). Fixed 600 m window, 20 records, 2 with no hand-drawn pit within 50 m; blue dots, yellow dashed rings.
+- Leaf-off optical section moved to the end as "Extra checks: optical and radar", with a short NISAR paragraph (pits +0.2 dB summer HV, pads -0.13 dB fall HH; numbers from `nisar/docs/NISAR_FINDINGS.md`, weak supporting evidence only).
+
 ## 2026-11-30 — NISAR talk: 10-slide PowerPoint, notes, process doc DEP rates
 
 - Talk deck rebuilt as 10 slides to the course cap: `nisar/writeup/nisar_final_talk_slides_9t.pptx` (rendered slide images + speaker notes). Placement schematic now shows the bare-earth surface (`nisar/code/s7_analysis/_nisar_process_figures.py`, `nisar/docs/figures/nisar_position_cross_section.png`).
