@@ -108,7 +108,8 @@ import shutil, itertools
 full = Presentation(D / "RemoteSensing_option2_v21.pptx")
 pics = [sh for sh in full.slides[5].shapes if sh.shape_type == 13 and sh.width > 2_000_000]
 sat = save_img(pics[0], "why_lidar_forest_aerial")
-hill = save_img(pics[1], "why_lidar_ground_hillshade")
+shutil.copy(D / "figures" / "why_lidar_ground_rrim.png", ASSETS / "why_lidar_ground_rrim.png")
+hill = "assets/why_lidar_ground_rrim.png"
 shutil.copy(D / "figures" / "label_overview_training_block.png", ASSETS / "label_overview_training_block.png")
 # leaf-off Google Earth screenshot: drop the time-slider widget at the top, keep the watermark and imagery date
 _ge = Image.open(D / "Screenshot 2026-12-01 193000.png").convert("RGB")
@@ -189,14 +190,14 @@ def slider_fig(task, noun):
 LIDAR = sec("why-lidar", "Why lidar?",
             '<p>Laser pulses find gaps in the leaves and reach the ground. Keeping only the ground returns gives a map of the bare earth beneath the trees. '
             'Roads, pads and collapse pits become visible; at 0.5 m resolution, features wider than about 1 m resolve.</p>'
-            + cmp(hill, sat, "Lidar hillshade of the ground beneath the forest", "Aerial photograph of the same forest", "1192/883", "Reveal the lidar ground surface") +
-            '<p class="cap">Figure @@N@@. The same location as an aerial photograph (forest canopy) and as lidar hillshade (the ground beneath). '
+            + cmp(hill, sat, "Red relief image map of the ground beneath the forest", "Aerial photograph of the same forest", "1192/883", "Reveal the lidar ground surface") +
+            '<p class="cap">Figure @@N@@. The same location as an aerial photograph (forest canopy) and as a lidar red relief image map (the ground beneath). '
             'Drag the slider or scroll to move between them.</p>')
 LABELS = side("what-we-drew", "What we drew by hand",
               '<p>Every pit, pad, road and drainage line in the training block was outlined by hand on bare-earth lidar.</p>',
               figure("assets/label_overview_training_block.png",
-                     "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
-                     "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
+                     "Hand-drawn pits, pads, roads and drainage on the red relief image map, a 1.2 km window of the 4.5 km training block. "
+                     "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on the red relief image map"))
 shutil.copy(D / "figures" / "nisar_polarizations_training_block.png", ASSETS / "nisar_polarizations_training_block.png")
 EXTRA = sec("extra-checks", "Extra checks: optical and radar",
             '<p>Two side checks, neither used in the model.</p>'

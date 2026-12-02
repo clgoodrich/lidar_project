@@ -1,7 +1,7 @@
-"""Figure for the talk web page: what we drew by hand, on bare-earth hillshade, training block.
+"""Figure for the talk web page: what we drew by hand, on the red relief image map (RRIM), training block.
 Palette: pits #1A3CFF, pads #FFE000, roads #FFFFFF (the poster's overlay colours), drainage #FF2BD6 dashed (magenta, no red/green pair;
 roads solid and drainage dashed so the two lines differ by more than colour). Not run through the all-pairs validator.
-Inputs : data/9t/derived/05/hillshade_9t_05.tif ; qgis/annotations/{pit_full,pad,roads,drainage}.shp
+Inputs : data/9t/derived/05/rrim_openness_9t_05.tif ; qgis/annotations/{pit_full,pad,roads,drainage}.shp
 Output : docs/presentation/v21_remotesensing/figures/label_overview_training_block.png
 Run    : python docs/presentation/v21_remotesensing/_fig_label_overview.py
 """
@@ -50,14 +50,14 @@ _, x0, y0 = best
 x1, y1 = x0 + W, y0 + W
 print("window", x0, y0, "features", best[0])
 
-with rasterio.open(ROOT / "data/9t/derived/05/hillshade_9t_05.tif") as r:
-    hs = r.read(1, window=from_bounds(x0, y0, x1, y1, r.transform), out_shape=(1800, 1800)).astype(float)
-    full = r.read(1, out_shape=(600, 600)).astype(float)
+with rasterio.open(ROOT / "data/9t/derived/05/rrim_openness_9t_05.tif") as r:
+    hs = np.moveaxis(r.read(window=from_bounds(x0, y0, x1, y1, r.transform), out_shape=(3, 1800, 1800)), 0, -1)
+    full = np.moveaxis(r.read(out_shape=(3, 600, 600)), 0, -1)
 
 fig = plt.figure(figsize=(12, 12.7), dpi=170)
 fig.patch.set_facecolor("#2B2F36")
 ax = fig.add_axes([0.0, 0.0, 1, 12 / 12.7])
-ax.imshow(hs, cmap="gray", extent=(x0, x1, y0, y1), origin="upper", vmin=np.percentile(hs, 1), vmax=np.percentile(hs, 99))
+ax.imshow(hs, extent=(x0, x1, y0, y1), origin="upper")
 win = box(x0, y0, x1, y1)
 clip = lambda g: g[g.intersects(win)]
 roads_w = clip(roads); drain_w = clip(drain)
@@ -77,7 +77,7 @@ h = [Patch(fc=PIT, ec=PIT, label="Pits"), Patch(fc="none", ec=PAD, lw=3, label="
 fig.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=4, fontsize=15, frameon=False, labelcolor="white", handlelength=2.2, columnspacing=1.6)
 # inset locator
 ins = fig.add_axes([0.745, 0.02, 0.23, 0.21])
-ins.imshow(full, cmap="gray", extent=(619500, 624000, 4593000, 4597500), origin="upper")
+ins.imshow(full, extent=(619500, 624000, 4593000, 4597500), origin="upper")
 ins.add_patch(Rectangle((x0, y0), W, W, fc="none", ec="#FFE000", lw=2.5))
 ins.set_xticks([]); ins.set_yticks([])
 for s in ins.spines.values():

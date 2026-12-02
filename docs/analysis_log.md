@@ -1,5 +1,6 @@
 # Analysis Log — WellSight
 
+- 2026-12-02: Web page "Why lidar?" ground panel and "What we drew by hand" figure now use the red relief image map (RRIM, `data/9t/derived/05/rrim_openness_9t_05.tif`) instead of hillshade. Why-lidar panel: `docs/presentation/v21_remotesensing/_fig_why_lidar_rrim.py` -> `docs/presentation/v21_remotesensing/figures/why_lidar_ground_rrim.png`, same extent as the aerial photo (from `docs/figures/region_without_trees.pgw`). Label overview: `_fig_label_overview.py` now reads the RRIM, output `docs/presentation/v21_remotesensing/figures/label_overview_training_block.png`. Terrain-derivatives figure widened ~50% (`figure.wide`).
 - 2026-11-26: AGU poster Figures 3 and 4 rebuilt on the RRIM base with magenta, yellow and white overlays (see docs/iterations/agu_poster_filled.md).
 
 Append-only record of every processing decision, parameter choice, and run
