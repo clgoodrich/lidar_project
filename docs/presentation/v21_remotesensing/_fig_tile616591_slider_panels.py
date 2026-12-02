@@ -1,6 +1,6 @@
 """Single-panel images for the web page's scroll-reveal comparison on Tile 616591 (same 400 m window as _build_tileB_figs_v21.py).
 Writes to docs/presentation/v21_remotesensing/figures/: slider_{pit,pad}_{rrim,prob}.png
-Hand-drawn outlines are on BOTH panels (yellow with a black edge; pits solid, pads dashed). Yellow only, colourblind-safe.
+Hand-drawn outlines are on the relief (RRIM) panel only, thin yellow with a thin black edge (pits solid, pads dashed). Yellow only, colourblind-safe.
 Probability is the five-fold-model mean from data/613590/results/tile616591.
 Run: python docs/presentation/v21_remotesensing/_fig_tile616591_slider_panels.py"""
 import geopandas as gpd, rasterio, numpy as np, matplotlib
@@ -29,12 +29,13 @@ def outlines(ax, gdf, ls):
     for g in gdf.cx[x0:x1, y0:y1].boundary:
         for ln in ([g] if g.geom_type == "LineString" else list(g.geoms)):
             xs, ys = ln.xy
-            ax.plot(xs, ys, color="#FFE000", lw=2.2, ls=ls, path_effects=[pe.Stroke(linewidth=4.4, foreground="black"), pe.Normal()])
+            ax.plot(xs, ys, color="#FFE000", lw=1.1, ls=ls, path_effects=[pe.Stroke(linewidth=2.4, foreground="black"), pe.Normal()])
 def panel(img, gdf, ls, name, cmap=None, norm=None, furniture=False):
     fig = plt.figure(figsize=(8, 8), dpi=150); ax = fig.add_axes([0, 0, 1, 1]); ax.axis("off")
     ax.imshow(img, extent=(x0, x1, y0, y1), cmap=cmap, norm=norm, interpolation="nearest" if cmap else "bilinear")
-    outlines(ax, gdf, ls)
     if furniture:
+        outlines(ax, gdf, ls)   # outlines on the relief panel only
+
         sx, sy = x0 + 20, y0 + 20
         ax.add_patch(Rectangle((sx - 8, sy - 8), 150, 45, fc="white", ec="none", zorder=5))
         ax.add_patch(Rectangle((sx, sy), 50, 7, fc="black", ec="black", zorder=6)); ax.add_patch(Rectangle((sx + 50, sy), 50, 7, fc="white", ec="black", zorder=6))

@@ -182,7 +182,7 @@ def slider_fig(task, noun):
     for k in ("rrim", "prob"):
         shutil.copy(D / "figures" / f"slider_{task}_{k}.png", ASSETS / f"slider_{task}_{k}.png")
     return (cmp(f"assets/slider_{task}_prob.png", f"assets/slider_{task}_rrim.png", f"Model {noun} probability", "Red relief image map", "1/1", f"Reveal the model's {noun} probability")
-            + f'<p class="cap">Figure @@N@@. A 400 m window of Tile 616591: red relief image map and the model&rsquo;s {noun} probability (mean of the five fold models), with hand-drawn {noun}s outlined in yellow on both. '
+            + f'<p class="cap">Figure @@N@@. A 400 m window of Tile 616591: red relief image map and the model&rsquo;s {noun} probability (mean of the five fold models), with hand-drawn {noun}s outlined in yellow on the relief map. '
               'Drag the slider or scroll to move between them.</p>')
 
 
