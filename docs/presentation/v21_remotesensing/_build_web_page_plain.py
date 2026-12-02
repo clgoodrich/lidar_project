@@ -204,7 +204,7 @@ EXTRA = sec("extra-checks", "Extra checks: optical and radar",
             '<h3>Leaf-off optical imagery</h3>'
             '<p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn roads in red and pits in white.</p>'
             + figure("assets/leaf_off_google_earth_study_area.jpg",
-                     "Leaf-off imagery of the study area with hand-drawn roads (red) and pits (white). Imagery &copy; Google Earth, 5 April 2014.",
+                     "Leaf-off imagery of the study area with hand-drawn roads (red) and pits (white). Imagery © Google Earth, 5 April 2014.",
                      "Google Earth leaf-off imagery with hand-drawn outlines")
             + '<h3>NISAR radar</h3>'
             '<p>We also checked the new NISAR L-band radar satellite over the training block (dates from June 2026). Averaged over hundreds of features, pits read about 0.2 dB brighter than matched control spots in summer, '
