@@ -13,6 +13,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 - New talk notes sorted by slide: `nisar/writeup/nisar_final_talk_notes_9t.md` and `.docx`.
 
 ---
+## 2026-12-01 — Talk title and leaf-off optical section
+
+- Title changed from "Morphological Characterization of Orphaned Oil and Gas Well Pits Using Remote Sensing in Western Pennsylvania" to "Predicting Orphaned Oil and Gas Well Sites from Airborne Lidar with Machine Learning in Western Pennsylvania" on the 10-minute deck (`_cut_10min.py`), the web page (`_build_web_page_plain.py`) and the page README. The full 45-slide v21 deck and its builder still carry the old title.
+- Web page: new section "Optical imagery in leaf-off conditions" using a Google Earth screenshot (imagery 5 April 2014, hand-drawn outlines in red). Cropped copy: `docs/presentation/v21_remotesensing/figures/leaf_off_google_earth_study_area.png`; source screenshot `docs/presentation/v21_remotesensing/Screenshot 2026-12-01 193000.png`. Added a matching next-step bullet. Framed as untested potential.
+
+---
 ## 2026-12-01 — AGU poster: figures renumbered in reading order
 
 - Reviewer comment: figures read 2, 3, 4, 1, 5, 6. Renumbered in place in `agu_poster/agu_poster_filled_44in.pptx` (old 2 to 1, 3 to 2, 4 to 3, 1 to 4; 5 and 6 unchanged) so the layout edits made in PowerPoint were kept. The Acknowledgements reference now reads Figure 4. `agu_poster/_make_agu_poster.py` carries the same numbers, but it has not been re-run (it would overwrite the PowerPoint layout edits). PDF and preview re-exported.

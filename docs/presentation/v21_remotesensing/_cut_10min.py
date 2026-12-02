@@ -49,6 +49,12 @@ for sh in s26.shapes:
         part = s26.part.related_part(sh._element.blipFill.blip.rEmbed)
         part._blob = (D.parents[1] / "presentation" / "figures_30to45min" / "v6" / "median_pit_plan_view_9t_05.png").read_bytes()
 
+# title slide: prediction framing instead of "morphological characterization"
+_tb = [sh for sh in p.slides[0].shapes if sh.name == "TextBox 2"][0]
+_runs = _tb.text_frame.paragraphs[0].runs
+for _r, _t in zip(_runs, ["Predicting Orphaned Oil and Gas Well Sites from Airborne", "Lidar with Machine Learning in Western Pennsylvania", "", ""]):
+    _r.text = _t
+
 # 'What the numbers say' (v21 slide 37) as a table
 ROWS = [("", "Recall", "Recall at IoU 0.5", "Precision", "Flagged"),
         ("Training block, cross-validation", "", "", "", ""),

@@ -110,6 +110,11 @@ pics = [sh for sh in full.slides[5].shapes if sh.shape_type == 13 and sh.width >
 sat = save_img(pics[0], "why_lidar_forest_aerial")
 hill = save_img(pics[1], "why_lidar_ground_hillshade")
 shutil.copy(D / "figures" / "label_overview_training_block.png", ASSETS / "label_overview_training_block.png")
+# leaf-off Google Earth screenshot: drop the time-slider widget at the top, keep the watermark and imagery date
+_ge = Image.open(D / "Screenshot 2026-12-01 193000.png").convert("RGB")
+_ge = _ge.crop((0, 85, _ge.width, _ge.height))
+_ge.save(D / "figures" / "leaf_off_google_earth_study_area.png")
+_ge.save(ASSETS / "leaf_off_google_earth_study_area.jpg", quality=90)
 Image.open(D.parents[2] / "agu_poster" / "figures" / "poster_hero_tileB_naip.png").convert("RGB").save(ASSETS / "conclusions_tile616591_window.jpg", quality=88)
 
 
@@ -179,6 +184,13 @@ LABELS = side("what-we-drew", "What we drew by hand",
               figure("assets/label_overview_training_block.png",
                      "Hand-drawn pits, pads, roads and drainage on lidar hillshade, a 1.2 km window of the 4.5 km training block. "
                      "The block holds 650 pads, 506 pit outlines, 206 km of road and 45 km of drainage.", "Hand-drawn labels on hillshade"))
+LEAFOFF = sec("leaf-off-optical", "Optical imagery in leaf-off conditions",
+              '<p>Leaf-off optical imagery may give a second way to characterize these features. With the canopy bare, the same pads, roads and pits are often visible in an ordinary aerial image, '
+              'as in this Google Earth view from April 2014 with our hand-drawn outlines in red.</p>'
+              '<p>Lidar gives the shape of the ground. Leaf-off imagery could add what the surface is covered with, such as bare soil, vegetation or standing water. We have not yet tested this.</p>'
+              + figure("assets/leaf_off_google_earth_study_area.jpg",
+                       "Leaf-off imagery of the study area with hand-drawn outlines in red. Imagery: Google Earth, 5 April 2014.",
+                       "Google Earth leaf-off imagery with hand-drawn outlines"))
 CONCLUSIONS = sec("conclusions", "Conclusions",
                   figure("assets/conclusions_tile616591_window.jpg",
                          "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
@@ -201,6 +213,7 @@ for n, t, body, imgs, table, notes in sections:
         ln, lb = LIM["a"]
         lb = lb.split("</p>", 1)[1]
         body = body.split("</p>", 1)[1]
+        body = body.replace("</ul>", "<li>Test leaf-off optical imagery alongside lidar to characterize features</li></ul>", 1)
         parts.append(sec(f"s{ln}", "Limits and next steps", f'<h3>What this does not say</h3>{lb}<h3>What would move it next</h3>{body}'))
         order.append((f"s{ln}", "Limits and next steps"))
         parts.append(CONCLUSIONS)
@@ -217,6 +230,8 @@ for n, t, body, imgs, table, notes in sections:
         if t == "Why we drew our own labels":
             parts.append(LABELS)
             order.append(("what-we-drew", "What we drew by hand"))
+            parts.append(LEAFOFF)
+            order.append(("leaf-off-optical", "Optical imagery in leaf-off conditions"))
         continue
     else:
         inner = body + figs_for(t, imgs)
@@ -267,7 +282,7 @@ JS = """
   window.addEventListener('scroll',onscroll,{passive:true}); onscroll();
 })();
 """
-TITLE = "Morphological characterization of orphaned oil and gas well pits using remote sensing in western Pennsylvania"
+TITLE = "Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania"
 page = ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
         f"<title>{TITLE}</title><style>{CSS}</style></head><body>"
         f"<header><h1>{TITLE}</h1><p class=\"by\">Colton Goodrich</p><p class=\"by\">University of Houston, Cullen College of Engineering</p>"
