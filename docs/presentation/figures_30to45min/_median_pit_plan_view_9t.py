@@ -64,7 +64,7 @@ from shapely.geometry import box
 ROOT = Path(__file__).resolve().parents[3]
 ANN = ROOT / "qgis/annotations/annotations_proj.gpkg"
 DER = ROOT / "data/9t/derived/05"
-HS = DER / "hillshade_9t_05.tif"
+HS = DER / "rrim_openness_9t_05.tif"   # red relief image map (RGB), replaces the grey hillshade
 LRM = DER / "local_relief_10_9t_05.tif"
 DEM = DER / "dem_9t_05.tif"
 OUT = ROOT / "docs/presentation/figures_30to45min/v6"
@@ -193,10 +193,10 @@ def main() -> int:
                          "font.family": "DejaVu Sans", "text.color": INK})
     fig, axes = plt.subplots(1, 2, figsize=(10.4, 5.6))
 
-    hs = read(HS, b)
-    lo, hi = np.nanpercentile(hs, (2, 98))
-    axes[0].imshow(hs, cmap="gray", vmin=lo, vmax=hi, extent=ext)
-    axes[0].set_title("Shaded relief\nwhat the eye gets", loc="left",
+    with rasterio.open(HS) as s:
+        rr = np.moveaxis(s.read(window=from_bounds(*b, transform=s.transform)), 0, -1)
+    axes[0].imshow(rr, extent=ext)
+    axes[0].set_title("Red relief image map\nwhat the eye gets", loc="left",
                       fontsize=14, fontweight="bold", color=INK, pad=8)
 
     # The local-relief panel that used to sit here is gone. Its raster was

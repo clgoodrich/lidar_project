@@ -7,6 +7,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 ---
 
+
+## 2026-12-01 - Pit shape figure: left panel on RRIM
+
+- `docs/presentation/figures_30to45min/_median_pit_plan_view_9t.py` now draws the left panel on the training-block RRIM (`data/9t/derived/05/rrim_openness_9t_05.tif`) instead of grey hillshade, titled "Red relief image map". Output `docs/presentation/figures_30to45min/v6/median_pit_plan_view_9t_05.png`; 10-minute deck and web page rebuilt.
+
 ## 2026-12-01 - Web page: DEP records on RRIM; optical and NISAR moved to extra checks
 
 - DEP well records figure redrawn on the training-block RRIM (`docs/presentation/v21_remotesensing/figures/dep_records_rrim_training_block.png`, script `docs/presentation/v21_remotesensing/_fig_dep_records_rrim.py`). Fixed 600 m window, 20 records, 2 with no hand-drawn pit within 50 m; blue dots, yellow dashed rings.
