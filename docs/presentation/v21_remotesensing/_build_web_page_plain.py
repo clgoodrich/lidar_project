@@ -293,7 +293,7 @@ table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.95rem} th{f
 td{padding:.35rem .6rem;text-align:center} td:first-child,th:first-child{text-align:left} tr.band td{font-style:italic;text-align:left;padding-top:.8rem} table tr:last-child td{border-bottom:1px solid #111}
 .cmp{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,79vh,940px);margin:1.2rem 0 0;aspect-ratio:1192/883;overflow:hidden}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none} .cmp .over{clip-path:inset(0 0 0 0)}
-figure.wide{margin-left:calc(50% - min(46vw,44rem));margin-right:calc(50% - min(46vw,44rem))} figure.wide img{max-height:none;width:100%} .cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} .cmprange{width:min(64vw,79vh,940px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
+figure.wide{position:relative;left:50%;transform:translateX(-50%);width:min(94vw,90rem);margin:1.5rem 0} figure.wide img{max-height:none;width:100%;max-width:none} .cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} .cmprange{width:min(64vw,79vh,940px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
 #refs p{font-size:.85rem;margin:.4rem 0;padding-left:1.5rem;text-indent:-1.5rem} footer{padding-bottom:3rem;color:#444;font-size:.85rem}
 """
 JS = """
