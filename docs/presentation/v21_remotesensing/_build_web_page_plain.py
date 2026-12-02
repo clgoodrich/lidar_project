@@ -171,12 +171,25 @@ STUDY = ('<p>Venango and McKean counties, western Pennsylvania, on the Appalachi
 DEFS = ('<p><i>Recall</i> is the share of the features we drew that the model found. For example, 61 of 62 drawn pits found is 98%.</p>'
         '<p><i>Precision</i> is the share of the features the model flagged that match something we drew. '
         'Flagged pits that match no drawing count against it, even if they are real.</p>')
+def cmp(base, over, alt_base, alt_over, aspect, label):
+    """Scroll/drag reveal: `base` shows from the left as the slider moves right; `over` is clipped away."""
+    return (f'<div class="cmp" style="aspect-ratio:{aspect}"><img src="{base}" alt="{esc(alt_base)}" loading="lazy">'
+            f'<img class="over" src="{over}" alt="{esc(alt_over)}" loading="lazy"><div class="bar"></div></div>'
+            f'<input class="cmprange" type="range" min="0" max="100" value="0" aria-label="{esc(label)}">')
+
+
+def slider_fig(task, noun):
+    for k in ("rrim", "prob"):
+        shutil.copy(D / "figures" / f"slider_{task}_{k}.png", ASSETS / f"slider_{task}_{k}.png")
+    return (cmp(f"assets/slider_{task}_prob.png", f"assets/slider_{task}_rrim.png", f"Model {noun} probability", "Red relief image map", "1/1", f"Reveal the model's {noun} probability")
+            + f'<p class="cap">Figure @@N@@. A 400 m window of Tile 616591: red relief image map and the model&rsquo;s {noun} probability (mean of the five fold models), with hand-drawn {noun}s outlined in yellow on both. '
+              'Drag the slider or scroll to move between them.</p>')
+
+
 LIDAR = sec("why-lidar", "Why lidar?",
             '<p>Laser pulses find gaps in the leaves and reach the ground. Keeping only the ground returns gives a map of the bare earth beneath the trees. '
             'Roads, pads and collapse pits become visible; at 0.5 m resolution, features wider than about 1 m resolve.</p>'
-            '<div class="cmp" id="cmp"><img src="' + hill + '" alt="Lidar hillshade of the ground beneath the forest">'
-            '<img class="over" id="cmpover" src="' + sat + '" alt="Aerial photograph of the same forest"><div class="bar" id="cmpbar"></div></div>'
-            '<input id="cmprange" type="range" min="0" max="100" value="0" aria-label="Reveal the lidar ground surface">'
+            + cmp(hill, sat, "Lidar hillshade of the ground beneath the forest", "Aerial photograph of the same forest", "1192/883", "Reveal the lidar ground surface") +
             '<p class="cap">Figure @@N@@. The same location as an aerial photograph (forest canopy) and as lidar hillshade (the ground beneath). '
             'Drag the slider or scroll to move between them.</p>')
 LABELS = side("what-we-drew", "What we drew by hand",
@@ -243,6 +256,9 @@ for n, t, body, imgs, table, notes in sections:
             parts.append(LABELS)
             order.append(("what-we-drew", "What we drew by hand"))
         continue
+    elif t in ("Tile 616591 – Pits", "Tile 616591 – Pads"):
+        noun = "pit" if t.endswith("Pits") else "pad"
+        inner = body + slider_fig(noun, noun)
     else:
         inner = body + figs_for(t, imgs)
     parts.append(sec(f"s{n}", t, inner))
@@ -276,20 +292,22 @@ table{border-collapse:collapse;width:100%;margin:1.2rem 0;font-size:.95rem} th{f
 td{padding:.35rem .6rem;text-align:center} td:first-child,th:first-child{text-align:left} tr.band td{font-style:italic;text-align:left;padding-top:.8rem} table tr:last-child td{border-bottom:1px solid #111}
 .cmp{position:relative;left:50%;transform:translateX(-50%);width:min(64vw,79vh,940px);margin:1.2rem 0 0;aspect-ratio:1192/883;overflow:hidden}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-height:none} .cmp .over{clip-path:inset(0 0 0 0)}
-.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} #cmprange{width:min(64vw,79vh,940px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
+.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:0} .cmprange{width:min(64vw,79vh,940px);position:relative;left:50%;transform:translateX(-50%);margin:.6rem 0 0;display:block}
 #refs p{font-size:.85rem;margin:.4rem 0;padding-left:1.5rem;text-indent:-1.5rem} footer{padding-bottom:3rem;color:#444;font-size:.85rem}
 """
 JS = """
 (function(){
-  var r=document.getElementById('cmprange'),o=document.getElementById('cmpover'),b=document.getElementById('cmpbar'),c=document.getElementById('cmp'),user=false;
-  function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';r.value=v;}
-  set(0);
-  r.addEventListener('input',function(){user=true;set(+r.value);});
-  function onscroll(){
-    if(user)return; var q=c.getBoundingClientRect(),h=window.innerHeight;
-    var p=1-Math.min(1,Math.max(0,(q.top+q.height*0.3-h*0.15)/(h*0.55)));
-    set(Math.round(p*100)); }
-  window.addEventListener('scroll',onscroll,{passive:true}); onscroll();
+  Array.prototype.forEach.call(document.querySelectorAll('.cmp'),function(c){
+    var r=c.nextElementSibling,o=c.querySelector('.over'),b=c.querySelector('.bar'),user=false;
+    function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)';b.style.left=v+'%';r.value=v;}
+    set(0);
+    r.addEventListener('input',function(){user=true;set(+r.value);});
+    function onscroll(){
+      if(user)return; var q=c.getBoundingClientRect(),h=window.innerHeight;
+      var p=1-Math.min(1,Math.max(0,(q.top+q.height*0.3-h*0.15)/(h*0.55)));
+      set(Math.round(p*100)); }
+    window.addEventListener('scroll',onscroll,{passive:true}); onscroll();
+  });
 })();
 """
 TITLE = "Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania"
