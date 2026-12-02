@@ -201,8 +201,7 @@ shutil.copy(D / "figures" / "nisar_polarizations_training_block.png", ASSETS / "
 EXTRA = sec("extra-checks", "Extra checks: optical and radar",
             '<p>Two side checks, neither used in the model.</p>'
             '<h3>Leaf-off optical imagery</h3>'
-            '<p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn roads in red and pits in white. '
-            'Lidar gives the shape of the ground; leaf-off imagery could add what covers it. We have not yet tested this.</p>'
+            '<p>With the canopy bare, pads, roads and pits are often visible in an ordinary aerial image, as in this Google Earth view from April 2014 with our hand-drawn roads in red and pits in white.</p>'
             + figure("assets/leaf_off_google_earth_study_area.jpg",
                      "Leaf-off imagery of the study area with hand-drawn roads (red) and pits (white). Imagery: Google Earth, 5 April 2014.",
                      "Google Earth leaf-off imagery with hand-drawn outlines")
