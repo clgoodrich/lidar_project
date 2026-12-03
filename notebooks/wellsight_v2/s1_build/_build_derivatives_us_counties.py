@@ -71,6 +71,7 @@ LIDAR_ROOT = Path(r"H:\lidar")
 BLOCK_M = 1000
 BUF_M = 30
 RES = 1.0
+C_MIN_FREE_GB = 2.0   # pause guard, see build_block
 VOID_M = 25          # cells farther than this from any return -> nodata
 LAYERS = [
     "dem", "dsm", "chm", "hillshade", "slope", "ground_density",
@@ -234,6 +235,11 @@ def build_block(args: tuple) -> dict:
         return {"block": f"{e}_{n}", "status": "skip"}
     if not pieces:
         return {"block": f"{e}_{n}", "status": "empty", "points": 0}
+    # C: holds the system-managed pagefile; it grows with memory commit and
+    # C: had 2.7 GB free on 2026-12-03. Refuse to start a block when C: is low;
+    # the block is reported as failed and is rebuilt on the next (resumed) run.
+    if shutil.disk_usage("C:\\").free < C_MIN_FREE_GB * 1e9:
+        return {"block": f"{e}_{n}", "status": "fail", "error": "C: free space low; deferred"}
     t0 = time.time()
     x0, y0 = e * 1000 - BUF_M, n * 1000 - BUF_M
     x1, y1 = (e + 1) * 1000 + BUF_M, (n + 1) * 1000 + BUF_M
@@ -440,7 +446,7 @@ def process_county(cdir: Path, *, workers: int, split_workers: int,
                 print(f"  split {i}/{len(needed)} tiles  ({time.time()-t0:.0f}s)", flush=True)
     # PDAL holds a whole block in RAM for the delaunay DEM (~110 B/point), so
     # dense counties (Ohio_Morgan ~70 pts/m², Louisiana_Caddo ~48) get fewer
-    # parallel blocks: budget ~40 GB of the 64 GB machine.
+    # parallel blocks: budget ~20 GB (halved 2026-12-03 after the C: pagefile grew).
     npts = area = 0.0
     for t in tiles:
         with laspy.open(str(t)) as lf:
@@ -449,7 +455,7 @@ def process_county(cdir: Path, *, workers: int, split_workers: int,
             area += (h.maxs[0] - h.mins[0]) * (h.maxs[1] - h.mins[1]) * info["xy_factor"] ** 2
     dens = npts / max(area, 1.0)
     gb_per_block = dens * ((BLOCK_M + 2 * BUF_M) ** 2) * 110 / 1e9
-    workers = max(1, min(workers, int(40 // max(gb_per_block, 0.1))))
+    workers = max(1, min(workers, int(20 // max(gb_per_block, 0.1))))
     print(f"  blocks: {len(keys)} of {len(cells)} (1 km, +{BUF_M} m buffer); "
           f"~{dens:.1f} pts/m² -> {workers} parallel", flush=True)
 
@@ -531,8 +537,10 @@ def main() -> int:
             allsum.append({"county": d.name, "error": str(e)})
         free = shutil.disk_usage(root).free / 1e9
         print(f"  H: free {free:.0f} GB", flush=True)
-        if free < 15:
-            print("  stopping: under 15 GB free on target drive", flush=True)
+        cfree = shutil.disk_usage("C:\\").free / 1e9
+        print(f"  C: free {cfree:.1f} GB", flush=True)
+        if free < 15 or cfree < C_MIN_FREE_GB:
+            print("  stopping: low disk (H: < 15 GB or C: < 2 GB)", flush=True)
             break
     (root / "_derivatives_run_summary.json").write_text(json.dumps(allsum, indent=1))
     return 0

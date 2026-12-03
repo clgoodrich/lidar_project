@@ -37,7 +37,10 @@ Script: `notebooks/wellsight_v2/s1_build/_build_derivatives_us_counties.py`. It 
 5. **Mosaic (stage C).** For each layer, `gdalbuildvrt` writes a county VRT. The script also writes a 4-panel overview PNG and `_PROVENANCE.json`.
    - The overview colour maps are gray, cividis, Greens and viridis. All four are sequential, so no red and green carry different meanings.
 6. **Cleanup.** `_cells_utm` is deleted once a county completes with no failures. Why: C: has 24 GB free, and H: cannot hold the pieces plus the derivatives for every county at once. Use `--keep-cells` to keep them.
-7. **Parallelism.** Up to 8 blocks run at once, fewer in dense counties. PDAL holds a whole block in RAM for the triangulated DEM, at about 110 bytes per point. The budget is about 40 GB of the machine's 64 GB.
+7. **Parallelism.** Up to 4 blocks run at once, fewer in dense counties. PDAL holds a whole block in RAM for the triangulated DEM, at about 110 bytes per point. The budget is about 20 GB.
+   - It was 8 blocks and 40 GB until 2026-12-03. Under that setting, Windows' automatically sized pagefile on C: (`C:\pagefile.sys`) grew to 52.9 GB, and C: fell from 24 GB to 2.7 GB free.
+   - Guard: a block will not start if C: has less than 2 GB free, and the run stops between counties under the same condition. A deferred block is rebuilt on the next run.
+   - The full run is launched detached (`Start-Process`, `--workers 4`). It writes `H:\lidar\_derivatives_run.log` and `H:\lidar\_derivatives_run.err`.
 
 Layers (20, the builder's standard set): `dem`, `dsm`, `chm`, `hillshade`, `slope`, `ground_density`, `intensity_ground`, `roughness_5`, `local_relief_10`, `lrm_3`, `lrm_5`, `lrm_11`, `lrm_25`, `tpi_05`, `tpi_15`, `tpi_25`, `tpi_grad_mag`, `tpi_grad_dir`, `openness_pos`, `openness_neg`.
 
