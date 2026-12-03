@@ -1,15 +1,15 @@
 # US county lidar: 1 m derivative stacks (48 counties, 19 states)
 
-**Status:** pilot passed 2026-12-03. Full run started 2026-12-03 (log `H:\lidar\_derivatives_run.log`). The per-county table at the bottom is filled in when the run finishes.
+**Status:** pilot passed 2026-12-03. Full run started 2026-12-03 (log `I:\lidar\_derivatives_run.log`). The per-county table at the bottom is filled in when the run finishes.
 
 ## Goal
 
-Build the same 1 m terrain-derivative stack used on the PA blocks for every county in the new download at `H:\lidar\<State>_<County>\`. Why: these are the inputs any model or visual check needs before the PA-trained models can be tried in another county.
+Build the same 1 m terrain-derivative stack used on the PA blocks for every county in the new download at `I:\lidar\<State>_<County>\`. Why: these are the inputs any model or visual check needs before the PA-trained models can be tried in another county.
 
 ## Inputs and provenance
 
-- `H:\lidar\<State>_<County>\*.laz`: USGS 3DEP lidar point cloud (LPC) tiles, 48 county folders, 2,639 tiles, 107 GB. All of them are public 3DEP data from `rockyweb.usgs.gov`.
-- `H:\lidar\failed_downloads.txt`: 37 tiles that did not download (HTTP 429 and timeouts, mostly in Ohio). Those areas are holes in the stacks. Two `.laz.part` files in `Ohio_Noble` are skipped.
+- `I:\lidar\<State>_<County>\*.laz`: USGS 3DEP lidar point cloud (LPC) tiles, 48 county folders, 2,639 tiles, 107 GB. All of them are public 3DEP data from `rockyweb.usgs.gov`.
+- `I:\lidar\failed_downloads.txt`: 37 tiles that did not download (HTTP 429 and timeouts, mostly in Ohio). Those areas are holes in the stacks. Two `.laz.part` files in `Ohio_Noble` are skipped.
 - Header probe, one tile per county, 2026-12-03:
   - Every county is LAS 1.4 point format 6, except McKenzie ND (LAS 1.2, point format 1).
   - Every county carries ground class 2.
@@ -24,7 +24,7 @@ Script: `notebooks/wellsight_v2/s1_build/_build_derivatives_us_counties.py`. It 
 2. **Split (stage A).** Each source tile is streamed once with laspy:
    - XY is reprojected with pyproj from the tile's own horizontal WKT.
    - Z is multiplied by the unit factor of the vertical CRS. Where the file has no vertical CRS (McKenzie ND), Z is assumed to be in the horizontal unit, which is the USGS convention.
-   - Each point is written to the LAZ piece of every buffered 1 km cell it falls in, at `H:\lidar\<County>\_cells_utm\<E>_<N>\<tile>.laz`.
+   - Each point is written to the LAZ piece of every buffered 1 km cell it falls in, at `I:\lidar\<County>\_cells_utm\<E>_<N>\<tile>.laz`.
 
    Why: one read per tile. A 5 km tile is not decompressed again for each block.
 3. **Blocks (stage B).** The grid is 1 km, aligned to multiples of 1,000 m. Each block merges its pieces (the cell plus a 30 m buffer) and runs `build()`:
@@ -36,11 +36,11 @@ Script: `notebooks/wellsight_v2/s1_build/_build_derivatives_us_counties.py`. It 
    - A cell with no valid DEM is recorded as `empty` and no files are written for it.
 5. **Mosaic (stage C).** For each layer, `gdalbuildvrt` writes a county VRT. The script also writes a 4-panel overview PNG and `_PROVENANCE.json`.
    - The overview colour maps are gray, cividis, Greens and viridis. All four are sequential, so no red and green carry different meanings.
-6. **Cleanup.** `_cells_utm` is deleted once a county completes with no failures. Why: C: has 24 GB free, and H: cannot hold the pieces plus the derivatives for every county at once. Use `--keep-cells` to keep them.
+6. **Cleanup.** `_cells_utm` is deleted once a county completes with no failures. Why: C: has 24 GB free, and the data drive cannot hold the pieces plus the derivatives for every county at once. Use `--keep-cells` to keep them.
 7. **Parallelism.** Up to 4 blocks run at once, fewer in dense counties. PDAL holds a whole block in RAM for the triangulated DEM, at about 110 bytes per point. The budget is about 20 GB.
    - It was 8 blocks and 40 GB until 2026-12-03. Under that setting, Windows' automatically sized pagefile on C: (`C:\pagefile.sys`) grew to 52.9 GB, and C: fell from 24 GB to 2.7 GB free.
    - Guard: a block will not start if C: has less than 2 GB free, and the run stops between counties under the same condition. A deferred block is rebuilt on the next run.
-   - The full run is launched detached (`Start-Process`, `--workers 4`). It writes `H:\lidar\_derivatives_run.log` and `H:\lidar\_derivatives_run.err`.
+   - The full run is launched detached (`Start-Process`, `--workers 4`). It writes `I:\lidar\_derivatives_run.log` and `I:\lidar\_derivatives_run.err`.
 
 Layers (20, the builder's standard set): `dem`, `dsm`, `chm`, `hillshade`, `slope`, `ground_density`, `intensity_ground`, `roughness_5`, `local_relief_10`, `lrm_3`, `lrm_5`, `lrm_11`, `lrm_25`, `tpi_05`, `tpi_15`, `tpi_25`, `tpi_grad_mag`, `tpi_grad_dir`, `openness_pos`, `openness_neg`.
 
@@ -48,11 +48,11 @@ Layers (20, the builder's standard set): `dem`, `dsm`, `chm`, `hillshade`, `slop
 
 These sit outside the repo, beside the source tiles:
 
-- `H:\lidar\<County>\derived\<layer>\<layer>_<tag>_<E>_<N>.tif`: 1 km blocks. `<E>`,`<N>` is the block's south-west corner in UTM km. `<tag>` is the state code plus the county, for example `oh_morgan`.
-- `H:\lidar\<County>\derived\<layer>_<tag>.vrt`: county mosaic. Open this one in QGIS.
-- `H:\lidar\<County>\derived\overview_<tag>.png`
-- `H:\lidar\<County>\derived\_PROVENANCE.json` (source CRS, unit factors, target EPSG, density, block counts, DEM Z range) and `_blocks.json` (one record per block).
-- `H:\lidar\_derivatives_run_summary.json` and `H:\lidar\_derivatives_run.log`: the whole run.
+- `I:\lidar\<County>\derived\<layer>\<layer>_<tag>_<E>_<N>.tif`: 1 km blocks. `<E>`,`<N>` is the block's south-west corner in UTM km. `<tag>` is the state code plus the county, for example `oh_morgan`.
+- `I:\lidar\<County>\derived\<layer>_<tag>.vrt`: county mosaic. Open this one in QGIS.
+- `I:\lidar\<County>\derived\overview_<tag>.png`
+- `I:\lidar\<County>\derived\_PROVENANCE.json` (source CRS, unit factors, target EPSG, density, block counts, DEM Z range) and `_blocks.json` (one record per block).
+- `I:\lidar\_derivatives_run_summary.json` and `I:\lidar\_derivatives_run.log`: the whole run.
 
 ## Pilot (bootstrap rule), 2026-12-03
 
@@ -91,7 +91,7 @@ cd C:/Users/colto/Documents/GitHub/lidar_project
 .venv/Scripts/python.exe notebooks/wellsight_v2/s1_build/_build_derivatives_us_counties.py \
     --counties Ohio_Morgan,Kansas_Labette,NorthDakota_McKenzie,WestVirginia_Pleasants --max-blocks 2 --keep-cells
 # full (resumable)
-.venv/Scripts/python.exe -u notebooks/wellsight_v2/s1_build/_build_derivatives_us_counties.py > H:/lidar/_derivatives_run.log 2>&1
+.venv/Scripts/python.exe -u notebooks/wellsight_v2/s1_build/_build_derivatives_us_counties.py > I:/lidar/_derivatives_run.log 2>&1
 ```
 
 ## Per-county results

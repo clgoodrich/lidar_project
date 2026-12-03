@@ -1,4 +1,4 @@
-"""Derivative stacks for the multi-state county LAZ download (H:\\lidar\\<County>).
+"""Derivative stacks for the multi-state county LAZ download (I:\\lidar\\<County>).
 
 Each county folder holds USGS 3DEP LPC tiles in that project's native CRS
 (13 different CRSs: UTM 11-15N, Albers, and US-survey-foot / intl-foot state
@@ -21,19 +21,19 @@ Stages, per county
      (openness L = 25 m, TPI r = 25 m).
      Void mask: cells > VOID_M from any lidar return are set to nodata in every
      layer, so the TIN does not paint ramps across missing tiles (see
-     H:\\lidar\\failed_downloads.txt) or unreturned water.
+     I:\\lidar\\failed_downloads.txt) or unreturned water.
   C. Per layer, a county-wide VRT; a 4-panel overview PNG; a summary JSON.
 
 Outputs (outside the repo, beside the source tiles)
-  H:\\lidar\\<County>\\derived\\<layer>\\<layer>_<tag>_<E>_<N>.tif   1 km blocks
-  H:\\lidar\\<County>\\derived\\<layer>_<tag>.vrt                    county mosaic
-  H:\\lidar\\<County>\\derived\\overview_<tag>.png
-  H:\\lidar\\<County>\\derived\\_PROVENANCE.json
+  I:\\lidar\\<County>\\derived\\<layer>\\<layer>_<tag>_<E>_<N>.tif   1 km blocks
+  I:\\lidar\\<County>\\derived\\<layer>_<tag>.vrt                    county mosaic
+  I:\\lidar\\<County>\\derived\\overview_<tag>.png
+  I:\\lidar\\<County>\\derived\\_PROVENANCE.json
   <E>,<N> = block south-west corner in km (UTM). <tag> = e.g. oh_morgan.
 
 Resumable: a block whose layer files all exist is skipped; a tile with a
 _cells_utm/_done marker is not re-split. Cell pieces are deleted after a county
-completes unless --keep-cells (C: has no room, and H: cannot hold pieces +
+completes unless --keep-cells (C: has no room, and the data drive cannot hold pieces +
 derivatives for every county at once).
 
 Usage
@@ -67,7 +67,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 from _common import PDAL_EXE  # noqa: E402
 
-LIDAR_ROOT = Path(r"H:\lidar")
+LIDAR_ROOT = Path(r"I:\lidar")
 BLOCK_M = 1000
 BUF_M = 30
 RES = 1.0
@@ -429,7 +429,25 @@ def process_county(cdir: Path, *, workers: int, split_workers: int,
         # pilot: blocks from the middle of the county (most likely fully covered)
         mid = len(keys) // 2
         keys = keys[mid: mid + max_blocks]
-    needed = sorted({t for k in keys for t in cells[k]})
+    # Resume: a block is finished when all its layer files exist, or a previous
+    # run recorded it as empty. A county with every block finished and its
+    # provenance written is skipped before splitting (re-splitting a finished
+    # county cost ~1 min per small county and overwrote _blocks.json; 2026-12-03).
+    prev = {}
+    if (der / "_blocks.json").exists():
+        prev = {r["block"]: r for r in json.loads((der / "_blocks.json").read_text())}
+    def finished(k):
+        if prev.get(f"{k[0]}_{k[1]}", {}).get("status") == "empty":
+            return True
+        return all(p.exists() for p in block_files(der, tag, k[0], k[1]).values())
+    todo = [k for k in keys if not finished(k)]
+    if not todo and (der / "_PROVENANCE.json").exists():
+        print(f"  already complete ({len(keys)} blocks); skipped", flush=True)
+        shutil.rmtree(cells_dir, ignore_errors=True)
+        return json.loads((der / "_PROVENANCE.json").read_text())
+    needed = sorted({t for k in todo for t in cells[k]})
+    if len(todo) < len(keys):
+        print(f"  resume: {len(keys) - len(todo)} of {len(keys)} blocks already done", flush=True)
 
     # A. split the tiles the chosen blocks need into buffered cell pieces
     a_fail = []
@@ -463,6 +481,10 @@ def process_county(cdir: Path, *, workers: int, split_workers: int,
     jobs = [(cells_dir / f"{k[0]}_{k[1]}", k[0], k[1], epsg, tag, der, tmp_root) for k in keys]
     with ProcessPoolExecutor(workers) as ex:
         for i, r in enumerate(ex.map(build_block, jobs), 1):
+            if r["status"] == "skip" and r["block"] in prev:
+                r = prev[r["block"]]          # keep the earlier run's record (z range)
+            elif r["status"] == "empty" and r.get("points") == 0 and prev.get(r["block"], {}).get("status") == "empty":
+                r = prev[r["block"]]          # recorded empty before; cells not re-split
             results.append(r)
             if r["status"] == "fail":
                 print(f"  FAIL {r['block']}: {r['error'][:300]}", flush=True)
@@ -536,11 +558,11 @@ def main() -> int:
             print(f"  COUNTY FAIL {d.name}: {e}", flush=True)
             allsum.append({"county": d.name, "error": str(e)})
         free = shutil.disk_usage(root).free / 1e9
-        print(f"  H: free {free:.0f} GB", flush=True)
+        print(f"  {root.drive} free {free:.0f} GB", flush=True)
         cfree = shutil.disk_usage("C:\\").free / 1e9
         print(f"  C: free {cfree:.1f} GB", flush=True)
         if free < 15 or cfree < C_MIN_FREE_GB:
-            print("  stopping: low disk (H: < 15 GB or C: < 2 GB)", flush=True)
+            print("  stopping: low disk (root < 15 GB or C: < 2 GB)", flush=True)
             break
     (root / "_derivatives_run_summary.json").write_text(json.dumps(allsum, indent=1))
     return 0
