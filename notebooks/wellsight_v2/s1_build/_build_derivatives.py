@@ -140,6 +140,7 @@ def build(
     out_dir: Path | None = None,
     dem_method: str = "delaunay",
     openness_only: bool = False,
+    overview: bool = True,
 ) -> None:
     W = int(round((x1 - x0) / res))
     H = int(round((y1 - y0) / res))
@@ -152,7 +153,11 @@ def build(
     def out(stem: str, ext: str = "tif") -> Path:
         return out_dir / f"{stem}_{sfx}.{ext}"
     print(f"\n=== {sfx} ===  grid {W}x{H} @ {res} m  CRS={dst_crs}  tiles={len(tiles)}")
-    print(f"  output dir: {out_dir.relative_to(ROOT)}")
+    try:
+        _shown = out_dir.resolve().relative_to(ROOT)
+    except ValueError:  # output outside the repo (e.g. H:\lidar county stacks)
+        _shown = out_dir
+    print(f"  output dir: {_shown}")
 
     # 0) Merge (and optionally reproject + crop) if multiple inputs or reproj needed.
     if len(tiles) == 1 and src_crs is None:
@@ -331,6 +336,10 @@ def build(
     op_pos, op_neg = openness(dem, L_cells=int(25 / res), cellsize=res)
     write_tif(out("openness_pos"), op_pos, transform=transform, crs=dst_crs)
     write_tif(out("openness_neg"), op_neg, transform=transform, crs=dst_crs)
+
+    if not overview:
+        print(f"=== {sfx} DONE (no overview) ===")
+        return
 
     # 6) Overview PNG — stems are looked up via out() which adds the suffix.
     panels = [

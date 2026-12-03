@@ -3,6 +3,13 @@
 Live list of deferred ideas and open follow-ups. Check this before proposing new directions. Recreated 2026-06-03 (the prior file was missing from disk).
 
 
+## US county derivatives (added 2026-12-03)
+
+From `docs/iterations/us_county_derivatives_1m.md`.
+- Re-download the 37 tiles in `H:\lidar\failed_downloads.txt` (mostly Ohio, HTTP 429). Then rerun the county; only the missing blocks are rebuilt.
+- The PA models consume `roughness_11`, which the builder does not emit (same gap as Oil Creek). Add it before running inference on these counties.
+- `.venv/pyvenv.cfg` still points at the old base Python path (`AppData\...\Python313`). Recreate the venv or edit `home`, so that `multiprocessing` works without the workaround.
+
 ## Plan documents (added 2026-11-04)
 Authoritative rules `docs/plans/protocol_gates_and_metrics.md`. Downloads `docs/plans/download_manifest.md`. Association and recall-gap results WITHDRAWN (wrong input), rerun after the input contract is fixed.
 One plan per expansion item in `docs/plans/` (index `docs/plans/README.md`). Do P1 and P2 first. Nothing in them has been run.
