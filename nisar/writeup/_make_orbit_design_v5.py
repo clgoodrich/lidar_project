@@ -213,6 +213,12 @@ for ref in REFS:
     for text, ital in ref:
         r = p.add_run(text); r.italic = bool(ital); r.font.size = Pt(10)
 
+# AI disclosure, one line after the references (the brief asks for it; references sit outside the page limit)
+p = d.add_paragraph()
+p.paragraph_format.space_before = Pt(8)
+r = p.add_run("AI use. "); r.bold = True; r.font.size = Pt(10)
+r = p.add_run("Claude (Anthropic) assisted with processing code, figures and editing of this write-up."); r.font.size = Pt(10)
+
 # ------------------------------------------------------------------ layout only
 FIG_SCALE = 0.95
 for sec in d.sections:
