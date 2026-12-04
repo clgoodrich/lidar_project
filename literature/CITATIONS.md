@@ -883,7 +883,7 @@ Background reading. PDFs in `data/_source/reference/related_work/methane/` (git-
 
 ## Design write-up v4 (2026-12-04): persistent, distributed and small-baseline methods
 
-All added for the time-series methods section of the capstone design write-up. Each one is cited in the paper, not acted on in code yet. DOIs checked against Crossref on 2026-12-04. Generated: `nisar/writeup/_make_orbit_design_v4.py; nisar/writeup/Looking for Orphaned Wells from Orbit_v4.docx`. Source for all: cite-only (paywalled journals), DOI links below.
+Added for the time-series discussion behind the capstone design write-up. Revised 2026-12-04: the user asked for v4 to change v3 as little as possible, so only Ferretti 2011, Hooper 2004 and Berardino 2002 are cited in the paper; the rest record the methods discussion (not cited, not acted on in code). DOIs checked against Crossref on 2026-12-04. Generated: `nisar/writeup/_make_orbit_design_v4.py; nisar/writeup/Looking for Orphaned Wells from Orbit_v4.docx`. Source for all: cite-only (paywalled journals), DOI links below.
 
 ### Ferretti, Prati & Rocca 2000 — permanent scatterers, first paper
 - **Citation:** Ferretti, A., Prati, C., & Rocca, F. (2000). "Nonlinear subsidence rate estimation using permanent scatterers in differential SAR interferometry." *IEEE TGRS* 38(5), 2202–2212. doi:10.1109/36.868878.
