@@ -1,6 +1,6 @@
 """Build the plain-style scrolling web page of the 10-minute talk from the deck.
 Input : docs/presentation/v21_remotesensing/RemoteSensing_option2_v21_10min.pptx
-Output: C:/Users/colto/Documents/GitHub/remote_sensing_class/index.html (plain style)
+Output: C:/Users/colto/Documents/GitHub/remote_sensing_class/talk/index.html (archived talk page)
 Run   : python docs/presentation/v21_remotesensing/_build_web_page.py
 """
 import html, io, re
@@ -10,7 +10,7 @@ from PIL import Image
 
 D = Path(__file__).resolve().parent
 DECK = D / "RemoteSensing_option2_v21_10min.pptx"
-OUT = Path(r"C:/Users/colto/Documents/GitHub/remote_sensing_class")
+OUT = Path(r"C:/Users/colto/Documents/GitHub/remote_sensing_class/talk")  # archived 2026-12-04; the full site is built by v22_website/_build_site.py
 ASSETS = OUT / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 
