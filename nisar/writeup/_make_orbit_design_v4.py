@@ -10,7 +10,7 @@ The user asked to change as little as possible from v3 (2026-12-04). Every v3 se
   2. Future Work, first paragraph: the time series needed, and a theoretical mission.
   3. A short "What Changed After the Oral" section, which the capstone brief requires.
   4. Three references (Berardino 2002, Ferretti 2011, Hooper 2004), Crossref-checked 2026-12-04.
-Formatting only: Figure 1 scaled down so the body stays within 3 pages.
+Layout only: Figure 1 set beside the placement paragraph so it keeps its size within 3 pages.
 """
 import copy
 from pathlib import Path
@@ -21,8 +21,8 @@ from docx.oxml.ns import qn
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE / "Looking for Orphaned Wells from Orbit_v3.docx"
-OUT = HERE / "Looking for Orphaned Wells from Orbit_v4.docx"
-FIG_SCALE = 0.58
+OUT = Path(__import__("os").environ.get("V4_OUT", HERE / "Looking for Orphaned Wells from Orbit_v4.docx"))
+FIG_SCALE = 0.95
 XML_SPACE = "{http://www.w3.org/XML/1998/namespace}space"
 
 d = docx.Document(SRC)
@@ -73,7 +73,7 @@ ps.runs[0].text = (
     "The steel test is only the first, amplitude half of persistent-scatterer analysis. The second half checks that "
     "each pixel’s phase also stays steady once terrain, atmosphere and orbit error are removed (Hooper et al., 2004), "
     "and needs about 20 dates per track, so the steady pixels we found are candidates, not confirmed persistent "
-    "scatterers. Two related methods fit other parts of the problem. Distributed-scatterer processing combines every "
+    "scatterers. Distributed-scatterer processing combines every "
     "date pair over a patch of similar ground (Ferretti et al., 2011), which is what a cleared pad is. Small-baseline "
     "processing, or SBAS, averages neighboring pixels over short date pairs (Berardino et al., 2002). It suits regional "
     "motion but blurs a wellhead into the forest, so we used it only for slope motion.")
@@ -140,10 +140,15 @@ for sec in d.sections:
     sec.left_margin = sec.right_margin = docx.shared.Inches(0.9)
 # formatting only: let the long Results table break across pages instead of leaving a gap
 res_tbl = d.tables[1]._tbl
-for el in list(res_tbl.iter(qn("w:keepNext"))):
-    el.getparent().remove(el)
+res_mar = OxmlElement("w:tblCellMar")
+for side in ("left", "right"):
+    e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), "40"); e.set(qn("w:type"), "dxa"); res_mar.append(e)
+res_tbl.tblPr.append(res_mar)
+for tr in res_tbl.findall(qn("w:tr"))[1:]:          # header row keeps its keep-with-next, so it never sits alone
+    for el in list(tr.iter(qn("w:keepNext"))):
+        el.getparent().remove(el)
 # column widths that suit the text (inches): stricter-controls column is the longest
-W = [1.25, 1.45, 2.55, 1.45]
+W = [1.3, 1.65, 2.55, 1.3]
 for gc, w in zip(res_tbl.tblGrid.findall(qn("w:gridCol")), W):
     gc.set(qn("w:w"), str(int(w * 1440)))
 for tr in res_tbl.findall(qn("w:tr")):
@@ -211,11 +216,65 @@ ref_after("Goodrich, C. (2026)", [
     ("Geophysical Research Letters, 31", 1),
     ("(23), L23611. https://doi.org/10.1029/2004GL021737", 0)])
 
-# formatting only: smaller figure
+# layout only: Figure 1 at its full v3 size or larger, set beside the Data paragraph
+# (the Data paragraph, which describes the NISAR product the figure shows) in a borderless two-cell table, so the figure stays large without pushing the body past 3 pages
 for el in d.element.body.iter():
     if el.tag in (qn("wp:extent"), "{http://schemas.openxmlformats.org/drawingml/2006/main}ext"):
         el.set("cx", str(int(int(el.get("cx")) * FIG_SCALE)))
         el.set("cy", str(int(int(el.get("cy")) * FIG_SCALE)))
-
+place_p = find("Our test area is the training block")
+# the paragraph is longer than the figure, so the part after "favors the canopy." continues full width below it
+_full = place_p.text
+_cut = _full.index("NISAR looks to the left of its flight path")
+rest_p = para_after(place_p, _full[_cut:])
+for r in place_p.runs[1:]:
+    r._r.getparent().remove(r._r)
+place_p.runs[0].text = _full[:_cut].rstrip()
+fig_p = [p for p in d.paragraphs if p._p.findall(".//" + qn("w:drawing"))][0]
+cap_p = find("Figure 1.")
+fig_w = 3.6 * FIG_SCALE + 0.1
+text_w = (d.sections[0].page_width - d.sections[0].left_margin - d.sections[0].right_margin) / 914400 - fig_w
+tbl = d.add_table(rows=1, cols=2)
+place_p._p.addprevious(tbl._tbl)
+tblPr = tbl._tbl.tblPr
+borders = OxmlElement("w:tblBorders")
+for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+    e = OxmlElement(f"w:{side}"); e.set(qn("w:val"), "nil"); borders.append(e)
+tblPr.append(borders)
+mar = OxmlElement("w:tblCellMar")
+for side, w in (("left", 0), ("right", 0)):
+    e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), str(w)); e.set(qn("w:type"), "dxa"); mar.append(e)
+tblPr.append(mar)
+for gc, w in zip(tbl._tbl.tblGrid.findall(qn("w:gridCol")), (text_w, fig_w)):
+    gc.set(qn("w:w"), str(int(w * 1440)))
+left, right = tbl.rows[0].cells
+left.width, right.width = docx.shared.Inches(text_w), docx.shared.Inches(fig_w)
+for cell, paras in ((left, [place_p]), (right, [fig_p, cap_p])):
+    empty = cell.paragraphs[0]._p
+    for par in paras:
+        cell._tc.append(par._p)
+    cell._tc.remove(empty)
+left.paragraphs[0].paragraph_format.right_indent = docx.shared.Inches(0.15)
+# Table 1 and its caption go in the left cell too, under the text, so no full-width block is left to strand at a page end
+t1cap = find("Table 1. NISAR tracks")
+t1 = t1cap._p.getprevious()
+assert t1.tag == qn("w:tbl")
+left._tc.append(t1)
+left._tc.append(t1cap._p)
+T1W = [0.45, 0.8, 0.8, 0.65, 0.4]
+for gc, w in zip(t1.tblGrid.findall(qn("w:gridCol")), T1W):
+    gc.set(qn("w:w"), str(int(w * 1440)))
+for tr in t1.findall(qn("w:tr")):
+    for tc, w in zip(tr.findall(qn("w:tc")), T1W):
+        tcw = tc.find(qn("w:tcPr")).find(qn("w:tcW"))
+        tcw.set(qn("w:w"), str(int(w * 1440))); tcw.set(qn("w:type"), "dxa")
+t1mar = OxmlElement("w:tblCellMar")
+for side in ("left", "right"):
+    e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), "40"); e.set(qn("w:type"), "dxa"); t1mar.append(e)
+t1.tblPr.append(t1mar)
+for kn in t1cap._p.iter(qn("w:keepNext")):
+    kn.getparent().remove(kn)
+right.paragraphs[0].paragraph_format.keep_with_next = True
+find("References").paragraph_format.page_break_before = True   # references start their own page
 d.save(OUT)
 print("wrote", OUT)
