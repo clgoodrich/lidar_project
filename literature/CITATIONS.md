@@ -880,3 +880,47 @@ Background reading. PDFs in `data/_source/reference/related_work/methane/` (git-
 - **Generated:** `nisar/writeup/nisar_secondary_writeup_9t.md`.
 
 - **Verified 2026-11-29:** DEP title on PASDA dataset 1088 is "Oil Gas Locations - Conventional Unconventional" (we use the 2026_04 release). USGS project directory PA_WesternPA_2019_D20 exists on rockyweb (formal title not stated). ASF's NISAR page now redirects to NASA Earthdata; processing versions P05023/P05036 come from our granule names. Crossref-checked DOIs: Ferretti, Le Toan, Small, Touzi, Richards, Hanley & McNeil; NISAR DEM DOI resolves to Earthdata.
+
+## Design write-up v4 (2026-12-04): persistent, distributed and small-baseline methods
+
+All added for the time-series methods section of the capstone design write-up. Each one is cited in the paper, not acted on in code yet. DOIs checked against Crossref on 2026-12-04. Generated: `nisar/writeup/_make_orbit_design_v4.py; nisar/writeup/Looking for Orphaned Wells from Orbit_v4.docx`. Source for all: cite-only (paywalled journals), DOI links below.
+
+### Ferretti, Prati & Rocca 2000 — permanent scatterers, first paper
+- **Citation:** Ferretti, A., Prati, C., & Rocca, F. (2000). "Nonlinear subsidence rate estimation using permanent scatterers in differential SAR interferometry." *IEEE TGRS* 38(5), 2202–2212. doi:10.1109/36.868878.
+- **About:** Introduces the permanent-scatterer method: single-reference interferograms, point targets steady over long stacks.
+- **Used for:** Defining the two halves of PS analysis (amplitude candidates, then phase steadiness) in Section 3.
+
+### Hooper et al. 2004 — StaMPS persistent scatterers in natural terrain
+- **Citation:** Hooper, A., Zebker, H., Segall, P., & Kampes, B. (2004). "A new method for measuring deformation on volcanoes and other natural terrains using InSAR persistent scatterers." *Geophysical Research Letters* 31(23), L23611. doi:10.1029/2004GL021737.
+- **About:** Selects PS by phase steadiness without a motion model, so it works on non-urban ground.
+- **Used for:** The phase-steadiness step (temporal coherence) proposed for the forested training block.
+
+### Ferretti et al. 2011 — SqueeSAR distributed scatterers
+- **Citation:** Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F., & Rucci, A. (2011). "A new algorithm for processing interferometric data-stacks: SqueeSAR." *IEEE TGRS* 49(9), 3460–3470. doi:10.1109/TGRS.2011.2124465.
+- **About:** Groups statistically similar neighbouring pixels and estimates one phase per date from all pairs.
+- **Used for:** Proposing distributed-scatterer processing for pads (uniform clearings of about 70 pixels).
+
+### Ansari, De Zan & Bamler 2018 — eigendecomposition phase linking (EMI)
+- **Citation:** Ansari, H., De Zan, F., & Bamler, R. (2018). "Efficient phase estimation for interferogram stacks." *IEEE TGRS* 56(7), 4109–4125. doi:10.1109/TGRS.2018.2826045.
+- **About:** Fast, robust phase linking from the full coherence matrix.
+- **Used for:** The phase-linking definition in Section 3.
+
+### De Zan, Zonno & López-Dekker 2015 — phase inconsistencies (closure phase)
+- **Citation:** De Zan, F., Zonno, M., & López-Dekker, P. (2015). "Phase inconsistencies and multiple scattering in SAR interferometry." *IEEE TGRS* 53(12), 6608–6616. doi:10.1109/TGRS.2015.2444431.
+- **About:** Soil moisture and vegetation make interferometric phases inconsistent across pairs, biasing short-pair networks.
+- **Used for:** Why SBAS is limited to slope and atmosphere checks, not wells.
+
+### Navarro-Sanchez, Lopez-Sanchez & Vicente-Guijalba 2010 — polarimetric PS
+- **Citation:** Navarro-Sanchez, V. D., Lopez-Sanchez, J. M., & Vicente-Guijalba, F. (2010). "A contribution of polarimetry to satellite differential SAR interferometry: Increasing the number of pixel candidates." *IEEE GRSL* 7(2), 276–280. doi:10.1109/LGRS.2009.2033013.
+- **About:** Chooses the polarimetric channel combination that minimises amplitude dispersion per pixel.
+- **Used for:** Proposed polarimetric candidate step on NISAR HH/HV.
+
+### Mirzaee, Amelung & Fattahi 2023 — MiaplPy
+- **Citation:** Mirzaee, S., Amelung, F., & Fattahi, H. (2023). "Non-linear phase linking using joined distributed and persistent scatterers." *Computers & Geosciences* 171, 105291. doi:10.1016/j.cageo.2022.105291.
+- **Used for:** Proposed software for the joint PS + DS phase step.
+
+### Yunjun, Fattahi & Amelung 2019 — MintPy
+- **Citation:** Yunjun, Z., Fattahi, H., & Amelung, F. (2019). "Small baseline InSAR time series analysis: Unwrapping error correction and noise reduction." *Computers & Geosciences* 133, 104331. doi:10.1016/j.cageo.2019.104331.
+- **Used for:** Proposed software for the SBAS slope and atmosphere check.
+
+Berardino et al. 2002 (above) is also cited in v4, now as the SBAS reference in Section 3.
