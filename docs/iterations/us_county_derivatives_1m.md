@@ -1,6 +1,6 @@
-# US county lidar: 1 m derivative stacks (48 counties, 19 states)
+# US county lidar: 1 m derivative stacks (46 counties, 19 states)
 
-**Status:** pilot passed 2026-12-03. Full run started 2026-12-03 (log `I:\lidar\_derivatives_run.log`). The per-county table at the bottom is filled in when the run finishes.
+**Status:** complete 2026-12-03. All 46 county folders on `I:\lidar` have derivative stacks: 2,390 blocks built, 327 empty, 0 failed. One source tile in Ohio_Licking is unreadable (see Per-county results). Log: `I:\lidar\_derivatives_run.log`.
 
 ## Goal
 
@@ -8,7 +8,7 @@ Build the same 1 m terrain-derivative stack used on the PA blocks for every coun
 
 ## Inputs and provenance
 
-- `I:\lidar\<State>_<County>\*.laz`: USGS 3DEP lidar point cloud (LPC) tiles, 48 county folders, 2,639 tiles, 107 GB. All of them are public 3DEP data from `rockyweb.usgs.gov`.
+- `I:\lidar\<State>_<County>\*.laz`: USGS 3DEP lidar point cloud (LPC) tiles, 46 county folders and 2,636 tiles on `I:`, 107 GB. Before the move, the count on `H:` was recorded as 48 folders and 2,639 tiles. The difference was not traced, because `H:` is no longer mounted. All of them are public 3DEP data from `rockyweb.usgs.gov`.
 - `I:\lidar\failed_downloads.txt`: 37 tiles that did not download (HTTP 429 and timeouts, mostly in Ohio). Those areas are holes in the stacks. Two `.laz.part` files in `Ohio_Noble` are skipped.
 - Header probe, one tile per county, 2026-12-03:
   - Every county is LAS 1.4 point format 6, except McKenzie ND (LAS 1.2, point format 1).
@@ -96,4 +96,67 @@ cd C:/Users/colto/Documents/GitHub/lidar_project
 
 ## Per-county results
 
-Pending the full run.
+The data moved from `H:\lidar` to `I:\lidar` partway through, on 2026-12-03. The run was interrupted once for a restart and resumed. Counties finished before the interruption kept their outputs.
+
+Column meanings:
+- **EPSG**: the target NAD83(2011) UTM code.
+- **pts/m²**: source points per square metre, from the tile headers.
+- **ok**: 1 km blocks built.
+- **empty**: blocks in the grid with no valid DEM inside the cell. These are edges of the county coverage and are not failures.
+- **DEM Z**: the minimum and maximum ground elevation over all blocks, in metres. Use it as a check on the unit conversion: a missed feet conversion would read about 3.28 times too high.
+- **min**: wall-clock minutes for the county's last run. Counties that resumed show only the time for the remainder.
+
+| County | Tiles | EPSG | pts/m² | ok | empty | failed | DEM Z (m) | min |
+|---|---|---|---|---|---|---|---|---|
+| Arizona_Apache | 18 | 6341 | 6.33 | 43 | 26 | 0 | 1780–1810 | 2.2 |
+| Arkansas_Ouachita | 16 | 6344 | 6.34 | 36 | 28 | 0 | 52–95 | 8.8 |
+| California_LosAngeles | 37 | 6340 | 17.21 | 41 | 28 | 0 | 53–244 | 17.6 |
+| Colorado_Phillips | 43 | 6342 | 4.66 | 44 | 0 | 0 | 1113–1139 | 8.7 |
+| Illinois_Cumberland | 87 | 6345 | 9.27 | 44 | 0 | 0 | 105–205 | 12.6 |
+| Indiana_Spencer | 21 | 6345 | 5.26 | 63 | 0 | 0 | 118–167 | 10.5 |
+| Kansas_Labette | 4 | 6344 | 3.04 | 100 | 44 | 0 | 231–303 | 17.8 |
+| Kansas_Montgomery | 4 | 6344 | 3.91 | 100 | 44 | 0 | 219–317 | 18.9 |
+| Kentucky_Clinton | 18 | 6345 | 5.48 | 57 | 0 | 0 | 165–332 | 9.0 |
+| Kentucky_Cumberland | 23 | 6345 | 7.7 | 68 | 0 | 0 | 167–348 | 13.3 |
+| Kentucky_Daviess | 17 | 6345 | 6.98 | 53 | 0 | 0 | 118–179 | 10.3 |
+| Kentucky_Estill | 16 | 6346 | 5.69 | 54 | 4 | 0 | 191–437 | 8.3 |
+| Kentucky_Green | 19 | 6345 | 8.38 | 55 | 0 | 0 | 158–264 | 12.2 |
+| Kentucky_Lee | 23 | 6346 | 7.61 | 71 | 1 | 0 | 228–409 | 12.4 |
+| Kentucky_Magoffin | 19 | 6346 | 7.95 | 58 | 3 | 0 | 261–432 | 11.6 |
+| Kentucky_Ohio | 23 | 6345 | 10.0 | 68 | 0 | 0 | 121–205 | 15.8 |
+| Kentucky_Powell | 19 | 6346 | 7.35 | 58 | 1 | 0 | 220–415 | 10.3 |
+| Louisiana_Caddo | 36 | 6344 | 50.83 | 36 | 28 | 0 | 58–102 | 44.3 |
+| Missouri_Jackson | 16 | 6344 | 5.32 | 36 | 28 | 0 | 235–321 | 8.7 |
+| NewMexico_Eddy | 16 | 6342 | 3.66 | 36 | 28 | 0 | 1125–1243 | 8.4 |
+| NewMexico_Lea | 20 | 6342 | 3.33 | 56 | 7 | 0 | 949–1004 | 9.3 |
+| NewYork_Allegany | 17 | 6346 | 9.24 | 49 | 11 | 0 | 510–769 | 11.9 |
+| NewYork_Cattaraugus | 20 | 6346 | 9.51 | 56 | 7 | 0 | 464–737 | 13.8 |
+| NorthDakota_McKenzie | 26 | 6342 | 2.8 | 55 | 4 | 0 | 594–738 | 7.6 |
+| Ohio_Athens | 202 | 6346 | 20.28 | 43 | 1 | 0 | 184–296 | 14.7 |
+| Ohio_Columbiana | 202 | 6346 | 13.93 | 41 | 0 | 0 | 320–377 | 11.7 |
+| Ohio_Jefferson | 203 | 6346 | 19.52 | 40 | 0 | 0 | 212–410 | 13.6 |
+| Ohio_Licking (1 tile unreadable) | 203 | 6346 | 17.14 | 42 | 0 | 0 | 245–380 | 12.8 |
+| Ohio_Monroe | 204 | 6346 | 21.22 | 43 | 0 | 0 | 223–368 | 15.2 |
+| Ohio_Morgan | 197 | 6346 | 66.89 | 45 | 0 | 0 | 194–327 | 52.1 |
+| Ohio_Noble | 201 | 6346 | 20.38 | 42 | 0 | 0 | 201–355 | 15.8 |
+| Ohio_Perry | 197 | 6346 | 22.14 | 43 | 1 | 0 | 189–325 | 16.7 |
+| Ohio_Washington | 180 | 6346 | 19.82 | 42 | 0 | 0 | 196–344 | 16.9 |
+| Oklahoma_Creek | 16 | 6343 | 3.49 | 49 | 0 | 0 | 217–302 | 9.9 |
+| Oklahoma_Kay | 18 | 6343 | 4.03 | 53 | 3 | 0 | 325–371 | 13.0 |
+| Oklahoma_Muskogee | 20 | 6344 | 2.87 | 62 | 1 | 0 | 165–208 | 12.3 |
+| Oklahoma_Nowata | 21 | 6344 | 3.53 | 58 | 11 | 0 | 196–237 | 12.7 |
+| Oklahoma_Okmulgee | 17 | 6344 | 2.86 | 55 | 1 | 0 | 176–218 | 10.4 |
+| Oklahoma_Pawnee | 16 | 6343 | 5.99 | 49 | 0 | 0 | 220–316 | 14.2 |
+| Oklahoma_Rogers | 16 | 6344 | 3.46 | 49 | 0 | 0 | 194–263 | 10.8 |
+| Oklahoma_Tulsa | 52 | 6344 | 17.95 | 42 | 3 | 0 | 174–291 | 22.1 |
+| Oklahoma_Washington | 16 | 6344 | 3.45 | 50 | 2 | 0 | 200–239 | 11.0 |
+| Tennessee_Fentress | 17 | 6345 | 9.56 | 66 | 1 | 0 | 211–538 | 20.8 |
+| Texas_Pecos | 17 | 6342 | 3.42 | 48 | 10 | 0 | 729–759 | 12.1 |
+| WestVirginia_Pleasants | 27 | 6346 | 19.25 | 41 | 0 | 0 | 183–352 | 19.8 |
+| Wyoming_Crook | 36 | 6342 | 4.82 | 50 | 1 | 0 | 1271–1351 | 11.5 |
+
+Totals: 46 counties, 2,636 tiles, 2,390 blocks built, 327 empty, 0 failed.
+
+- **Ohio_Licking:** `I:\lidar\Ohio_Licking\USGS_LPC_OH_Statewide_Phase2_2020_B20_BS20080733.laz` (7.5 MB) fails in laspy with `IoError: failed to fill whole buffer`. It is most likely truncated in download. The area under it is nodata, and `_cells_utm` is kept for this county so it can be rerun. Fix: re-download the tile, then run `--counties Ohio_Licking`. Only the affected blocks rebuild.
+- Elevation ranges match each county's terrain. Examples: the Red River plain in Caddo LA at 58–102 m, the Pecos TX plains at 729–759 m, and the Black Hills foothills in Crook WY at 1,271–1,351 m. None of them looks like an unconverted feet value.
+- The densest counties set the run time. Ohio_Morgan at 67 pts/m² took 52 min, and Louisiana_Caddo at 51 pts/m² took 44 min. Both were capped at 3 or fewer parallel blocks by the memory budget.
