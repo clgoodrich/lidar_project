@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 - Class website: details from the 45-slide deck restored
+
+- `docs/presentation/v23_website/_build_talk_site.py` now pulls the dropped v21 slides (definitions, DEP offsets, per-layer terrain and annotation maps, matching, probability/cutoff, Tile 616591 found, further research, appendix tables) into the talk-ordered site. Slide 29 left out (red/green), slide 42 coherence numbers left out (pre-June 2026). See `docs/iterations/project_website_v23.md`.
+
 ## 2026-12-05 - Class website cut back to the talk (v23)
 
 - New builder `docs/presentation/v23_website/_build_talk_site.py`; doc `docs/iterations/project_website_v23.md`.

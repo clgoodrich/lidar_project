@@ -4,7 +4,11 @@ explanation that did not fit on the slide. Replaces the v22 ten-tab site (2026-1
 architecture-comparison material is gone). Plain, hand-built look: one column, serif text, text links.
 
 Inputs : C:/Users/colto/Documents/GitHub/remote_sensing_class/talk/assets/   (v21 talk figures)
-         docs/presentation/v19_maps_and_plain_results/WellSight_Presentation v19.pptx  (wellhead photo only)
+         docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx  (the 45-slide deck the talk was cut from;
+             its dropped slides come back here: definitions, DEP offsets, each terrain layer, each annotation layer,
+             rim-floor matching, probability and cutoff, Tile 616591 found, further research, appendix tables.
+             Left out: slide 29 (train/val/test in red and green, fails the colourblind rule) and the slide 42
+             coherence numbers (pre-June 2026 beta data). Permian lines in the notes are not used.)
          agu_poster/figures/  (five folds, seven channels around one pit)
 Output : C:/Users/colto/Documents/GitHub/remote_sensing_class/
              index.html method.html results.html limits.html references.html
@@ -29,7 +33,7 @@ ROOT = HERE.parents[2]
 OUT = Path(r"C:/Users/colto/Documents/GitHub/remote_sensing_class")
 IMG = OUT / "img"
 TALK = OUT / "talk" / "assets"
-V19 = ROOT / "docs/presentation/v19_maps_and_plain_results/WellSight_Presentation v19.pptx"
+V21 = ROOT / "docs/presentation/v21_remotesensing/RemoteSensing_option2_v21.pptx"   # the 45-slide deck the talk was cut from
 POSTER = ROOT / "agu_poster/figures"
 
 if IMG.exists():
@@ -39,23 +43,32 @@ for old in ["problem", "data", "terrain", "labels", "model", "beyond", "scaling"
     (OUT / f"{old}.html").unlink(missing_ok=True)
 
 
-def _v19_pic(slide, k):
-    s = Presentation(V19).slides[slide - 1]
-    pics = [sh for sh in s.shapes if sh.shape_type == 13]
+_deck = None
+
+
+def _v21_pic(slide, k):
+    global _deck
+    if _deck is None:
+        _deck = Presentation(V21)
+    pics = [sh for sh in _deck.slides[slide - 1].shapes if sh.shape_type == 13]
     return pics[k].image.blob
 
 
-def img(src, name):
+def img(src, name, crop_bottom=0):
+    """src: 'v21:<slide>_<k>' | 'talk:<file>' | 'poster:<file>'. crop_bottom trims a footnote off the image."""
     kind, ref = src.split(":", 1)
-    if kind == "v19":
+    if kind == "v21":
         sl, k = ref.split("_")
-        blob = _v19_pic(int(sl), int(k))
+        blob = _v21_pic(int(sl), int(k))
     else:
         blob = ({"talk": TALK, "poster": POSTER}[kind] / ref).read_bytes()
     im = Image.open(io.BytesIO(blob))
+    fmt = im.format
+    if crop_bottom:
+        im = im.crop((0, 0, im.width, im.height - crop_bottom))
     if im.width > 1800:
         im = im.resize((1800, round(im.height * 1800 / im.width)), Image.LANCZOS)
-    if im.format == "JPEG" or len(blob) > 900_000:
+    if fmt == "JPEG" or len(blob) > 900_000:
         p = IMG / f"{name}.jpg"
         im.convert("RGB").save(p, quality=85, optimize=True)
     else:
@@ -93,6 +106,12 @@ def SLIDE(base, over, cap, aspect="1/1"):
             f"<figcaption>Figure @@N@@. {cap}</figcaption></figure>")
 
 
+def GRID(items):
+    """items: (src, caption). A plain grid of small figures, each with its own caption."""
+    cells = "".join(f'<figure><a href="{s}"><img src="{s}" alt=""></a><figcaption>{c}</figcaption></figure>' for s, c in items)
+    return f'<div class="grid">{cells}</div>'
+
+
 def TABLE(head, rows, cap):
     h = "".join(f"<th>{c}</th>" for c in head)
     b = ""
@@ -118,6 +137,10 @@ body["index"] = (
     '<p class="intro">These pages go with my 10-minute talk for the remote sensing class. They follow the slides in order. '
     "Under each one is the part I did not have time to say: where the numbers come from, why we made each choice, and what the figures show. "
     'The talk page itself is still at <a href="talk/">talk/</a>.</p>'
+    + P("In short, what we did:")
+    + UL("Drew the pits (inside and outside edge), pads, roads and drainage by hand on bare-earth lidar.",
+         "Trained U-Net models on one block and used them to predict in an area next to it they had never seen.",
+         "Tested the new NISAR radar data (L-band) as a side check.")
     + H("The problem", "problem")
     + FIG(img("talk:s02_the_problem_1.png", "problem_oilfield_1800s"), "An oil field in western Pennsylvania in the 1800s.", "34rem")
     + P("The first American oil wells were drilled in Pennsylvania in the mid-1800s. At its peak the state produced about 77% of the world's oil.",
@@ -128,7 +151,11 @@ body["index"] = (
         "An <i>orphaned</i> well was abandoned before 1985 and has no responsible operator left, so the cost of plugging it falls on the public.",
         "Unplugged wells leak methane, a strong greenhouse gas (Kang et al., 2014), and can let brine and oil reach groundwater. "
         "The 2021 Infrastructure Act set aside $4.7 billion to plug them. The hard part is finding them. Most are decades old and sit under forest that has grown back over them.")
-    + FIG(img("v19:4_0", "problem_exposed_wellhead"), "An exposed wellhead in overgrown brush. Photograph: Scott Detrow / StateImpact Pennsylvania, 2012.", "30rem")
+    + FIG(img("v21:4_0", "problem_documented_wells_pa"), "Documented wells in western Pennsylvania (yellow) on satellite imagery. Each dot is a DEP well record.")
+    + "<h3>What does an orphaned well look like?</h3>"
+    + FIG(img("v21:5_0", "problem_exposed_wellhead"), "An exposed wellhead in overgrown brush. Photograph: Scott Detrow / StateImpact Pennsylvania, 2012.", "30rem")
+    + P("Sometimes it is a pipe sticking out of the brush, like this one. More often it is nothing you can see from the air: a dip in the ground under the trees. "
+        "There are more than 35,000 of these wells in Pennsylvania, and they are hazardous: gas escapes, they pollute groundwater, and an open casing is easy to trip in.")
     + H("Why lidar?", "lidar")
     + P("Lidar is a laser on an aircraft. It fires pulses at the ground and times each return, which gives a distance and so a height. "
         "Some pulses find gaps in the leaves and reach the dirt. If we keep only those ground returns, we get a map of the bare earth under the trees. "
@@ -148,7 +175,33 @@ body["index"] = (
              ["Ground points", "About 2.7 per m&sup2;"],
              ["Elevation model", "Bare earth, 0.5 m cells"]],
             "The survey. QL2 is a USGS grade that sets a minimum point density and vertical accuracy (USGS, 2025).")
+    + P("What QL2 asks for, next to what we measured. The left table is what a QL2 collection typically looks like, not the logged values for this flight.")
+    + '<div class="tables">'
+    + "<div>" + TABLE(["Parameter", "Typical value"],
+            [["Sensor", "Leica ALS80"], ["Laser", "Nd:YAG, 1064 nm (near infrared)"], ["Pulse rate", "200 to 400 kHz"],
+             ["Flying height", "1,400 to 2,400 m above ground"], ["Airspeed", "100 to 130 knots"], ["Swath width", "750 to 1,500 m"],
+             ["Swath overlap", "30 to 60%"], ["Footprint", "0.25 to 0.50 m across"], ["Beam divergence", "0.22 to 0.30 mrad"],
+             ["Platform", "Fixed-wing (e.g. Cessna Caravan)"]],
+            "Typical 3DEP QL2 collection.") + "</div><div>"
+    + TABLE(["QL2 requirement", "Value"],
+            [["Nominal pulse spacing", "&le; 0.71 m"], ["Point density", "&ge; 2.0 pts/m&sup2;"], ["DEM cell size", "1.0 m"],
+             ["Vertical accuracy", "RMSE &le; 0.10 m"], ["Relative accuracy", "&le; 0.06 m (smooth ground)"], ["Returns per pulse", "&ge; 3"],
+             ["Season", "Leaf-off preferred, snow-free required"], ["Format", "LAS 1.4, point formats 6 to 10"],
+             ["<b>Our ground density</b>", "<b>About 2.7 ground pts/m&sup2;</b>"]],
+            "QL2 requirements (USGS, 2025). Our ground-point density alone is above the 2.0 minimum for all points.")
+    + "</div></div>"
 )
+
+LAYER_FIGS = [
+    (11, "slope", "<b>Slope.</b> How steep is it? Flat is dark, steep is bright. A pit is a flat floor ringed by steep walls, so it shows as a bright ring around a dark center."),
+    (12, "roughness", "<b>Roughness.</b> Is it bumpy? How much the surface wobbles over a short distance (Riley et al., 1999). A silted pit floor is smooth."),
+    (13, "tpi", "<b>Topographic position (TPI).</b> Is it higher or lower than its neighbors? (Weiss, 2001). Ridges are positive, hollows negative; a pit is a small patch of strong negative."),
+    (14, "lrm", "<b>Local relief (LRM), 25 m.</b> Are there odd bumps? The ground minus a smoothed copy of itself (Hesse, 2010). Hills cancel and the small man-made stuff is left."),
+    (15, "openness_pos", "<b>Positive openness.</b> Does it stick out? How much sky a point can see (Yokoyama et al., 2002). High on ridges, low in ditches."),
+    (16, "openness_neg", "<b>Negative openness.</b> Is it down inside something? How enclosed a point is. Standing in a pit, most of the view is blocked. The single most useful layer for pits."),
+    (17, "hillshade", "<b>Hillshade.</b> What if a sun shone on it? Shadows from a fake sun. Easy for the eye, but not data, and not given to the model."),
+    (19, "rrim", "<b>Red relief image map (RRIM).</b> Shape without a fake sun (Chiba et al., 2008). Red is slope, brightness is openness."),
+]
 
 LAYERS = [
     ("Slope", "how steep each cell is. A pit is a flat floor ringed by steep walls, so it shows as a bright ring around a dark centre."),
@@ -169,12 +222,27 @@ body["method"] = (
     + FIG(img("talk:s05_step_1_terrain_derivatives_1.jpg", "method_terrain_eleven"),
           "Eleven views of one hillside. Blue borders mark the seven layers fed to the U-Net.")
     + P("A derivative asks one question about the shape of the ground at every cell and draws the answer as an image. "
-        "No single one separates a pit from everything else, so the model reads seven at once. The ones that matter here:")
-    + UL(*[f"<b>{n}</b>: {t}" for n, t in LAYERS])
+        "No single one separates a pit from everything else, so the model reads seven at once. "
+        "Here they are one at a time, all on the same small window of the training block (scale bar 50 m), with the question each one answers.")
+    + GRID([(img(f"v21:{sl}_0", f"method_layer_{nm}"), c) for sl, nm, c in LAYER_FIGS])
+    + P("The red relief image map needs one more word, since most maps on these pages are RRIMs. "
+        "Hillshade invents a sun direction, so anything lined up with that direction washes out. The RRIM uses no sun. "
+        "It puts slope in as red and the difference between positive and negative openness in as brightness, so shape reads the same from every direction (Chiba et al., 2008). "
+        "Teal is a dip (a valley, road bed or pit floor), bright yellow-white is a rim or ridge, grey is flat, red is steep.",
+        "Why red? It has a long, obvious ramp from white to full color, and Chiba found it gave the strongest 3D impression. "
+        "Slope (how red) and shape (how bright) stay separate to the eye, and red sits cleanly on top of ordinary topographic maps.")
+    + FIG(img("v21:18_0", "method_rrim_recipe"), "How a red relief image map is built: positive and negative openness are differenced for brightness, and slope is added as red.")
     + FIG(img("poster:poster_channels_one_pit_9t.png", "method_seven_channels_one_pit"),
           "The seven input layers around one pit: local relief at 25 m and 5 m, slope, topographic position, positive and negative openness, roughness.")
     + P("Window sizes come from the literature rather than guesses: TPI radii of 5, 15 and 25.5 m (Weiss, 2001; De Reu et al., 2013), "
         "local relief windows of 5 to 51 cells (Hesse, 2010), an 11 by 11 roughness kernel (Riley et al., 1999), and a 25 m openness radius (Yokoyama et al., 2002).")
+    + TABLE(["Parameter", "Value", "Source"],
+            [["DEM cell size", "0.5 m", "Hesse (2010); Doneus (2013)"],
+             ["TPI radii", "5 / 15 / 25.5 m", "Weiss (2001); De Reu et al. (2013)"],
+             ["Local relief windows", "5 to 51 cells", "Hesse (2010); Bofinger et al. (2006)"],
+             ["Roughness kernel", "11 &times; 11 cells", "Riley et al. (1999)"],
+             ["Openness radius", "25 m", "Yokoyama et al. (2002)"]],
+            "Layer settings and where each came from.")
     + H("Why we drew our own labels", "labels")
     + FIG(img("talk:dep_records_rrim_training_block.png", "method_dep_records_rrim"),
           "DEP well records (blue dots) on a red relief image map from bare-earth lidar. The two yellow dashed rings mark records with no pit within 50 m.", "36rem")
@@ -182,16 +250,27 @@ body["method"] = (
         "Coordinates recorded before about 1990 were read off paper plat maps, and they can be 50 to 200 m off. "
         "Some records have no pit under them at all, and many clear pits have no record.",
         "A model trained on those points would learn to reproduce bad coordinates. So every label was drawn by hand on the lidar instead.")
+    + FIG(img("v21:8_0", "method_dep_offsets_hillshade"),
+          "A closer look on hillshade: DEP well records (red dots) and the pits we could see (white stars). Many dots sit off the pits, and some pits have no dot.", "34rem")
+    + P("One terrain layer is not enough either. Local relief and topographic position on their own also light up natural hollows, which is why the model reads seven.")
     + H("What we drew by hand", "drawn")
     + FIG(img("talk:label_overview_training_block.png", "method_label_overview"),
           "Hand-drawn pits, pads, roads and drainage on the red relief image map, a 1.2 km window of the 4.5 km training block.", "36rem")
-    + TABLE(["Layer", "Count in the training block", "Size"],
-            [["Pit rims (outer edge)", "506 outlines", "Median 183 m&sup2;"],
-             ["Pit floors (flat bottom)", "503 floors", "Median 26 m&sup2;"],
-             ["Pads", "650", "Median 1,645 m&sup2;"],
-             ["Roads", "206 km", ""],
-             ["Drainage", "45 km", "Not a target; drawn so the road model learns a stream is not a road"]],
-            "What was drawn. Each pit was drawn twice, once as a rim and once as a floor, and code paired each floor with the rim it overlaps most.")
+    + P("Each layer separately, with the numbers for the whole training block. The maps show a window of it.")
+    + GRID([(img("v21:21_0", "method_drawn_roads"),
+             "<b>Roads.</b> 206.1 km in the training block, 1,358 lines, median 106 m and mean 152 m long. Plus 61 lines (7.0 km) drawn as <i>not</i> road: things that look like roads and are not, so the model learns to reject them."),
+            (img("v21:22_0", "method_drawn_drainage"),
+             "<b>Drainage.</b> 45.0 km, training block only. 594 lines cut into 1,791 training segments (median 21 m). 27.5 km stream, 1.9 km short channels, 15.6 km unlabeled. Not a target: from above a ditch looks like a road, and the road model kept mixing them up."),
+            (img("v21:23_0", "method_drawn_pads"),
+             "<b>Pads.</b> 650 pads, 1.15 km&sup2; in total. Median 1,645 m&sup2; (about 40 m on a side), mean 1,771 m&sup2;; the middle 80% fall between 1,029 and 2,614 m&sup2;."),
+            (img("v21:24_0", "method_drawn_pit_rims"),
+             "<b>Pit rims (outside).</b> 506 outlines, 96,600 m&sup2;. Median 183 m&sup2;, mean 191 m&sup2;; middle 80% between 121 and 267 m&sup2;. 503 pair with a floor, giving 81,500 m&sup2; of measurable wall."),
+            (img("v21:25_0", "method_drawn_pit_floors"),
+             "<b>Pit floors (inside).</b> 503 floors, 14,700 m&sup2;. Median 26 m&sup2;, mean 29 m&sup2;; middle 80% between 14 and 47 m&sup2;. A floor is only 15% of its rim's area; the rest is wall."),
+            (img("v21:27_0", "method_rim_floor_matching"),
+             "<b>Matching rims to floors.</b> Each pit was drawn twice, and nothing linked the two drawings. Code paired each floor with the rim it overlaps most: 503 floors and 506 rims gave 503 pairs, leaving 4 rims with no floor.")])
+    + P("Rim and floor are drawn as separate layers because they look completely different to the laser: one is flat and the other is sloped. "
+        "The wall between them is where most of the shape information is.")
     + H("Measured pit morphology", "morphology")
     + FIG(img("talk:s07_measured_pit_morphology_1.png", "method_pit_cross_section"), "Cross-section of the median pit, true scale.")
     + FIG(img("talk:s07_measured_pit_morphology_2.png", "method_pit_plan"), "The median pit from above. Blue: outer rim. Orange: floor.", "34rem")
@@ -217,8 +296,16 @@ body["method"] = (
         "A focal loss (Lin et al., 2017) fixes that. It counts background at 0.05 against 0.475 each for floor and wall, and spends most of its effort on the hard cells near pit edges.",
         "Training uses 128 m patches (256 cells) around drawn pits. Each patch center is shifted by up to 30 m, so the pit is not always in the middle, "
         "and a shifted patch is clipped so it can't reach into a held-out square.",
-        "The model gives a probability, not a yes or no. A cutoff turns it into candidates. "
-        "We set the cutoff on the validation squares with the F2 score, which counts finding a feature twice as much as avoiding a false flag.")
+        "The network works in levels. The top level holds 32 filtered copies of the image (channels), and each level down doubles that (32, 64, 128, 256) while halving the image size, then it climbs back up.")
+    + H("What the model outputs, and committing to an answer", "output")
+    + TWO(img("v21:31_0", "method_pit_probability"), img("v21:32_0", "method_pit_argmax"),
+          "Left: pit-floor probability for every half-meter cell, 0 (white) to 1 (dark blue). Right: what the model commits to, floor in yellow and wall in cyan.")
+    + P("The model does not say yes or no. It gives a probability for every half-meter cell: 0.9 is very sure, 0.1 is barely. "
+        "That is more useful than a verdict, because it leaves the decision about how cautious to be until afterwards.",
+        "A cutoff turns it into an answer. Above it, a cell becomes part of a candidate; below it, nothing. "
+        "Lowering the cutoff catches more real pits and more junk. Raising it is cleaner and misses more. "
+        "There is no correct setting, only the one that suits what happens next. "
+        "We set it on the validation squares with the F2 score, which counts finding a feature twice as much as avoiding a false flag.")
 )
 
 body["results"] = (
@@ -238,6 +325,12 @@ body["results"] = (
             "The same window with hand-drawn pads outlined in yellow, and the model's pad probability (black 0 to white 1). Drag the slider.")
     + P("The models found 76 of the 86 drawn pads (88%), and 67% at the stricter test. Precision is 54%, possibly underestimated for the same reason.",
         "Pads score lower on the strict test because where a pad ends and a wide road begins is a judgment call. The model often finds the pad but draws the edge somewhere else.")
+    + H("Tile 616591: what was found", "found")
+    + FIG(img("v21:36_0", "results_tile616591_found"),
+          "The northern 750 m of Tile 616591. (a) Red relief image map with hand-drawn pads (yellow dashed) and pits. (b) Pads and pits predicted by the five fold models.")
+    + UL("Pits: 118 predicted against 62 drawn, recall 98% at a cutoff of 0.41. The five single models average 96% (standard deviation 2 points), so the averaged models are not hiding one lucky model.",
+         "Pads: 142 predicted against 86 drawn, recall 88% at a cutoff of 0.54. Single models average 86% (standard deviation 1 point).",
+         "Precision (52% pits, 54% pads) may be underestimated: some of the extra predictions could be real features nobody drew.")
     + H("What the numbers say", "numbers")
     + P("Every score here is on ground the models did not train on. How to read them:")
     + UL("<b>Recall</b> is the share of the features we drew that the model found. 61 of 62 drawn pits found is 98%.",
@@ -286,6 +379,24 @@ body["limits"] = (
          "Try the method in other oil and gas fields, with a different lidar survey.",
          "Tie detections to methane emissions, so candidates can be ranked by how much they leak.",
          "Test leaf-off optical imagery next to the lidar to describe the features better.")
+    + "<h3>More ground</h3>"
+    + UL("More of Pennsylvania. McKean County is QL1, about twice the point density, and we already have it. It is also a cleaner delivery: "
+         "the vendor's 18&deg; scan-angle cut, which throws away ground returns at the swath edges, hits 6 of 7 Venango tiles and 0 of 7 McKean tiles. "
+         "So the striping we fought belongs to one flight block, not to lidar.",
+         "Older fields. 8,054 of the 20,108 Venango wells in the DEP export carry a placeholder drilling date, not a real one, and another 1,553 have none at all. "
+         "The wells with the worst records are the old shallow ones this method is for.")
+    + "<h3>A better model</h3>"
+    + UL("The models see seven bare-earth layers and nothing else. Canopy height and return intensity are already built, and neither reaches a model yet, "
+         "so the network only ever sees shape, never vegetation or surface material.",
+         "Add a class for the look-alikes (ponds, cellars, quarry scrapes) and train it in, instead of filtering them out afterwards.",
+         "Each of these is a new input layer or a label change on the same split, not a new network.")
+    + "<h3>Watching what we found</h3>"
+    + FIG(img("v21:42_0", "limits_pit_vs_nisar_pixel", crop_bottom=70),
+          "A pit is a third of one NISAR pixel. Four drawn pits (mean 32 m&sup2;) on 0.5 m lidar, with the 10 m NISAR image grid and one 80 m by 80 m ground-motion (InSAR) pixel. 200 m window in the training block.", "36rem")
+    + P("Lidar says where the wells are. NISAR cannot find a pit: a pit floor is about 6 m across, one image pixel is 10 m and one ground-motion pixel is 80 m, and no processing changes that.",
+        "What it could do is watch the candidates. It is free and covers the same ground every 12 days, so it could check whether the ground over a candidate is settling, "
+        "move those wells to the top of a visit list, and cover ground with no lidar yet, to show where flying a survey is worth the money. "
+        "Snow, freeze and thaw, and summer canopy all degrade the signal, so it needs leaf-off, snow-free pairs. This is a direction, not a result.")
     + H("Conclusions", "conclusions")
     + FIG(img("talk:conclusions_tile616591_window.jpg", "limits_tile616591_four_panel"),
           "One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). "
@@ -352,7 +463,11 @@ ol.refs li{margin:.4rem 0;font-size:.92rem}
 .rng{display:block;width:100%;max-width:36rem;margin:.4rem auto 0}
 .pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
 footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
-@media(max-width:600px){.two{flex-direction:column}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1rem;margin:1rem 0}
+.grid figure{margin:0} .grid figcaption{font-size:.78rem}
+.tables{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap}
+.tables>div{flex:1;min-width:16rem}
+@media(max-width:600px){.two{flex-direction:column}.grid{grid-template-columns:1fr 1fr}}
 """
 JS = """
 document.querySelectorAll('figure').forEach(function(f){
