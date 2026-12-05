@@ -19,7 +19,7 @@ td.n{white-space:nowrap}
 .pitch{border:1pt solid #000;padding:4pt 6pt;margin:4pt 0 2pt;font-size:9.2pt}
 .sub{color:#333;font-size:8pt}
 .page2{break-before:page}
-.qa p{margin:0 0 4pt}
+.qa p{margin:0 0 4pt;break-inside:avoid}
 .qa b{display:block}
 </style></head><body>
 
@@ -154,4 +154,139 @@ td.n{white-space:nowrap}
 <p><b>Data public?</b>Lidar yes (USGS 3DEP). Labels are hand-drawn by us.</p>
 </div>
 </div>
+
+<div class="page2"><h1 style="font-size:11.5pt">Details sheet: the nitty gritty</h1>
+<div class="sub">Sources: data/9t/models/{pit,pad}/unet_cv5/*_per_fold_9t.csv · data/613590/results/tile616591/summary_tile616591.json · docs/lidar_methodology_brief.md</div></div>
+<div class="cols">
+<div class="keep"><h2>Pits, per fold (F2 cutoff, IoU 0.3)</h2>
+<table>
+<tr><th>Fold</th><th>Cut</th><th>Held out</th><th>Pred</th><th>Recall</th><th>Prec.</th><th>R@0.5</th><th>Contain</th></tr>
+<tr><td>0</td><td>0.35</td><td>103</td><td>171</td><td>91.3%</td><td>55.0%</td><td>72.8%</td><td>94.2%</td></tr>
+<tr><td>1</td><td>0.45</td><td>100</td><td>125</td><td>93.0%</td><td>74.4%</td><td>85.0%</td><td>96.0%</td></tr>
+<tr><td>2</td><td>0.45</td><td>99</td><td>140</td><td>89.9%</td><td>63.6%</td><td>78.8%</td><td>94.9%</td></tr>
+<tr><td>3</td><td>0.40</td><td>100</td><td>157</td><td>95.0%</td><td>60.5%</td><td>88.0%</td><td>96.0%</td></tr>
+<tr><td>4</td><td>0.40</td><td>101</td><td>145</td><td>95.0%</td><td>66.2%</td><td>87.1%</td><td>97.0%</td></tr>
+<tr><th>Pooled</th><th></th><th>503</th><th>738</th><th>92.8%</th><th>63.3%</th><th>82.3%</th><th>95.6%</th></tr>
+</table>
+<p class="sub">SD of fold recall 2.3 pts. F1 cutoffs instead (0.45–0.60): recall 86.1%, precision 68.6%, R@0.5 70.0%. Containment = predicted floor centroid inside the drawn rim. Best epochs 30, 22, 24, 31, 32.</p></div>
+
+<div class="keep"><h2>Pads, per fold (F2 cutoff, IoU 0.3)</h2>
+<table>
+<tr><th>Fold</th><th>Cut</th><th>Held out</th><th>Pred</th><th>Recall</th><th>Prec.</th><th>R@0.5</th><th>Locate</th></tr>
+<tr><td>0</td><td>0.55</td><td>130</td><td>179</td><td>93.1%</td><td>67.6%</td><td>79.2%</td><td>90.8%</td></tr>
+<tr><td>1</td><td>0.55</td><td>129</td><td>202</td><td>90.7%</td><td>57.9%</td><td>79.1%</td><td>95.3%</td></tr>
+<tr><td>2</td><td>0.55</td><td>129</td><td>209</td><td>89.9%</td><td>55.5%</td><td>76.0%</td><td>93.0%</td></tr>
+<tr><td>3</td><td>0.50</td><td>132</td><td>221</td><td>88.6%</td><td>52.9%</td><td>72.7%</td><td>86.4%</td></tr>
+<tr><td>4</td><td>0.55</td><td>130</td><td>199</td><td>93.8%</td><td>61.3%</td><td>80.0%</td><td>93.1%</td></tr>
+<tr><th>Pooled</th><th></th><th>650</th><th>1,010</th><th>91.2%</th><th>58.7%</th><th>77.4%</th><th>91.7%</th></tr>
+</table>
+<p class="sub">SD 2.2 pts. F1: recall 88.8%, precision 59.7%. Locate = drawn pad contains a predicted centroid. Best epochs 25, 25, 26, 33, 34. Pad recall vs IoU (older run): 91.7, 86.5, 78.2, 62.2, 38.0% at 0.3, 0.4, 0.5, 0.6, 0.7: edge disagreement, not missed pads.</p></div>
+
+<div class="keep"><h2>Ranked, no cutoff (held out, IoU 0.3)</h2>
+<table>
+<tr><th></th><th>AP (95% CI)</th><th>AP @0.5</th><th>Recall ceiling</th><th>Recall @10 FP/km²</th></tr>
+<tr><td>Pits</td><td>0.818 (0.778–0.857)</td><td>0.637</td><td>94.6%</td><td>90.3%</td></tr>
+<tr><td>Pads</td><td>0.745 (0.703–0.789)</td><td>0.582</td><td>90.0%</td><td>77.4%</td></tr>
+</table>
+<p class="sub">Candidates at a 0.35 proposal cutoff, ranked by score; leave-one-fold-out; 2,000 bootstraps resampling 375 m blocks. Ceiling = recall if every candidate is kept. Reclassifying ground with SMRF: same AP at 0.3 (0.818), worse at 0.5 (0.495 vs 0.637) in all five folds, so vendor ground was kept.</p></div>
+
+<div class="keep"><h2>Tile 616591 ensemble</h2>
+<table>
+<tr><th></th><th>Cut</th><th>Drawn</th><th>Pred</th><th>Recall</th><th>R@0.5</th><th>Prec.</th><th>Single models</th></tr>
+<tr><td>Pits</td><td>0.41</td><td>62</td><td>118</td><td>98.4%</td><td>93.5%</td><td>51.7%</td><td>96.1% ± 2.2</td></tr>
+<tr><td>Pads</td><td>0.54</td><td>86</td><td>142</td><td>88.4%</td><td>67.4%</td><td>53.5%</td><td>86.3% ± 1.4</td></tr>
+</table>
+<p class="sub">Ensemble cutoff = mean of the five fold F2 cutoffs. Bounds 616500–618000 E, 4591500–4593000 N (EPSG:6346). Labels drawn 2026-11-27.</p></div>
+
+<div class="keep"><h2>613590 block transfer (pits only)</h2>
+<ul>
+<li>F2: recall 91.1% (SD 4.5 over 5 models); F1: 79.2% (SD 10.0); containment 90.6%. 153 drawn floors.</li>
+<li>Only ~70% of the block annotated (36 rims vs 153 floors), so precision is not reported there.</li>
+<li>Drawn set may lean toward obvious pits, which would flatter recall.</li>
+</ul></div>
+
+<div class="keep"><h2>Processing chain (PDAL CLI via subprocess)</h2>
+<ul>
+<li>readers.las → filters.crop → writers.las merge of the nine tiles.</li>
+<li>DEM: filters.range Classification[2:2] → filters.delaunay → filters.faceraster (0.5 m, origin pinned to tile corner) → writers.raster, float32, nodata −9999. 9000 × 9000 px per 4.5 km.</li>
+<li>DSM: first returns, max per cell; CHM = DSM − DEM (built, not a model input).</li>
+<li>WhiteboxTools: hillshade (az 315°, alt 45°), slope (degrees).</li>
+<li>NumPy/SciPy: local relief = DEM − box mean (uniform_filter, size in cells); TPI = DEM − disk mean (radius in m); openness after Yokoyama, 8 directions, 50 cells; roughness = SD in 5 × 5 cells.</li>
+<li>Band order frozen: lrm_25, lrm_5, slope, tpi_05, openness_pos, openness_neg, roughness_11 (really roughness_5; name kept for checkpoint compatibility).</li>
+</ul></div>
+
+<div class="keep"><h2>Normalisation (training block)</h2>
+<p>Per-channel mean/SD stored in every checkpoint; inference reads them from the checkpoint, never from the new tile. SDs: lrm_25 0.160, lrm_5 0.032, slope mean 8.84° SD 6.83, tpi_05 0.120, openness ≈ 87.1°/87.3° SD ≈ 2.4, roughness 0.193.</p></div>
+
+<div class="keep"><h2>Labels to rasters</h2>
+<ul>
+<li>Pit raster uint8: 0 background, 1 floor, 2 wall (rim minus floor), 255 nodata. Walls burned first, floors over them, all_touched off.</li>
+<li>Pad raster 0/1. Road raster at 1 m: 0, 1 road, 2 drainage.</li>
+<li>144 blocks; 115 hold pits, 129 hold pads. Pit folds (blocks/pits) 25/103, 26/100, 20/99, 23/100, 21/101. Pad folds 24/130, 27/129, 26/129, 27/132, 25/130.</li>
+<li>Greedy deficit assignment, seed 20260727; inner validation seed + 1000 × fold.</li>
+</ul></div>
+
+<div class="keep"><h2>Training and inference details</h2>
+<ul>
+<li>U-Net: conv3×3-BN-ReLU ×2 per level, max-pool down, transposed conv up, skip concatenation, 1×1 head. 7,770,165 params (3 classes).</li>
+<li>Mixed precision on CUDA. Best epoch by inner-validation score.</li>
+<li>Sampler: patches centred on drawn features plus jitter, plus random background patches, all inside the fold's training blocks.</li>
+<li>Inference: pits 256 px windows, 64 px overlap; pads 384, 96. Softmax; pit score is the floor class. Hann-weighted blending removes seams except where neighbouring blocks belong to different folds.</li>
+<li>Precision counted only inside the held-out blocks, buffered 40 m.</li>
+</ul></div>
+
+<div class="keep"><h2>Roads</h2>
+<ul>
+<li>1 m, three classes, road weight 0.72 (raised from 0.60 to close gaps), wd 2e-4, best epoch 38, validation road IoU 0.643; pixel IoU 0.581.</li>
+<li>Recall 98.2% at cutoff 0.20 on 735 of 1,220 40 m chunks whose whole road was held out (221 of 344 roads, 43.1 km).</li>
+<li>39.8% of held-out chunks share a road with training chunks; that leak is worth about 1.5 recall points.</li>
+<li>Mean road probability 0.778 on road, 0.004 on drainage.</li>
+<li>613590 block, new roads drawn from scratch (48.9 km): completeness 0.69–0.82, quality 0.58–0.69 (Wiedemann 5 m buffer).</li>
+</ul></div>
+
+<div class="keep"><h2>The survey itself</h2>
+<ul>
+<li>LAS 1.4, point format 6/7. Classes: 60.8% ground, 39.3% unclassified (vegetation never split), plus noise and bridge.</li>
+<li>Returns: 79.0% first, 17.2% second, 3.4% third.</li>
+<li>The March 2020 Venango flights have no ground past an 18° scan angle; 13.8% of cells lack ground, 8.2% if the discarded returns are restored. Not in the model; results use vendor ground.</li>
+</ul></div>
+
+<div class="keep"><h2>What came before</h2>
+<ul>
+<li>Apr–Jun 2026: template matching + 88 hand-built features → XGBoost/LightGBM. Replaced by U-Nets.</li>
+<li>Mask R-CNN (45.9 M params) overfit: best validation loss at epoch 1 on 74 pits / 51 pads. YOLO also dropped.</li>
+<li>Jul 2026: an instance-metric bug had shown 3–6% precision; corrected to 54–69%. Block CV introduced 27–28 Jul.</li>
+<li>Labels grew 426 → 527 → 712 pit floors (all areas). Pit precision rose as more were drawn; not seen for pads.</li>
+<li>Road labels +19 km faint road (Aug): bigger gain than any architecture change.</li>
+</ul></div>
+<div class="qa"><h2>Harder technical questions</h2>
+<p><b>Why F2, not F1?</b>Missing a well costs more than checking a false flag, so the cutoff leans to recall. Both were declared up front; F1 gives pits 86.1% recall / 68.6% precision.</p>
+<p><b>Why do the fold cutoffs differ?</b>Each fold picks its own on its inner validation blocks (pits 0.35–0.45). The unseen-tile ensemble uses their mean (0.41 pits, 0.54 pads).</p>
+<p><b>Any leakage in the CV?</b>Split is by 375 m block. Normalisation stats are shared (14 numbers): negligible. Roads: 39.8% of held-out chunks share a road with training, about 1.5 recall points; the 98% uses only fully held-out roads.</p>
+<p><b>Is it reproducible?</b>Held-out sets are fixed by seed. In the first runs the inner-validation draw for pit fold 4 and pad fold 2 depended on run order; numbers stand but are not bit-identical. Per-fold seeding fixed since.</p>
+<p><b>Why 0.5 m and not 1 m?</b>A median floor is 26 m²: about 100 cells at 0.5 m, 26 at 1 m. Roads are long, so they run at 1 m.</p>
+<p><b>Why vendor ground, not your own classification?</b>SMRF reclassification gave the same AP at IoU 0.3 and worse at 0.5 in all five folds.</p>
+<p><b>Natural hollows and look-alikes?</b>One layer alone (local relief, TPI) lights up natural hollows; the model reads seven together. Ponds, cellars and quarry scrapes as a trained negative class is the next fix.</p>
+<p><b>Is roads 98% too good?</b>Loose cutoff (0.20), fully held-out roads only, segments not objects, and no precision. Say so.</p>
+<p><b>How is a match decided?</b>Predictions sorted by score; each takes the unmatched drawing with the best IoU, if ≥ 0.3. One-to-one.</p>
+<p><b>What would change the numbers most?</b>Labels: a second annotator, and drawing the undrawn pits (precision rose when we drew more).</p>
+</div>
+
+<div class="keep"><h2>Terms</h2>
+<table>
+<tr><td>IoU</td><td>Overlap ÷ union of predicted and drawn outline</td></tr>
+<tr><td>Recall</td><td>Drawn features found ÷ drawn features</td></tr>
+<tr><td>Precision</td><td>Predictions matching a drawing ÷ predictions</td></tr>
+<tr><td>F2</td><td>Score weighting recall over precision (β = 2)</td></tr>
+<tr><td>AP</td><td>Area under the precision–recall curve</td></tr>
+<tr><td>Focal loss</td><td>Cross-entropy that down-weights easy cells (γ = 2)</td></tr>
+<tr><td>Local relief</td><td>DEM minus a smoothed DEM</td></tr>
+<tr><td>TPI</td><td>Height minus mean height within a radius</td></tr>
+<tr><td>Openness</td><td>Sky angle seen from a cell, up (+) or enclosed (−)</td></tr>
+<tr><td>RRIM</td><td>Red relief image map: slope as red, openness as brightness</td></tr>
+<tr><td>QL2</td><td>USGS lidar grade: ≥ 2 pts/m², ≤ 10 cm RMSE vertical</td></tr>
+<tr><td>Block CV</td><td>Cross-validation where whole 375 m squares are held out</td></tr>
+</table></div>
+</div>
+
 </body></html>
