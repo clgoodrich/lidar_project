@@ -22,6 +22,15 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 — NISAR v7 polish from second review
+
+- Table 1: headers shortened (Look, Inc.), text 9 pt, columns 2.97 in (were 3.18 in, the full cell width before cell margins, which let the table run into Figure 1's caption in Word). The caption explains the frame numbers and Inc. in parentheses.
+- Figure 1 caption: "each radar cell is coarser (about 6 by 7 m)".
+- Processor switch: "in late October". ASF says the rollout starts 21 Oct; our first P05036 pass is 23 Oct, and we have no pass between 18 and 23 Oct.
+- Mission: "up to the 85 MHz", "though ESA's BIOMASS cannot image North America" (fixes the double "which"), "No orbital radar".
+- Product page: US spelling (color); total echo is HH plus HV added in linear units, then converted to dB.
+- LibreOffice: body still pages 1–3, with page 3 text ending at 722 pt (about half a line spare).
+
 ## 2026-12-05 — NISAR write-up v7 and product page from the reviewer revision brief
 
 User pasted a consolidated revision brief and asked for it in the write-up and product, in their voice. v6 is untouched; v7 is a fork (`nisar/writeup/_make_orbit_design_v7.py` -> `nisar/writeup/Looking for Orphaned Wells from Orbit_v7.docx`).

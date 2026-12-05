@@ -163,9 +163,9 @@ mask_txt = (f"White marks the {share_noisy:.1%} of pixels where HV is within 3 d
             if n_noisy else
             f"No pixel here has HV within 3 dB of the noise floor (about −{abs(NOISE_FLOOR_DB):.0f} dB), so none is masked.")
 caption = (
-    f"Figure. Colour image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) over "
-    f"the training block in Venango County, Pennsylvania. Colour is the HH/HV ratio, from blue (low) through "
-    f"grey to orange (high), and brightness is the total echo, HH plus HV. HH is sent and received horizontal; "
+    f"Figure. Color image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) over "
+    f"the training block in Venango County, Pennsylvania. Color is the HH/HV ratio, from blue (low) through "
+    f"grey to orange (high), and brightness is the total echo (HH plus HV added in linear units, then converted to dB). HH is sent and received horizontal; "
     f"HV is sent horizontal and received vertical. Both are amplitudes from NISAR's calibrated (beta nought) "
     f"images, and no phase or coherence is used. The ratio is HH minus HV (in dB) of the {len(use)}-date mean "
     f"amplitudes, not an average of each date's ratio. The key gives the stretch: 2nd to 98th percentile of "
@@ -174,7 +174,7 @@ caption = (
     f"images (version {', '.join(proc)}) from the Alaska Satellite Facility, placed each date on the 2019 USGS "
     f"lidar ground surface with our own geocoder, and averaged the amplitudes. Our analysis averages power "
     f"instead, which reads about 1 dB higher everywhere. Most of the forest sits mid-scale, so it reads grey "
-    f"with speckle of both colours. Slopes facing the radar are brighter and more orange, because HH rises on "
+    f"with speckle of both colors. Slopes facing the radar are brighter and more orange, because HH rises on "
     f"them faster than HV. Ponds, fields and roads are dark, because both channels drop where there is no "
     f"canopy. {mask_txt} Limits: pixels are 5 m apart, but each radar "
     f"cell covers about 35 to 45 m² of ground and speckle adds noise on top, so single pits and most pads "

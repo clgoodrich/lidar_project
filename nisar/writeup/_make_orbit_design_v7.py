@@ -147,11 +147,11 @@ for r in cap.runs[2:]:
     r._r.getparent().remove(r._r)
 cap.runs[1].text = ("Our own NISAR product over the training block, 4.5 km across. (a) Lidar bare-earth hillshade. (b) HV "
                     "mean backscatter, track 162, 8 summer 2026 dates, placed on the lidar ground with our geocoder. "
-                    "Valleys line up with the lidar. Pixels are 5 m apart, but the radar resolves less than that.")
+                    "Valleys line up with the lidar. Pixels are 5 m apart, but each radar cell is coarser (about 6 by 7 m).")
 P("To check the radar we would also use leaf-off imagery (Google, 2026) to label hardware, and daily rain and snow from four nearby NOAA stations (National Centers for Environmental Information, 2026).")
 
 H2("Getting the NISAR Data")
-P("NISAR data are free from ASF with a NASA Earthdata login. We use the Level-2 GSLC, already on NASA’s 5-meter map, and the Level-1 RSLC in radar geometry, which we place on the lidar ourselves. A full frame is 22.6 GB, so we read only the blocks covering our square over HTTPS, about 40 MB per channel per date. We use only dates from June 2026 on: the early test release drifts 1 to 3 dB between dates, February to May 2026 is held back for reprocessing, and the instrument was off 27 July to 10 August. NASA switched from provisional (P05023) to validated (P05036) processing on 23 October, so we would check brightness and phase across it on buildings. We also drop pads within 3 dB of the HV noise floor and screen for L-band’s ionosphere ramps.")
+P("NISAR data are free from ASF with a NASA Earthdata login. We use the Level-2 GSLC, already on NASA’s 5-meter map, and the Level-1 RSLC in radar geometry, which we place on the lidar ourselves. A full frame is 22.6 GB, so we read only the blocks covering our square over HTTPS, about 40 MB per channel per date. We use only dates from June 2026 on: the early test release drifts 1 to 3 dB between dates, February to May 2026 is held back for reprocessing, and the instrument was off 27 July to 10 August. NASA switched from provisional (P05023) to validated (P05036) processing in late October, so we would check brightness and phase across it on buildings. We also drop pads within 3 dB of the HV noise floor and screen for L-band’s ionosphere ramps.")
 
 H2("The Time Series We Need")
 P("The steel test rests on how steady a pixel is from date to date, and steadiness from 8 dates is uncertain by about a quarter, against an eighth from 30 (Ferretti et al., 2001, used 34). We would want 20 to 30 usable dates per track, about a year of passes; tracks cannot be pooled, since each sees the ground from its own angle. Leaf-off ground without snow gives only about 7 passes per track per year, so 20 leaf-off dates would take about three years.")
@@ -192,7 +192,7 @@ H1("6. Plan")
 P("The eight-week plan starts 4 January 2027 on one laptop, under 10 GB, using snow-free passes on tracks 26, 90 and 162. Weeks 1–2: download, geocode, flatten, check placement. Week 3: blind labels. Week 4: steel and power stacking. Week 5: phase linking. Week 6: hillslopes. Week 7: held-out blocks and hollows. Week 8: write-up.")
 
 H2("A Mission Built for Finding Wells")
-P("A hypothetical mission built for wells would keep L-band but use the full 85 MHz L-band allocation, for about 3 m resolution across track, and all four polarizations. Over moist soil a casing bounces back more in HH than VV near the Brewster angle, and an HH–VV phase difference near 180° separates that double bounce from a bare slope. One-meter resolution along track needs a short antenna and a swath under about 10 km, so covering whole counties often means about 4 meters (5 to 6 dB less clutter than NISAR) or a small constellation. A flight could test this sooner: NASA’s UAVSAR has all four polarizations on repeat passes (Rosen et al., 2006), flown with lidar and P-band, which reaches deeper into canopy which ESA’s BIOMASS cannot collect over North America (Quegan et al., 2019). No radar sees a cut, buried casing; aeromagnetic surveys can (Saint-Vincent et al., 2020).")
+P("A hypothetical mission built for wells would keep L-band but use up to the 85 MHz L-band allocation, for about 3 m resolution across track, and all four polarizations. Over moist soil a casing bounces back more in HH than VV near the Brewster angle, and an HH–VV phase difference near 180° separates that double bounce from a bare slope. One-meter resolution along track needs a short antenna and a swath under about 10 km, so covering whole counties often means about 4 meters (5 to 6 dB less clutter than NISAR) or a small constellation. A flight could test this sooner: NASA’s UAVSAR has all four polarizations on repeat passes (Rosen et al., 2006), flown with lidar and P-band, which reaches deeper into canopy, though ESA’s BIOMASS cannot image North America (Quegan et al., 2019). No orbital radar sees a cut, buried casing; aeromagnetic surveys can (Saint-Vincent et al., 2020).")
 
 H1("7. What Changed After the Oral")
 P("The oral asked for three things the first version left implicit: (1) our persistent scatterer workflow (Section 3); (2) how stacking, distributed scatterers and SBAS handle each target, and how many dates we need (Sections 2–3); and (3) a hypothetical mission for wells (Section 6). We dropped our exploratory findings, so this paper is method only.")
@@ -258,7 +258,7 @@ p.add_run().add_picture(str(PRODUCT_PNG), width=Inches(6.4))
 p = d.add_paragraph()
 p.alignment = 1
 r = p.add_run("Bonus product. "); r.bold = True; r.font.size = Pt(9)
-r = p.add_run("Our NISAR colour image of the training block (HH/HV ratio and total echo). Caption is on the page."); r.font.size = Pt(9)
+r = p.add_run("Our NISAR color image of the training block (HH/HV ratio and total echo). Caption is on the page."); r.font.size = Pt(9)
 
 # ------------------------------------------------------------------ layout only
 FIG_SCALE = 0.95
@@ -300,7 +300,7 @@ for cell, els in ((left, [data_p._p, table1, t1cap]), (right, [fig, figcap])):
         cell._tc.append(el)
     cell._tc.remove(empty)
 data_p.paragraph_format.right_indent = Inches(0.15)
-T1W = [0.62, 0.78, 0.8, 0.6, 0.38]
+T1W = [0.62, 0.85, 0.6, 0.45, 0.45]
 t1mar = OxmlElement("w:tblCellMar")
 for side in ("left", "right"):
     e = OxmlElement(f"w:{side}"); e.set(qn("w:w"), "40"); e.set(qn("w:type"), "dxa"); t1mar.append(e)
@@ -312,7 +312,20 @@ for tr in table1.findall(qn("w:tr")):
         tcw = tc.find(qn("w:tcPr")).find(qn("w:tcW")); tcw.set(qn("w:w"), str(int(w * 1440))); tcw.set(qn("w:type"), "dxa")
 for t0 in t1cap.iter(qn("w:t")):
     if "NISAR tracks over the training block" in (t0.text or ""):
-        t0.text = t0.text.replace("NISAR tracks over the training block", "NISAR tracks over the training block, frame number in brackets")
+        t0.text = t0.text.replace("NISAR tracks over the training block", "NISAR tracks over the training block (frame in parentheses; Inc. is the incidence angle)")
+HEAD1 = {"Looks toward": "Look", "Incidence": "Inc."}
+for t0 in table1.findall(qn("w:tr"))[0].iter(qn("w:t")):
+    if (t0.text or "").strip() in HEAD1:
+        t0.text = HEAD1[t0.text.strip()]
+for r_ in table1.iter(qn("w:r")):       # 9 pt throughout, so Table 1 clears Figure 1's caption in Word
+    rpr = r_.find(qn("w:rPr"))
+    if rpr is None:
+        rpr = OxmlElement("w:rPr"); r_.insert(0, rpr)
+    for tag in ("w:sz", "w:szCs"):
+        e = rpr.find(qn(tag))
+        if e is None:
+            e = OxmlElement(tag); rpr.append(e)
+        e.set(qn("w:val"), "18")
 for kn in list(t1cap.iter(qn("w:keepNext"))):
     kn.getparent().remove(kn)
 
