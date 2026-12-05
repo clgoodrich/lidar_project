@@ -22,6 +22,12 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 - Class website cut back to the talk (v23)
+
+- New builder `docs/presentation/v23_website/_build_talk_site.py`; doc `docs/iterations/project_website_v23.md`.
+- Site is now 5 pages following the 10-minute talk slides, each with the explanation that did not fit on the slide; data-quality, scaling, 613590, architecture-comparison material removed. Plain hand-built layout.
+- Output `C:/Users/colto/Documents/GitHub/remote_sensing_class/` (index, method, results, limits, references .html; img/ 24 figures).
+
 ## 2026-12-05 — NISAR v7 polish from second review
 
 - Table 1: headers shortened (Look, Inc.), text 9 pt, columns 2.97 in (were 3.18 in, the full cell width before cell margins, which let the table run into Figure 1's caption in Word). The caption explains the frame numbers and Inc. in parentheses.
