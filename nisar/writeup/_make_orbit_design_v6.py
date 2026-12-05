@@ -6,6 +6,10 @@ Inputs : nisar/writeup/Looking for Orphaned Wells from Orbit_v3.docx   (user dra
 Output : nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx
 Run    : python nisar/writeup/_make_orbit_design_v6.py
 
+v6 revision (2026-12-04, later): back toward the 1 Dec talk. Table 2 is a plain Word grid table following the talk's
+nine-step chain; "Getting the NISAR Data" covers ASF access, products, subset reads and the date limits; What Could Go Wrong
+follows talk slide 9 (canopy decorrelation, terrain lighting as steel, too few dates, plus the three handled in the design).
+
 v6 (2026-12-04): the user asked for the rubric layout: the six parts as headings and a short final section on what changed
 after the oral and why. Text is v5's, with the rubric items v5 left implicit added (band reason, revisit, data link).
 
@@ -62,18 +66,21 @@ def H2(text):
     return place(d.add_heading(text, level=2)._p)
 
 
-def border(cell, sides):
+def border(cell, sides, fill=None):
     tcPr = cell._tc.get_or_add_tcPr()
+    if fill:
+        sh = OxmlElement("w:shd"); sh.set(qn("w:val"), "clear"); sh.set(qn("w:color"), "auto"); sh.set(qn("w:fill"), fill)
+        tcPr.append(sh)
     b = OxmlElement("w:tcBorders")
     for s in sides:
         e = OxmlElement(f"w:{s}")
-        e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:space"), "0"); e.set(qn("w:color"), "1A1A1A")
+        e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:space"), "0"); e.set(qn("w:color"), "000000")
         b.append(e)
     tcPr.append(b)
 
 
 def T(rows, widths):
-    """Table in v3's style: rules above and below the header, a rule under the last row, 9 pt text."""
+    """Plain Word grid table: single black lines on every cell, grey bold header, 9 pt, kept on one page."""
     t = d.add_table(rows=len(rows), cols=len(rows[0]))
     t.autofit = False
     for i, row in enumerate(rows):
@@ -84,15 +91,11 @@ def T(rows, widths):
             p = c.paragraphs[0]
             p.paragraph_format.space_after = Pt(1)
             p.paragraph_format.line_spacing = 1.0
-            if i == 0 or i >= len(rows) - 2:   # header stays with the first row; the end stays with the caption
-                p.paragraph_format.keep_with_next = True
+            p.paragraph_format.keep_with_next = True   # whole table and its caption stay together
             r = p.add_run(text)
             r.font.size = Pt(9)
             r.bold = i == 0
-            if i == 0:
-                border(c, ["top", "bottom"])
-            elif i == len(rows) - 1:
-                border(c, ["bottom"])
+            border(c, ["top", "left", "bottom", "right"], fill="D9D9D9" if i == 0 else None)
     for gc, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), widths):
         gc.set(qn("w:w"), str(int(w * 1440)))
     return place(t._tbl)
@@ -119,59 +122,63 @@ P("NISAR, the joint NASA and ISRO radar satellite, however, passes over the same
   "data is free, and the L-band signal has a wavelength of 24 centimeters, long enough to pass through leaves and bounce "
   "off the ground underneath. Does a well site show up in the signal at all?")
 P("Our question: can NISAR detect the pits, pads and steel hardware of known well sites under the forest of western Pennsylvania reliably enough to justify searching for wells nobody has recorded? We would start at annotated locations, because if the radar cannot see a marker at a known location, it cannot be trusted to find an unknown one.")
-P("Every radar image is covered in speckle, the random grain from the reflectors inside each pixel (Richards, 2009). Even averaged over 8 to 12 dates, ground brightness varies by about 2.3 dB (one standard deviation). Against that, we expect a pit or a pad to differ from its surroundings by only a few tenths of a dB: a cleared pad should read darker after leaf drop, lacking the bounce between trunks and ground that the forest gives, and a pit may read brighter where its banks and damp floor scatter more. Signals that small can only be seen by pooling hundreds of sites. Steel is the exception. A 5 × 5 m forest pixel holds about +6 dBsm of clutter, so equipment returning +13 to +16 dBsm, a tank battery or a large pumpjack, would stand out on its own as a strong, steady echo. A bare casing would not.")
+P("Every radar image is covered in speckle, the random grain from the reflectors inside each pixel (Richards, 2009), and against it we expect a pit or a pad to differ from its surroundings by only a few tenths of a dB: a cleared pad should read darker after leaf drop, lacking the bounce between trunks and ground that the forest gives, and a pit may read brighter where its banks and damp floor scatter more. Signals that small can only be seen by pooling hundreds of sites. Steel is the exception: a 5 × 5 m forest pixel holds about +6 dBsm of clutter, so a tank battery or large pumpjack returning +13 to +16 dBsm would stand out on its own as a strong, steady echo. A bare casing would not.")
 
 H2("The Site and What Is There")
 P("This paper builds on an earlier lidar study (Goodrich, 2026). On bare-earth lidar, old well sites stand out as pits, flat pads cut into the hillside, and the roads and drainage between them. The PA DEP well records are a poor guide: on our training block (nine tiles, 17TPF619593 to 17TPF622596), only 25% of DEP well points fall inside a drawn pad, and the median point sits 36 meters from the nearest pad edge. So we drew the 506 pits and 650 pads by hand in QGIS, and those features, rather than the DEP points, would be the targets.")
 
 # ------------------------------------------------------------------ Data
 H1("2. Data")
-P("Our test area is the training block, a 4.5 × 4.5 km square of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020), with 1,068 PA DEP well records (PA DEP, 2026). We would use every NISAR date available; from the 20th of June to 16th November 2026 that comes to 32 acquisitions across three tracks (Table 1), repeating every 12 days on each track, from the Alaska Satellite Facility (ASF, 2026; https://search.asf.alaska.edu). We use L-band because its 24 cm wave reaches the ground under leaves, where C- and X-band stop in the canopy. We need the geocoded single-look complex product, which keeps phase as well as brightness, and the radar-geometry product so that we can place the images ourselves. Each has two polarizations at 5-meter spacing: HH favors the ground and HV the canopy. NISAR looks to the left of its flight path, so the descending track sees slopes from the west and the two ascending tracks from the east; a hillside facing the radar comes back bright. NASA also changed its processor in late October (ASF, 2026); because every measurement subtracts nearby ground from the same image, a uniform calibration shift cancels.")
+P("Our test area is the training block, a 4.5 × 4.5 km square of the 2019 Western Pennsylvania lidar (U.S. Geological Survey, 2020), with 1,068 PA DEP well records (PA DEP, 2026). We would use every NISAR date available; from the 20th of June to 16th November 2026 that comes to 32 acquisitions across three tracks (Table 1), repeating every 12 days on each track, from the Alaska Satellite Facility (ASF, 2026; https://search.asf.alaska.edu). We use L-band because its 24 cm wave reaches the ground under leaves, where C- and X-band stop in the canopy. Each image has two polarizations at 5-meter spacing: HH favors the ground and HV the canopy; over North America NISAR records no VV. NISAR looks to the left of its flight path, so the descending track sees slopes from the west and the two ascending tracks from the east; a hillside facing the radar comes back bright.")
 cap = docx.text.paragraph.Paragraph(figcap, d)
 for r in cap.runs[2:]:
     r._r.getparent().remove(r._r)
 cap.runs[1].text = ("Our own NISAR product over the training block, 4.5 km across. (a) Lidar bare-earth hillshade. (b) HV "
                     "mean backscatter, track 162, 8 summer 2026 dates, placed on the lidar ground with our geocoder. "
                     "Valleys line up with the lidar; speckle hides anything under tens of meters.")
-P("To check the radar we would also use leaf-off imagery (Google, 2026) to label pads with and without visible hardware, and daily rain and snow from four NOAA stations nearby (National Centers for Environmental Information, 2026), since wet ground changes the echo.")
+P("To check the radar we would also use leaf-off imagery (Google, 2026) to label pads with and without visible hardware, and daily rain and snow from four NOAA stations nearby (National Centers for Environmental Information, 2026).")
+
+H2("Getting the NISAR Data")
+P("NISAR data are free from the Alaska Satellite Facility with a NASA Earthdata login. We use two products: the Level-2 geocoded single-look complex (GSLC), already on NASA’s 5-meter map, with phase as well as brightness, and the Level-1 radar-geometry product (RSLC), which we place on the lidar ourselves. A full frame is 22.6 GB, so we read over HTTPS only the compressed blocks covering our square, about 40 MB per channel per date. Access also limits the series. We use only dates from June 2026 on: NASA’s early test release (October 2025 to January 2026) drifts in brightness by 1 to 3 dB from date to date, the February to May 2026 L-band data are held back for reprocessing in 2027, and the instrument was off from 27 July to 10 August. NASA’s 23 October processor change (P05023 to P05036) shifts calibration evenly, which subtracting nearby ground cancels.")
 
 H2("The Time Series We Need")
-P("The steel test rests on how steady a pixel is from date to date, and steadiness measured from 8 dates is itself uncertain by about a quarter, against an eighth from 30 (Ferretti et al., 2001, used 34). We would want 20 to 30 usable dates on each track, about a year of NISAR passes. The three tracks cannot be combined into one series, because each sees the ground from its own angle. The forest is the tighter limit: leaf-off ground without snow lasts only from late October to early December and from late March through April, about 7 passes per track per year, so 20 leaf-off dates would take about three years.")
+P("The steel test rests on how steady a pixel is from date to date, and steadiness measured from 8 dates is itself uncertain by about a quarter, against an eighth from 30 (Ferretti et al., 2001, used 34). We would want 20 to 30 usable dates on each track, about a year of NISAR passes. Tracks cannot be pooled, since each sees the ground from its own angle. The forest is the tighter limit: leaf-off ground without snow lasts only from late October to early December and from late March through April, about 7 passes per track per year, so 20 leaf-off dates would take about three years.")
 
 # ------------------------------------------------------------------ Methodology
 H1("3. Processing Steps")
 H2("Placing the Radar on the Ground")
 P("NASA’s images sit around 10 meters off our lidar, because they are placed on a global elevation model (Copernicus GLO-30) that sits partway up the canopy (Jet Propulsion Laboratory, 2024), and a radar viewing from the side shifts a pixel sideways by any height error (Richards, 2009). Our pits are only a few pixels wide, so we place every image on the lidar ground surface with our own geocoder and fix the datum mismatch.")
 H2("Measuring a Site")
-P("Each feature is compared with a ring of ground around it, 10 to 30 meters out for pits and 20 to 60 meters for pads. The ring sits on the same slope, under similar canopy, seen from the same angle, so subtracting it cancels most of the brightness that has no bearing on the feature. We would do the same at control spots, copies of the outlines dropped several hundred meters away. A pad is a flat bench cut into a hill, so its control spots must match it on slope as well as canopy, and we would divide out how brightly the lidar terrain is lit (Small, 2011). Each track and each date is scored on its own, and differences are tested with a matched swap test, 5,000 random relabelings of features and controls. Because pits might be brighter simply as hollows that hold moisture, we would also measure natural hollows of the same size away from any well.")
+P("Each feature is compared with a ring of ground around it, 10 to 30 meters out for pits and 20 to 60 meters for pads. The ring shares the feature’s slope, canopy and view angle, so subtracting it cancels most brightness unrelated to the feature. We would do the same at control spots, copies of the outlines dropped several hundred meters away. A pad is a flat bench cut into a hill, so its control spots must match it on slope as well as canopy, and we would divide out how brightly the lidar terrain is lit (Small, 2011). Because pits might be brighter simply as hollows that hold moisture, we would also measure natural hollows of the same size away from any well.")
 
 H2("What Our Persistent Scatterers Are")
 P("For steel, we would use the persistent scatterer approach of Ferretti et al. (2001): a pixel that stays bright and steady over many dates, as exposed metal well equipment should. The search has two halves. The amplitude half keeps pixels that are steady (amplitude varying by less than a quarter of its mean) and bright (three robust standard deviations above the 250-meter local median), and a pad counts as a hit if one sits within 5 meters of it. These are only candidates. The phase half checks that a candidate’s phase also stays steady once terrain, atmosphere and orbit error are removed (Hooper et al., 2004), and needs about 20 dates per track. We would also check that a candidate agrees across two halves of the radar bandwidth, as a single hard target should (Ouchi et al., 2004).")
-P("Distributed-scatterer processing combines every date pair over a patch of similar ground into one steady phase per date (Ferretti et al., 2011), which describes a cleared pad. Small-baseline processing, or SBAS, averages neighboring pixels over short date pairs (Berardino et al., 2002); it suits regional motion but blurs a wellhead into the forest, and at L-band short pairs carry a soil-moisture bias (De Zan et al., 2015), so we would use it only for hillslopes. Pits are too small for all three and stay a brightness test (Table 2).")
+P("Distributed-scatterer processing links every date pair over a patch of similar ground into one phase per date (Ferretti et al., 2011), which suits a cleared pad. Small-baseline processing (SBAS; Berardino et al., 2002) averages neighbors over short pairs; it blurs a wellhead into the forest, and at L-band short pairs carry a soil-moisture bias (De Zan et al., 2015), so we would use it only for hillslopes. Pits are too small for all three and stay a brightness test (Table 2).")
 T([["Step", "Tool", "Key choice"],
-   ["1. Download", "Our scripts, ASF search", "Every date on all three tracks"],
-   ["2. Place on the ground", "Our geocoder", "Lidar bare earth, not GLO-30"],
-   ["3. Level and flatten", "Python; Small (2011)", "Scale each date to its track; divide out slope lighting"],
-   ["4. Pit and pad brightness", "Python; swap test", "Controls matched on slope and canopy"],
-   ["5. Steel candidates", "Python", "Steadiness under 0.25; 3 robust SD above the local median"],
-   ["6. Phase steadiness", "MiaplPy (Mirzaee et al., 2023)", "Temporal-coherence threshold"],
-   ["7. Hillslope check", "MintPy (Yunjun et al., 2019)", "Creep must change sign with slope aspect"],
-   ["8. Pads against controls", "Python; held-out blocks", "Each track alone; corrected for many tests"]],
-  [1.8, 2.0, 2.7])
+   ["1. Find and fetch", "ASF search; Python, HTTPS", "Our square only (40 MB, not 22.6 GB); June 2026 on"],
+   ["2. Place on lidar", "Our geocoder, Level-1 RSLC", "Lidar ground, not GLO-30; fix the 1.3 m datum offset"],
+   ["3. Align", "Radar predicted from lidar", "Every date and track within 2.5 m, half a pixel"],
+   ["4. Ring and controls", "Python; lidar canopy, slope", "Controls matched on slope and canopy"],
+   ["5. Flatten terrain", "Lidar terrain (Small, 2011)", "Divide out lit slopes; drop shadow and layover"],
+   ["6. Steel candidates", "Python (Ferretti et al., 2001)", "Dates leveled; steadiness < 0.25; 3 robust SD bright"],
+   ["7. Phase steadiness", "MiaplPy (Mirzaee et al., 2023)", "Temporal-coherence threshold, each track alone"],
+   ["8. Hillslope check", "MintPy (Yunjun et al., 2019)", "Creep must change sign with slope aspect"],
+   ["9. Statistics", "Swap test, 5,000 relabelings", "Each track alone; each date counts once for rain"]],
+  [1.35, 2.05, 3.3])
 CAP("Table 2", "Processing chain from download to answer, with the tool and the one choice that matters most at each step.")
 
 # ------------------------------------------------------------------ Checks
 H1("4. How We Would Check the Result")
-P("The most important check is a set of pads labeled with and without visible hardware from leaf-off imagery, drawn without looking at the radar, the only known answer a steel detector can be tested against. A corner reflector at a surveyed point would check our placement, and a second lidar block with more natural hollows would tell whether a pit signal marks wells or any wet dip. One test we would state before the data exist: pads should read darker than their controls on dry dates from September to November 2027. The design would be failing if steady bright pixels are no more common at pads with hardware than at controls after terrain flattening, if candidates sit on the cut bank beside a pad rather than its floor, or if ground motion has the same sign on every slope aspect, which is the atmosphere.")
+P("The key check is a set of pads labeled with and without visible hardware from leaf-off imagery, drawn blind to the radar. A corner reflector at a surveyed point would check placement, a second lidar block with more natural hollows would tell whether a pit signal marks wells or any wet dip, and dry dates from September to November 2027 give a test stated in advance: pads should read darker than their controls. The design fails if steady bright pixels are no more common at pads with hardware than at controls after flattening, if candidates sit on cut banks rather than pad floors, or if ground motion has the same sign on every slope aspect, which is the atmosphere.")
 
 H1("5. What Could Go Wrong")
-P("Three risks are specific to this site. The first is too few dates, especially leaf-off ones. We would notice it if the steady pixels change when any single date is dropped, or if control spots pass the steel test almost as often as pads; the fallback is to pool tracks for brightness, lean on the bandwidth-split test, which works on each image, and wait for the next leaf-off season.")
-P("The second is the forest and the soil. Leaves can scramble L-band phase within 12 days, and wet soil changes brightness and phase. We would see low temporal coherence and contrasts that follow rainfall; the fallback is to score dry dates separately and link phase over all date pairs, not short pairs alone.")
-P("The third is terrain. A cut bank facing the radar is bright and steady, so it can pass for steel, and a few meters of placement error puts the measurement on the wrong ground. We would notice it if a pad’s lead shrinks after terrain flattening, if opposite-looking tracks disagree, or if the corner reflector is out of place; the fallback is lidar placement, flattening, and counting only pad-floor pixels.")
+P("Six risks are specific to this site. Three are handled in the design: wet ground posing as season (each date scored against NOAA rain), DEP position error (steel scored on drawn lidar pads) and placement error (the 2.5 m alignment rule). The other three shape it. The first is canopy decorrelation: wind moves leaves and branches between passes 12 days apart, which scrambles L-band phase. We would see coherence collapse within one repeat, worst on track 162, whose 47° view crosses the most canopy; the fallback is to build the tests on brightness and use phase only on pads and slopes.")
+P("The second is terrain lighting posing as steel. A cut bank facing the radar is bright and steady on every pass, just like metal. We would notice it if steel hits cluster on cut banks rather than pad floors, or if the two west-looking tracks disagree; the fallback is controls matched on slope and terrain flattening (Small, 2011).")
+P("The third is too few dates. The steadiness cutoff was built for 20 to 30 dates, and fall rests on two or three per track. We would notice it if the steady pixels change when any one date is dropped; the fallback is to state the limit, lean on the bandwidth-split test, which works on a single image, and add a date per track every 12 days.")
 
 # ------------------------------------------------------------------ Plan and mission
 H1("6. Plan")
-P("We would carry this out over eight weeks from 4 January 2027, on about 12 dates on track 26 and 16 on tracks 90 and 162. Week 1: download and place the new dates. Week 2: leveling, flattening and snow checks. Week 3: label pads with and without hardware, blind to the radar. Week 4: steel candidates. Week 5: phase steadiness and distributed scatterers. Week 6: the hillslope check and the corner reflector. Week 7: pads against controls on held-out blocks. Week 8: the write-up, stating the fall 2027 test in advance. The data come to under 10 GB, and a laptop running Python, our geocoder, MiaplPy, MintPy and QGIS is enough.")
+P("The plan runs eight weeks from 4 January 2027, with about 12 dates on track 26 and 16 on tracks 90 and 162. Week 1: download and place the new dates. Week 2: leveling, flattening and snow checks. Week 3: label pads with and without hardware, blind to the radar. Week 4: steel candidates. Week 5: phase steadiness and distributed scatterers. Week 6: the hillslope check and the corner reflector. Week 7: pads against controls on held-out blocks. Week 8: the write-up, stating the fall 2027 test in advance. One laptop (Python, our geocoder, MiaplPy, MintPy, QGIS) handles the data, under 10 GB.")
 
 H2("A Mission Built for Finding Wells")
 P("A mission built for wells would keep L-band for the canopy but use the whole 85 MHz that L-band radar is allowed, instead of NISAR’s 40 MHz, for about 2.7-meter resolution across track and 1 meter along it. It would collect all four polarizations, adding the VV that a vertical casing reflects best, and repeat every 4 to 6 days from both look directions, doubling the leaf-off dates, over oil and gas counties that already have lidar. Its smaller pixels cut the forest clutter to about −4 dBsm, so tank batteries and pumpjacks would show clearly and a bare casing only marginally. No radar can see a casing that has been cut and buried.")
