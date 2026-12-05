@@ -165,7 +165,7 @@ mask_txt = (f"White marks the {share_noisy:.1%} of pixels where HV is within 3 d
 caption = (
     f"Figure. Color image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) over "
     f"the training block in Venango County, Pennsylvania. Color is the HH/HV ratio, from blue (low) through "
-    f"grey to orange (high), and brightness is the total echo (HH plus HV added in linear units, then converted to dB). HH is sent and received horizontal; "
+    f"grey to orange (high), and brightness is the total echo (HH plus HV added in linear units, then converted to dB). We used blue and orange instead of red and green so the image still reads for people with red-green color blindness. HH is sent and received horizontal; "
     f"HV is sent horizontal and received vertical. Both are amplitudes from NISAR's calibrated (beta nought) "
     f"images, and no phase or coherence is used. The ratio is HH minus HV (in dB) of the {len(use)}-date mean "
     f"amplitudes, not an average of each date's ratio. The key gives the stretch: 2nd to 98th percentile of "
