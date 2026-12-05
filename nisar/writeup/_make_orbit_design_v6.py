@@ -240,7 +240,7 @@ p.add_run().add_picture(str(PRODUCT_PNG), width=Inches(6.4))
 p = d.add_paragraph()
 p.alignment = 1
 r = p.add_run("Bonus product. "); r.bold = True; r.font.size = Pt(9)
-r = p.add_run("Our own NISAR product over the training block, made from the data listed on the page."); r.font.size = Pt(9)
+r = p.add_run("NISAR HV image we made over the training block. Details are on the page."); r.font.size = Pt(9)
 
 # ------------------------------------------------------------------ layout only
 FIG_SCALE = 0.95

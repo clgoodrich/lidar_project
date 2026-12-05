@@ -74,10 +74,10 @@ size_km = (ext[1] - ext[0]) / 1000
 
 # ---------------------------------------------------------------- page
 fig = plt.figure(figsize=(8.5, 11))
-fig.text(0.08, 0.965, "Our NISAR product: L-band HV backscatter over the training block, summer 2026",
+fig.text(0.08, 0.965, "NISAR HV backscatter over the training block, summer 2026",
          fontsize=13, weight="bold", ha="left")
-fig.text(0.08, 0.947, "Venango County, Pennsylvania. Track 162 ascending, 8-date mean, placed on the 2019 lidar "
-         "bare earth with our own geocoder, 5 m pixels.", fontsize=9.5, ha="left")
+fig.text(0.08, 0.947, "Venango County, PA. Track 162 ascending, average of 8 dates, 5 m pixels.",
+         fontsize=9.5, ha="left")
 
 MAPW = 0.72
 ax = fig.add_axes([0.08, 0.365, MAPW, MAPW * 8.5 / 11])
@@ -125,22 +125,20 @@ tax.text(0, 1.03, "Lidar bare-earth hillshade, 1 m,\nsame square, for comparison
          fontsize=8, va="bottom")
 
 details = [
-    ("Data", f"NISAR (NASA–ISRO) L-band, {f_ghz:.3f} GHz (24 cm wavelength), {bw_mhz:.0f} MHz range bandwidth, "
-             f"HV polarization (sent horizontal, received vertical). Track 162 ascending, frame {frame}, about 47° "
-             f"from vertical at the site. Level-1 radar-geometry images (RSLC), processing version "
-             f"{', '.join(proc)}, from the Alaska Satellite Facility (search.asf.alaska.edu)."),
-    ("Dates", f"{len(use)} passes on the 12-day repeat: {date_txt}. None from 27 Jul to 10 Aug, when the instrument was off."),
-    ("What we did", "Read only the window over our square from each image. Placed each date on the 2019 "
-                    "lidar bare earth with our own geocoder instead of NASA's elevation model, and checked "
-                    "it against a radar image predicted from the lidar. Averaged the 8 dates in power, "
-                    "then converted to dB."),
-    ("What it shows", "The valleys and ridges line up with the lidar. Slopes facing the radar (east-facing) "
-                      "come back bright and slopes facing away come back dark. HV mostly measures the canopy, "
-                      "so the image is largely forest over terrain. Roads, pipelines and clearings read dark, because "
-                      "without branches there is little HV return."),
-    ("Limits", "Speckle and 5 m pixels hide anything under tens of meters: single pits and most pads cannot "
-               "be seen by eye and must be pooled. Summer leaves are on. Slope brightness is not flattened "
-               f"here. Only {len(use)} dates, and one viewing direction."),
+    ("Data", f"NISAR L-band ({f_ghz:.3f} GHz, 24 cm wavelength), {bw_mhz:.0f} MHz bandwidth, HV polarization. "
+             f"Track {162} ascending, frame {frame}, looking about 47° off vertical. Level-1 RSLC images, version "
+             f"{', '.join(proc)}, downloaded from the Alaska Satellite Facility (search.asf.alaska.edu)."),
+    ("Dates", f"{len(use)} passes: {date_txt}. No data 27 Jul to 10 Aug while the instrument was off."),
+    ("How we made it", "We cut our square out of each image and placed each date on the 2019 lidar ground "
+                       "surface with our own geocoder. We checked the fit against a radar image simulated from "
+                       "the lidar, then averaged the 8 dates (in power, then converted to dB)."),
+    ("What you're seeing", "Ridges and valleys match the lidar hillshade. Slopes facing the radar (east) are "
+                           "bright and slopes facing away are dark. HV comes mostly from the trees, so this is "
+                           "basically forest draped over terrain. Roads, pipelines and clearings are dark because "
+                           "there is no canopy to bounce off."),
+    ("Limits", "Speckle and 5 m pixels mean single pits and most pads can't be seen by eye, so we have to "
+               "average over many sites. Leaves are on in summer. We did not correct slope brightness here. "
+               f"Only {len(use)} dates, from one look direction."),
 ]
 y = 0.312
 for head, body in details:

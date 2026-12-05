@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-04 — NISAR product page: plainer wording
+
+User asked for the product page to sound less AI-written. Rewrote the title, subtitle, thumbnail label and details block in plain first-person wording (headings now Data / Dates / How we made it / What you're seeing / Limits) and shortened the docx caption. Facts unchanged. Regenerated `nisar/writeup/nisar_product_page_9t.pdf`/`.png` and the v6 docx.
+
 ## 2026-12-04 — NISAR product page moved to the writeup folder
 
 At the user's request the standalone product page now lives beside the paper: `nisar/writeup/nisar_product_page_9t.pdf` and `.png` (moved with git mv from `nisar/docs/figures/`). `_nisar_product_page_9t.py` writes there and the v6 builder reads it from there; regenerated both.
