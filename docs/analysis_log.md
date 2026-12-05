@@ -22,6 +22,11 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 - NISAR write-up v8: outside reader's edits
+
+- Reader's tracked changes (`nisar/writeup/Looking for Orphaned Wells from Orbit_HFS_Edits.docx`, made on an older draft) checked against v7. Two still applied: para 2 rhetorical question replaced by why it matters; L-band "reaches/passes through" softened to "can". The other four were on sentences v7 had already rewritten or removed.
+- Builder `nisar/writeup/_make_orbit_design_v8.py`, output `nisar/writeup/Looking for Orphaned Wells from Orbit_v8.docx`. Body still ends on page 3 (LibreOffice). Reader's file left untracked and untouched.
+
 ## 2026-12-05 - Class website: details from the 45-slide deck restored
 
 - `docs/presentation/v23_website/_build_talk_site.py` now pulls the dropped v21 slides (definitions, DEP offsets, per-layer terrain and annotation maps, matching, probability/cutoff, Tile 616591 found, further research, appendix tables) into the talk-ordered site. Slide 29 left out (red/green), slide 42 coherence numbers left out (pre-June 2026). See `docs/iterations/project_website_v23.md`.
