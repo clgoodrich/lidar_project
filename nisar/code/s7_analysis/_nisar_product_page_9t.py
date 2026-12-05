@@ -8,6 +8,9 @@ Product: dual-pol false colour, track 162 ascending, summer 2026 (8 dates, 25 Ju
   red   = HH  (8-date mean, dB)
   green = HV  (8-date mean, dB)
   blue  = HH - HV in dB (the HH/HV ratio)
+All values are |s|^2 of the RSLC samples, i.e. beta nought (NISAR RSLC/GSLC are delivered calibrated to beta0;
+see hyp3-docs.asf.alaska.edu/nisar-docs/gslc/). No sigma0/gamma0 conversion, no noise subtraction. The ratio
+does not depend on the beta/sigma/gamma choice, since the area normalization cancels.
 Each channel is stretched 2nd-98th percentile over the square. The HH and HV means were made the same way
 (each date placed on the 2019 lidar bare earth at 5 m, averaged in power, then dB) by
 _nisar_gslc_stack_pad_pit_seasonal_9t.py. Dates, frame, bandwidth and frequency are read from the stack index.
@@ -115,12 +118,15 @@ ax.text(nx, ny + 430, "N", ha="center", va="bottom", fontsize=9, color="white", 
 
 caption = (
     f"Figure. False-colour image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) "
-    f"over the training block in Venango County, Pennsylvania. Red is HH, green is HV and blue is the HH/HV "
-    f"ratio. Each is the average of {len(use)} passes on track 162 (ascending, frame {frame}, looking west at "
+    f"over the training block in Venango County, Pennsylvania. Red is HH backscatter (sent "
+    f"and received horizontal) and green is HV backscatter (sent horizontal, received vertical). Both are "
+    f"returned power as beta nought (β0), the calibration NISAR delivers its RSLC images in; we did not convert "
+    f"to sigma or gamma nought, and no phase or coherence is used. Blue is the HH/HV ratio (HH minus HV in dB), "
+    f"which does not change with that choice. Each channel is the average of {len(use)} passes on track 162 (ascending, frame {frame}, looking west at "
     f"about 47° from vertical): {date_txt}. There are no passes from 27 Jul to 10 Aug, when the instrument was "
     f"off. We used the Level-1 RSLC images (version {', '.join(proc)}) from the Alaska Satellite Facility, "
     f"placed each date on the 2019 USGS lidar ground surface with our own geocoder at 5 m, and averaged them "
-    f"in power. Forest shows as yellow-green, where both HH and HV are strong. Open fields, ponds, roads and "
+    f"in linear power before converting to dB. Forest shows as yellow-green, where both HH and HV are strong. Open fields, ponds, roads and "
     f"pipelines show as dark blue and purple: with no canopy, HV drops and the HH/HV ratio takes over. Slopes facing the radar are "
     f"brighter than slopes facing away. Limits: speckle and 5 m pixels hide single pits and most well pads, so "
     f"those have to be averaged over many sites; leaves are on; slope brightness is not corrected; and this is "

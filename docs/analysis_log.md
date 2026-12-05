@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-04 — NISAR product page: caption states the radiometric quantity
+
+User asked what HH and HV measure (amplitude? coherence?) and whether it is alpha, sigma or beta nought. Checked the code: `_nisar_gslc_stack_pad_pit_seasonal_9t.py` takes |s|^2 of each RSLC sample (intensity), averages in linear power, then converts to dB. No sigma0/gamma0 conversion and no noise subtraction, so the values are beta nought (NISAR RSLC/GSLC are delivered calibrated to β0, per the ASF GSLC docs). No phase or coherence enters the image. The HH/HV ratio is the same under β0, σ0 or γ0 because the area normalization cancels. Caption and script docstring updated.
+
 ## 2026-12-04 — NISAR product page redone as an HH/HV/ratio colour composite
 
 User asked for the whole product page to look less AI-made, without the lidar hillshade, and in RGB from the polarizations. Track 162 has HH and HV only (no VV/VH over North America), so the composite is red = HH, green = HV, blue = HH−HV in dB (the HH/HV ratio), each the summer 2026 8-date mean (`nisar_{hh,hv}_summer_2026_track162_9t_slc_5m.tif`), stretched 2–98%. Dropped the thumbnail, the boxed notes, the colour bar and the flight/look arrow box; kept a plain scale bar and north arrow and one ordinary caption paragraph naming the data, dates, processing, what the colours show and the limits. Reading: forest is yellow-green (both channels strong); fields, ponds, roads and pipelines are dark blue/purple (HV drops without canopy). Outputs `nisar/writeup/nisar_product_page_9t.pdf`/`.png`; v6 docx rebuilt.
