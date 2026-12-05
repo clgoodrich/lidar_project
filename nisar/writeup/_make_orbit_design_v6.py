@@ -232,7 +232,7 @@ r = p.add_run("Claude (Anthropic) assisted with processing code, figures and hel
 
 # Bonus product: full-page figure on its own page after the references, so the 3-page body is untouched.
 # Page made by nisar/code/s7_analysis/_nisar_product_page_9t.py (data, dates, processing and limits on the page).
-PRODUCT_PNG = HERE.parent / "docs" / "figures" / "nisar_product_page_9t.png"
+PRODUCT_PNG = HERE / "nisar_product_page_9t.png"
 p = d.add_paragraph()
 p.paragraph_format.page_break_before = True
 p.alignment = 1

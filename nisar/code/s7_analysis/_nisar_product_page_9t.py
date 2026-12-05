@@ -15,8 +15,8 @@ Inputs
   nisar/derived/9t/nisar_slc_lidar_5m/nisar_slc_lidar_index_9t.csv                  (per-date metadata)
   data/9t/derived/1m/hillshade_9t_1m.tif                                            (EPSG:6346)
 Writes
-  nisar/docs/figures/nisar_product_page_9t.pdf   (8.5 x 11 in)
-  nisar/docs/figures/nisar_product_page_9t.png   (300 dpi, for the Word document)
+  nisar/writeup/nisar_product_page_9t.pdf   (8.5 x 11 in)
+  nisar/writeup/nisar_product_page_9t.png   (300 dpi, for the Word document)
 Run
   python nisar/code/s7_analysis/_nisar_product_page_9t.py
 Colour: greyscale images, black and white furniture only; no categorical colours, so no colour pair to validate.
@@ -44,7 +44,7 @@ STK = ROOT / "nisar" / "derived" / "9t" / "nisar_slc_lidar_5m"
 PROD = STK / "nisar_hv_summer_2026_track162_9t_slc_5m.tif"
 INDEX = STK / "nisar_slc_lidar_index_9t.csv"
 HILL = ROOT / "data" / "9t" / "derived" / "1m" / "hillshade_9t_1m.tif"
-OUT = ROOT / "nisar" / "docs" / "figures" / "nisar_product_page_9t"
+OUT = ROOT / "nisar" / "writeup" / "nisar_product_page_9t"
 to_radar = Transformer.from_crs(6346, 32617, always_xy=True)
 
 # ---------------------------------------------------------------- data

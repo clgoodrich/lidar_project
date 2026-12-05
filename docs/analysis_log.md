@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-04 — NISAR product page moved to the writeup folder
+
+At the user's request the standalone product page now lives beside the paper: `nisar/writeup/nisar_product_page_9t.pdf` and `.png` (moved with git mv from `nisar/docs/figures/`). `_nisar_product_page_9t.py` writes there and the v6 builder reads it from there; regenerated both.
+
 ## 2026-12-04 — NISAR write-up v6: bonus product page inserted
 
 The full-page product figure (`nisar/docs/figures/nisar_product_page_9t.png`) is now on its own page after the references and AI line in `nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`, 6.4 in wide, with a one-line "Bonus product" caption below it. Why there: the 3-page body limit is firm, and references sit outside it. LibreOffice check: body is still pages 1–3, references 4–5, product page 6.
