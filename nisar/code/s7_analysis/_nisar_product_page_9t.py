@@ -5,18 +5,20 @@ and dates and says what the product shows and what limits it. The user asked for
 thumbnail, no boxed notes) and a colour composite instead of a single grey channel.
 
 Product: dual-pol false colour, track 162 ascending, summer 2026 (8 dates, 25 Jun to 29 Sep).
-  red   = HH  (8-date mean, dB)
-  green = HV  (8-date mean, dB)
+  red   = HH mean amplitude, dB (20 log10 of the mean |s|)
+  green = HV mean amplitude, dB
   blue  = HH - HV in dB (the HH/HV ratio)
-All values are |s|^2 of the RSLC samples, i.e. beta nought (NISAR RSLC/GSLC are delivered calibrated to beta0;
-see hyp3-docs.asf.alaska.edu/nisar-docs/gslc/). No sigma0/gamma0 conversion, no noise subtraction. The ratio
-does not depend on the beta/sigma/gamma choice, since the area normalization cancels.
-Each channel is stretched 2nd-98th percentile over the square. The HH and HV means were made the same way
-(each date placed on the 2019 lidar bare earth at 5 m, averaged in power, then dB) by
-_nisar_gslc_stack_pad_pit_seasonal_9t.py. Dates, frame, bandwidth and frequency are read from the stack index.
+2026-12-05: switched from the season-mean power rasters to mean amplitude at the user's request. The page
+reads the 8 per-date complex images itself (nisar_slc_lidar_<date>_t162A_9t.tif, bands HH and HV, each placed
+on the 2019 lidar bare earth at 5 m by _nisar_regeocode_lidar_9t.py). |s| is beta-nought amplitude (NISAR
+RSLC/GSLC are delivered calibrated to beta0; hyp3-docs.asf.alaska.edu/nisar-docs/gslc/); no sigma0/gamma0
+conversion, no noise subtraction. Averaging amplitude sits about 1 dB below averaging power for speckled
+data (factor pi/4); the offset is nearly uniform and the 2-98% stretch removes it from the picture.
+Each channel is stretched 2nd-98th percentile over the square. Dates, frame, bandwidth and frequency are read
+from the stack index.
 
 Inputs
-  nisar/derived/9t/nisar_slc_lidar_5m/nisar_{hh,hv}_summer_2026_track162_9t_slc_5m.tif  (dB, EPSG:32617)
+  nisar/derived/9t/nisar_slc_lidar_5m/nisar_slc_lidar_<date>_t162A_9t.tif  (complex HH, HV; EPSG:32617)
   nisar/derived/9t/nisar_slc_lidar_5m/nisar_slc_lidar_index_9t.csv                    (per-date metadata)
   data/9t/derived/1m/hillshade_9t_1m.tif                                              (bounds only)
 Writes
@@ -47,8 +49,6 @@ import _nisar_fig_style as S  # noqa: E402
 S.apply()
 
 STK = ROOT / "nisar" / "derived" / "9t" / "nisar_slc_lidar_5m"
-HH = STK / "nisar_hh_summer_2026_track162_9t_slc_5m.tif"
-HV = STK / "nisar_hv_summer_2026_track162_9t_slc_5m.tif"
 INDEX = STK / "nisar_slc_lidar_index_9t.csv"
 HILL = ROOT / "data" / "9t" / "derived" / "1m" / "hillshade_9t_1m.tif"
 OUT = ROOT / "nisar" / "writeup" / "nisar_product_page_9t"
@@ -73,14 +73,21 @@ x0, y0 = to_radar.transform(b.left, b.bottom)
 x1, y1 = to_radar.transform(b.right, b.top)
 
 
-def read(path):
-    with rasterio.open(path) as r:
+# Mean amplitude per channel, straight from the 8 per-date complex images (band 1 HH, band 2 HV).
+# 0 is the writer's "no sample" value, so it becomes NaN and never enters a mean.
+amp_sum = amp_n = None
+for f in use.file:
+    with rasterio.open(STK / f) as r:
         w = from_bounds(x0, y0, x1, y1, r.transform)
-        return r.read(1, window=w, boundless=True, fill_value=np.nan), r.window_transform(w)
-
-
-hh, wt = read(HH)
-hv, _ = read(HV)
+        a = r.read(window=w, boundless=True, fill_value=0)
+        wt = r.window_transform(w)
+    good = (a != 0) & np.isfinite(a)
+    amp = np.where(good, np.abs(a), 0.0)
+    amp_sum = amp if amp_sum is None else amp_sum + amp
+    amp_n = good.astype(int) if amp_n is None else amp_n + good
+with np.errstate(divide="ignore", invalid="ignore"):
+    mean_amp = np.where(amp_n > 0, amp_sum / amp_n, np.nan)
+    hh, hv = 20 * np.log10(mean_amp[0]), 20 * np.log10(mean_amp[1])   # amplitude in dB
 ext = (wt.c, wt.c + wt.a * hh.shape[1], wt.f + wt.e * hh.shape[0], wt.f)   # UTM 17N metres
 
 
@@ -118,15 +125,14 @@ ax.text(nx, ny + 430, "N", ha="center", va="bottom", fontsize=9, color="white", 
 
 caption = (
     f"Figure. False-colour image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) "
-    f"over the training block in Venango County, Pennsylvania. Red is HH backscatter (sent "
-    f"and received horizontal) and green is HV backscatter (sent horizontal, received vertical). Both are "
-    f"returned power as beta nought (β0), the calibration NISAR delivers its RSLC images in; we did not convert "
-    f"to sigma or gamma nought, and no phase or coherence is used. Blue is the HH/HV ratio (HH minus HV in dB), "
-    f"which does not change with that choice. Each channel is the average of {len(use)} passes on track 162 (ascending, frame {frame}, looking west at "
+    f"over the training block in Venango County, Pennsylvania. Red is HH amplitude (sent "
+    f"and received horizontal) and green is HV amplitude (sent horizontal, received vertical): how strong the "
+    f"radar echo is in each polarization, from NISAR's calibrated (beta nought) images. No phase or coherence "
+    f"is used. Blue is the HH/HV ratio (HH minus HV in dB). Each channel is the average of {len(use)} passes on track 162 (ascending, frame {frame}, looking west at "
     f"about 47° from vertical): {date_txt}. There are no passes from 27 Jul to 10 Aug, when the instrument was "
     f"off. We used the Level-1 RSLC images (version {', '.join(proc)}) from the Alaska Satellite Facility, "
-    f"placed each date on the 2019 USGS lidar ground surface with our own geocoder at 5 m, and averaged them "
-    f"in linear power before converting to dB. Forest shows as yellow-green, where both HH and HV are strong. Open fields, ponds, roads and "
+    f"placed each date on the 2019 USGS lidar ground surface with our own geocoder at 5 m, and averaged the "
+    f"amplitudes before converting to dB. Forest shows as yellow-green, where both HH and HV are strong. Open fields, ponds, roads and "
     f"pipelines show as dark blue and purple: with no canopy, HV drops and the HH/HV ratio takes over. Slopes facing the radar are "
     f"brighter than slopes facing away. Limits: speckle and 5 m pixels hide single pits and most well pads, so "
     f"those have to be averaged over many sites; leaves are on; slope brightness is not corrected; and this is "

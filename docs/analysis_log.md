@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 — NISAR product page: mean amplitude instead of mean power
+
+At the user's request the composite now uses amplitude. `_nisar_product_page_9t.py` reads the 8 per-date complex images on track 162 (`nisar/derived/9t/nisar_slc_lidar_5m/nisar_slc_lidar_<date>_t162A_9t.tif`, HH and HV), averages |s| per pixel (0 = no sample, skipped), and converts to dB as 20 log10. Red = HH, green = HV, blue = HH−HV dB. Values are beta-nought amplitude; no phase or coherence. Mean amplitude sits about 1 dB below mean power for speckled data (π/4), nearly uniform, and the 2–98% stretch absorbs it, so the picture barely changes. Caption updated to say amplitude. Rebuilt the page and the v6 docx.
+
 ## 2026-12-04 — NISAR product page: caption states the radiometric quantity
 
 User asked what HH and HV measure (amplitude? coherence?) and whether it is alpha, sigma or beta nought. Checked the code: `_nisar_gslc_stack_pad_pit_seasonal_9t.py` takes |s|^2 of each RSLC sample (intensity), averages in linear power, then converts to dB. No sigma0/gamma0 conversion and no noise subtraction, so the values are beta nought (NISAR RSLC/GSLC are delivered calibrated to β0, per the ASF GSLC docs). No phase or coherence enters the image. The HH/HV ratio is the same under β0, σ0 or γ0 because the area normalization cancels. Caption and script docstring updated.
