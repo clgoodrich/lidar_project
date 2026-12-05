@@ -1,6 +1,6 @@
 """Design write-up v9 (2026-12-05): v8 plus five small fixes against the write-up rubric:
 Venango County named; first and last date per track; how risk 1 is noticed; a reason for dropping
-the exploratory findings; a link for Goodrich (2026).
+the exploratory findings (no "method only" line). Goodrich (2026) stays unlinked at the user's request.
 
 Design write-up v8: v7 plus two edits from an outside reader (tracked changes in
 Looking for Orphaned Wells from Orbit_HFS_Edits.docx, 2026-12-05, made on an older draft); the rest of
@@ -206,7 +206,7 @@ H2("A Mission Built for Finding Wells")
 P("A hypothetical mission built for wells would keep L-band but use up to the 85 MHz L-band allocation, for about 3 m resolution across track, and all four polarizations. Over moist soil a casing bounces back more in HH than VV near the Brewster angle, and an HH–VV phase difference near 180° separates that double bounce from a bare slope. One-meter resolution along track needs a short antenna and a swath under about 10 km, so covering whole counties often means about 4 meters (5 to 6 dB less clutter than NISAR) or a small constellation. A flight could test this sooner: NASA’s UAVSAR has all four polarizations on repeat passes (Rosen et al., 2006), flown with lidar and P-band, which reaches deeper into canopy, though ESA’s BIOMASS cannot image North America (Quegan et al., 2019). No orbital radar sees a cut, buried casing; aeromagnetic surveys can (Saint-Vincent et al., 2020).")
 
 H1("7. What Changed After the Oral")
-P("The oral asked for three things the first version left implicit: (1) our persistent scatterer workflow (Section 3); (2) how stacking, distributed scatterers and SBAS handle each target, and how many dates we need (Sections 2–3); and (3) a hypothetical mission for wells (Section 6). We dropped our exploratory findings, as 8 to 12 dates per track cannot support them; this paper is method only.")
+P("The oral asked for three things the first version left implicit: (1) our persistent scatterer workflow (Section 3); (2) how stacking, distributed scatterers and SBAS handle each target, and how many dates we need (Sections 2–3); and (3) a hypothetical mission for wells (Section 6). We dropped our exploratory findings, as 8 to 12 dates per track cannot support them.")
 
 # ------------------------------------------------------------------ references
 # Table 1: frame number beside each track (from the stack index: 26 -> 68, 90 -> 22, 162 -> 23)
@@ -225,7 +225,7 @@ REFS = [
     [("De Zan, F., Zonno, M., & López-Dekker, P. (2015). Phase inconsistencies and multiple scattering in SAR interferometry. ", 0), ("IEEE Transactions on Geoscience and Remote Sensing, 53", 1), ("(12), 6608–6616. https://doi.org/10.1109/TGRS.2015.2444431", 0)],
     [("Ferretti, A., Prati, C., & Rocca, F. (2001). Permanent scatterers in SAR interferometry. ", 0), ("IEEE Transactions on Geoscience and Remote Sensing, 39", 1), ("(1), 8–20. https://doi.org/10.1109/36.898661", 0)],
     [("Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F., & Rucci, A. (2011). A new algorithm for processing interferometric data-stacks: SqueeSAR. ", 0), ("IEEE Transactions on Geoscience and Remote Sensing, 49", 1), ("(9), 3460–3470. https://doi.org/10.1109/TGRS.2011.2124465", 0)],
-    [("Goodrich, C. (2026). ", 0), ("Morphological characterization of orphaned oil and gas well pits using airborne LiDAR in western Pennsylvania", 1), (" [Unpublished manuscript]. University of Houston. https://clgoodrich.github.io/remote_sensing_class/", 0)],
+    [("Goodrich, C. (2026). ", 0), ("Morphological characterization of orphaned oil and gas well pits using airborne LiDAR in western Pennsylvania", 1), (" [Unpublished manuscript]. University of Houston.", 0)],
     [("Google. (2026). ", 0), ("Google Earth Pro", 1), (" [Historical leaf-off imagery]. https://www.google.com/earth/", 0)],
     [("Hooper, A., Zebker, H., Segall, P., & Kampes, B. (2004). A new method for measuring deformation on volcanoes and other natural terrains using InSAR persistent scatterers. ", 0), ("Geophysical Research Letters, 31", 1), ("(23), L23611. https://doi.org/10.1029/2004GL021737", 0)],
     [("Jet Propulsion Laboratory. (2024). ", 0), ("Copernicus DEM for NISAR v1.2", 1), (" [Data set]. NASA ASF DAAC. https://doi.org/10.5067/NIDEM-1", 0)],
