@@ -1,0 +1,228 @@
+<title>AGU Poster Crib Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference to glance at while standing by the poster
+   IDEA an engineering datasheet: the spec sheet for the method, numbers first
+   PICTURE the results tally: recall bars for each sign against the share of ground flagged
+   COLOUR white ground, black ink, cobalt #1240e0 strip and bars, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk 600 headings + Inter text
+   LAYOUT cobalt title strip with pitch; tally full width; dense two-column panels below; one column on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e9ecf5);--mute:light-dark(#4a5163,#a3abc2);--line:light-dark(#d6dbe8,#262c40);--zone:light-dark(#eef2ff,#121833);--co:light-dark(#1240e0,#6f8dff);--strip:#1240e0;--or:light-dark(#b45309,#f0a54a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1}
+.top{background:var(--strip);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.top h1{font-size:clamp(28px,4.4vw,44px);margin:0 0 10px;font-weight:600}
+.top p{margin:0;max-width:62ch;font-size:17px;color:#dfe6ff}
+.top .who{margin-top:12px;font-size:14px;color:#b9c8ff}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{display:flex;flex-wrap:wrap;gap:4px 16px;padding:9px 0;font-size:14px}
+nav a{color:var(--co);text-decoration:none;font-weight:500}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 14px}
+h3{font-size:17px;margin:0 0 8px}
+.lead{font-size:17px;max-width:70ch;margin:0 0 18px}
+.tally{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em 5.4em;gap:10px;align-items:center}
+.row .lab{font-weight:600;font-size:15px}
+.row .lab small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.track{height:22px;background:var(--zone);border-radius:3px;position:relative}
+.bar{position:absolute;inset:0 auto 0 0;background:var(--co);border-radius:3px}
+.bar.b5{background:color-mix(in srgb,var(--co) 45%,var(--bg))}
+.num{font:600 18px "Space Grotesk",sans-serif;white-space:nowrap;text-align:right}
+.flag{font-size:14px;color:var(--mute);white-space:nowrap;text-align:right}
+.key{font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:16px 18px}
+.panel p{margin:0 0 8px}.panel ul{margin:0;padding-left:18px}.panel li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt{background:var(--zone)}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.qa div{border-top:2px solid var(--co);padding-top:8px}
+.qa b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:4px}
+.qa p{margin:0;font-size:15px}
+.warn{border-left:4px solid var(--or);padding:8px 12px;background:var(--zone);margin:14px 0 0;font-size:15px}
+.big{font:600 clamp(28px,4vw,40px)/1 "Space Grotesk",sans-serif;color:var(--co)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:18px}
+.figs div{border-left:3px solid var(--co);padding-left:10px}
+.figs span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
+footer{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.grid2,.qa{grid-template-columns:1fr}.row{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em;}.row .flag{grid-column:2/4;text-align:left;margin-top:-6px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+
+<header class="top band"><div class="in">
+<h1>Lidar finds 93% of well pits under forest while flagging 0.13% of the ground</h1>
+<p><b>30-second version:</b> Old wells in western Pennsylvania leave marks in the ground: a collapse pit, a flat pad, an access road. Leaf-off lidar sees them through the trees. I drew them by hand on one 4.5 km block, trained a U-Net for each, and scored them on ground they never saw. On a separate tile no model touched, they found 61 of 62 pits. Everything is a candidate; nothing is field-checked yet.</p>
+<p class="who">Colton Goodrich, Craig Glennie · Cullen College of Engineering, University of Houston</p>
+</div></header>
+
+<nav><div class="in"><a href="#results">Results</a><a href="#data">Data</a><a href="#layers">Layers</a><a href="#labels">Labels</a><a href="#split">Split</a><a href="#model">Model</a><a href="#scoring">Scoring</a><a href="#tile">Test tile</a><a href="#limits">Limits</a><a href="#qa">Questions</a></div></nav>
+
+<section class="band" id="results"><div class="in">
+<h2>Results: recall on held-out ground, and how much ground it asks you to check</h2>
+<div class="tally" id="tally"></div>
+<p class="key"><i style="background:var(--co)"></i>Recall at IoU 0.3 &nbsp; <i style="background:color-mix(in srgb,var(--co) 45%,var(--bg))"></i>Recall at IoU 0.5 &nbsp; Right column: share of scored ground above the cutoff.</p>
+<div class="scroll" style="margin-top:16px"><table>
+<tr><th></th><th>Recall 0.3</th><th>Recall 0.5</th><th>Precision</th><th>Flagged</th><th>n</th></tr>
+<tr><td>Pits, training block (CV)</td><td class="n">93% (467)</td><td class="n">82%</td><td class="n">63%</td><td class="n">0.13%</td><td class="n">503</td></tr>
+<tr><td>Pads, training block (CV)</td><td class="n">91% (593)</td><td class="n">77%</td><td class="n">59%</td><td class="n">10%</td><td class="n">650</td></tr>
+<tr><td>Roads, training block (CV)</td><td class="n">98% (722)</td><td class="n">–</td><td class="n">–</td><td class="n">5.0%</td><td class="n">735 seg.</td></tr>
+<tr class="alt"><td>Pits, Tile 616591 (unseen)</td><td class="n">98% (61)</td><td class="n">94%</td><td class="n">52%</td><td class="n">0.14%</td><td class="n">62</td></tr>
+<tr class="alt"><td>Pads, Tile 616591 (unseen)</td><td class="n">88% (76)</td><td class="n">67%</td><td class="n">54%</td><td class="n">11%</td><td class="n">86</td></tr>
+</table></div>
+<div class="figs" style="margin-top:18px">
+<div><div class="big">0.82</div><span>Pit average precision, IoU 0.3 (95% block bootstrap 0.78–0.86)</span></div>
+<div><div class="big">0.75</div><span>Pad average precision (0.70–0.79)</span></div>
+<div><div class="big">91%</div><span>Pit recall on the 613590 block, 153 drawn pits, sd 4.5 points over 5 models (backup number, not on poster)</span></div>
+<div><div class="big">0.002</div><span>Pit IoU gain from a 26 M-parameter U-Net++ (0.561 vs 0.559): the limit is data, not network</span></div>
+</div>
+<p class="warn">Precision is a floor. Any model detection with no hand outline counts against it, even if it is a real pit I didn't draw. Roads are 40 m segments at cutoff 0.20, scored only where the whole road was held out, so roads have no precision.</p>
+</div></section>
+
+<section class="band" id="data" style="background:var(--zone)"><div class="in grid2">
+<div><h2>Data</h2>
+<div class="scroll"><table>
+<tr><td>Lidar</td><td>USGS 3DEP, project PA_WesternPA_2019_D20, QL2</td></tr>
+<tr><td>Flown</td><td>Leaf-off, Nov 2019 – Mar 2020</td></tr>
+<tr><td>Density</td><td>2.6 ground pts/m² (4.3 all returns); QL2 minimum is 2.0</td></tr>
+<tr><td>CRS</td><td>NAD83(2011) UTM 17N, EPSG:6346; NAVD88 heights</td></tr>
+<tr><td>Ground</td><td>Vendor class 2, used as delivered</td></tr>
+<tr><td>DEM</td><td>Delaunay triangulation of ground, gridded at 0.5 m (PDAL)</td></tr>
+<tr><td>Training block</td><td>4.5 × 4.5 km, nine 1.5 km tiles, 17TPF619593 to 17TPF622596, Venango County</td></tr>
+<tr><td>Test tile</td><td>Tile 616591 (17TPF616591), 1.5 km, about 1.5 km west; no overlap</td></tr>
+<tr><td>Well records</td><td>PA DEP; used only for the context map, never as labels or for scoring</td></tr>
+</table></div></div>
+<div id="layers"><h2>Seven input layers (all from the 0.5 m DEM)</h2>
+<div class="scroll"><table>
+<tr><th>Layer</th><th>Setting</th><th>What it shows</th></tr>
+<tr><td>Local relief</td><td class="n">12.5 m window</td><td>DEM minus its smoothed copy; small man-made shapes</td></tr>
+<tr><td>Local relief</td><td class="n">2.5 m window</td><td>Same, finer: rims and walls</td></tr>
+<tr><td>Slope</td><td class="n">degrees</td><td>Pit = bright ring, dark floor</td></tr>
+<tr><td>Topographic position</td><td class="n">5 m radius</td><td>Higher or lower than neighbours</td></tr>
+<tr><td>Positive openness</td><td class="n">25 m, 8 dirs</td><td>Sticks up (rims, ridges)</td></tr>
+<tr><td>Negative openness</td><td class="n">25 m, 8 dirs</td><td>Enclosed; best single pit layer</td></tr>
+<tr><td>Roughness</td><td class="n">5×5 cells (2.5 m)</td><td>Bumpy vs smooth silted floor</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Relief windows were set in cells (25 and 5), so 12.5 m and 2.5 m at 0.5 m. Each layer is normalised with training-block mean and SD, stored in the model. The red relief image map (Chiba et al. 2008) is for display and drawing only, not a model input.</p>
+</div></div></section>
+
+<section class="band" id="labels"><div class="in grid2">
+<div><h2>Labels: drawn by hand, without DEP records</h2>
+<div class="scroll"><table>
+<tr><th>Layer</th><th>Training block</th><th>Notes</th></tr>
+<tr><td>Pit floors</td><td class="n">503</td><td>median 26 m²</td></tr>
+<tr><td>Pit rims</td><td class="n">506</td><td>median 183 m²; 503 pair with a floor</td></tr>
+<tr><td>Pads</td><td class="n">650</td><td>median 1,645 m², 1.15 km² total</td></tr>
+<tr><td>Roads</td><td class="n">206 km</td><td>+ 61 lines (7 km) drawn as not-road</td></tr>
+<tr><td>Drainage</td><td class="n">45 km</td><td>negative class for roads</td></tr>
+<tr><td>Tile 616591</td><td class="n">62 / 86</td><td>pits / pads</td></tr>
+</table></div>
+<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Median pit: 0.54 m deep, 15.3 m across the rim, 5.8 m across the floor. A shallow dish, not a hole. Pits use three classes: background, floor, wall (rim minus floor).</p></div>
+<div id="split"><h2>Split: by 375 m block, never by well</h2>
+<div class="panel"><ul>
+<li>12 × 12 grid of 375 m blocks over the training block (144 blocks).</li>
+<li>Five folds, balanced on feature count, fixed seed. Pits and pads have their own fold maps.</li>
+<li>Inside each fold, 20% of the remaining blocks is an inner validation set. It picks the best epoch and the cutoff.</li>
+<li>The held-out fold is never used for any choice. Every pit is scored once, by a model that never saw it.</li>
+<li><b>Why:</b> splitting by pit puts a training pit 30 m from a test pit on the same hillside, and the score would mean nothing.</li>
+</ul></div></div></div></section>
+
+<section class="band" id="model" style="background:var(--zone)"><div class="in">
+<h2>Model: one small U-Net per sign</h2>
+<div class="grid2">
+<div class="panel"><ul>
+<li>Four-level U-Net (Ronneberger et al. 2015), base 32 channels (32-64-128-256, 512 bottleneck), conv-BN-ReLU ×2 per level. 7.8 M parameters, 7 inputs.</li>
+<li>Focal cross-entropy (Lin et al. 2017), gamma 2, per-class weights.</li>
+<li>AdamW, learning rate 1e-3, weight decay 1e-4, cosine schedule, 40 epochs, batch 16 (8 for pads). Flips and 90° rotations.</li>
+<li>Patches centred on drawn features with random jitter, plus random background patches inside the fold's blocks.</li>
+<li>Inference: sliding window with Hann blending, probability per cell, cutoff, polygons, drop blobs under 4 m².</li>
+<li>Training time: about 57 min (pits) and 160 min (pads) for all five folds.</li>
+</ul></div>
+<div class="scroll"><table>
+<tr><th>Sign</th><th>Grid, patch</th><th>Jitter</th><th>Classes</th><th>Focal weights</th></tr>
+<tr><td>Pits</td><td class="n">0.5 m, 128 m</td><td class="n">30 m</td><td>bg, floor, wall</td><td class="n">0.05, 0.475, 0.475</td></tr>
+<tr><td>Pads</td><td class="n">0.5 m, 192 m</td><td class="n">40 m</td><td>bg, pad</td><td class="n">0.15, 0.85</td></tr>
+<tr><td>Roads</td><td class="n">1 m, 256 m</td><td>40 m chunks</td><td>bg, road, drainage</td><td class="n">0.10, 0.72, 0.25</td></tr>
+</table>
+<p style="font-size:14px;color:var(--mute);margin:8px 0 0">Why focal loss: pits are about 0.2% of the ground, so "no pit everywhere" is 99.8% right and useless. Why drainage as a class: from above a ditch looks like a road. Raising the road weight 0.60 → 0.72 fixed road gaps.</p></div>
+</div></div></section>
+
+<section class="band" id="scoring"><div class="in grid2">
+<div><h2>Scoring</h2>
+<div class="panel"><ul>
+<li><b>Match:</b> greedy one-to-one, predicted polygon vs hand outline, IoU ≥ 0.3 (also reported at 0.5). Pits: predicted floor vs drawn floor.</li>
+<li><b>Cutoff:</b> F2 on the inner validation set (β = 2; recall weighted more than precision, 4× in the formula). Grid 0.10 to 0.85.</li>
+<li><b>Recall:</b> share of drawn features matched.</li>
+<li><b>Precision:</b> share of detections matching a drawing. A floor, not a ceiling.</li>
+<li><b>Flagged:</b> share of scored ground above the cutoff (1,547 ha scored of the 2,025 ha block).</li>
+<li><b>AP:</b> area under the held-out precision-recall curve, 2,000 bootstraps resampling 375 m blocks.</li>
+</ul></div></div>
+<div id="tile"><h2>Tile 616591: the unseen test</h2>
+<div class="panel"><ul>
+<li>Chosen because it had the most hand-drawn pads nearby (86), so it may not be typical ground.</li>
+<li>All five fold models run unchanged, normalisation from the checkpoints, cutoffs not retuned; probabilities averaged.</li>
+<li>Pits: 118 predicted vs 62 drawn, recall 98%. Single models average 96% (SD 2 points).</li>
+<li>Pads: 142 predicted vs 86 drawn, recall 88%. Single models average 86% (SD 1 point).</li>
+<li>Pad recall drops to 67% at IoU 0.5 because where a pad ends and a wide road begins is a judgment call: found, but edged differently.</li>
+<li>Same county, same survey: new ground, not a new region.</li>
+</ul></div></div></div></section>
+
+<section class="band" id="limits" style="background:var(--zone)"><div class="in grid2">
+<div><h2>Limits: say these first</h2>
+<div class="panel"><ul>
+<li>Nothing is a confirmed well. No field visit, no records check.</li>
+<li>One annotator drew every label, so every score is against one person's judgment.</li>
+<li>One lidar survey, one county. Not yet a regional test.</li>
+<li>Precision is underestimated where undrawn real features exist.</li>
+<li>Roads were not drawn on Tile 616591, so roads are scored in the training block only.</li>
+<li>Normalisation stats are shared across folds (14 numbers): a tiny leak, not zero.</li>
+</ul></div></div>
+<div><h2>Next</h2>
+<div class="panel"><ul>
+<li>Field-check a sample of candidates, which turns recall into a real rate.</li>
+<li>A second annotator on a subset, to measure the one-person bias.</li>
+<li>Other oil and gas fields and other surveys (McKean QL1 lidar already in hand).</li>
+<li>Add canopy height and return intensity as inputs; train look-alikes (ponds, cellars, quarry scrapes) as a negative class.</li>
+<li>Link candidates to methane emissions.</li>
+</ul></div>
+<p style="font-size:14px;color:var(--mute);margin:10px 0 0">Prior work: Gorantla et al. 2024 and Sams et al. (NETL) used state lidar for roads and depressions at old wells; Ramachandran et al. 2024 found pads in satellite imagery, where canopy hides them.</p></div>
+</div></section>
+
+<section class="band" id="qa"><div class="in">
+<h2>Questions people will ask</h2>
+<div class="qa" id="qalist"></div>
+</div></section>
+
+<footer class="band"><div class="in">Numbers: five-fold block cross-validation on the training block and the five-model average on Tile 616591, F2 cutoffs, IoU 0.3 unless stated. Sources in the repo: docs/lidar_methodology_brief.md, docs/iterations/agu_poster_filled.md.</div></footer>
+
+<script>
+{
+const rows=[["Pits","training block",93,82,"0.13%"],["Pads","training block",91,77,"10%"],["Roads","training block",98,null,"5.0%"],["Pits","Tile 616591, unseen",98,94,"0.14%"],["Pads","Tile 616591, unseen",88,67,"11%"]];
+document.getElementById("tally").innerHTML=rows.map(r=>`<div class="row"><div class="lab">${r[0]}<small>${r[1]}</small></div><div class="track"><div class="bar" style="width:${r[2]}%"></div>${r[3]?`<div class="bar b5" style="width:${r[3]}%"></div>`:""}</div><div class="num">${r[2]}%</div><div class="flag">flags ${r[4]}</div></div>`).join("");
+const qa=[
+["Why not train on the state well records?","DEP coordinates before about 1990 came off paper plat maps, 50 to 200 m off. Some records have no pit under them and many clear pits have no record. A model trained on them would learn bad coordinates. I didn't look at DEP records while drawing."],
+["How is this different from looking at hillshade?","Same idea, but it is consistent and fast over thousands of hectares, and it gives a probability. Pits need only 0.13% of the ground checked."],
+["Why is precision only about 60%?","It counts every detection without a drawing as wrong. When more pits were drawn between runs, pit precision went up, so some of the 'false' ones are likely undrawn pits. It is a floor."],
+["Why do pads flag 10% of the ground?","A pit is a shape nature rarely makes. A flat patch is common, so pads have far more look-alikes. Recall is fine; the search area is what needs work."],
+["Why IoU 0.3 and not 0.5?","Pit floors are about 26 m², so a one-pixel edge disagreement costs a lot of IoU. Both are reported: pits 82% at 0.5, and 94% on the unseen tile."],
+["Does it generalise?","Two tests on ground it never saw (Tile 616591, and 91% of 153 pits on the 613590 block), but same county and survey. A different survey is the real test."],
+["Why a U-Net, and why so small?","It labels every cell and returns outlines, not points. A 26 M-parameter U-Net++ gained 0.002 IoU on pits; Mask R-CNN overfit on our label count."],
+["What is a pit, physically?","The collapsed cellar or pit at the wellhead: median 0.54 m deep, 15 m across the rim, 6 m floor. Usually next to a pad, on a road."],
+["Did you visit any sites?","Not yet. Field-checking a sample is the next step."],
+["Could satellites do this?","Optical imagery sees the canopy. Leaf-off photos sometimes show pads and roads. We also tested NISAR L-band radar: averaged over hundreds of sites it shows small differences, but a pit is smaller than one radar cell."],
+["How long does it take to run?","Training: about an hour for five pit models, under three hours for pads, on one GPU."],
+["Is the data public?","Yes: USGS 3DEP lidar is free. The hand labels are ours."]];
+document.getElementById("qalist").innerHTML=qa.map(q=>`<div><b>${q[0]}</b><p>${q[1]}</p></div>`).join("");
+}
+</script>
