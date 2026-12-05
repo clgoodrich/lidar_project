@@ -1,6 +1,6 @@
 """Design write-up v9 (2026-12-05): v8 plus five small fixes against the write-up rubric:
 Venango County named; first and last date per track; how risk 1 is noticed; a reason for dropping
-the exploratory findings (no "method only" line). Goodrich (2026) stays unlinked at the user's request.
+the exploratory findings (no "method only" line). Goodrich (2026) removed at the user's request.
 
 Design write-up v8: v7 plus two edits from an outside reader (tracked changes in
 Looking for Orphaned Wells from Orbit_HFS_Edits.docx, 2026-12-05, made on an older draft); the rest of
@@ -148,7 +148,7 @@ P("Our question: can NISAR pick up repeatable signatures at known well sites, an
 P("Every radar image is covered in speckle, the random grain from the reflectors inside each pixel (Richards, 2009). Against it, a pit or pad should differ from its surroundings by only a few tenths of a dB: darker in HV all year where canopy is gone, darker in leaf-off HH without the bounce between trunks and ground, and slightly brighter in a damp pit. L-band always mixes ground, canopy and moisture, so signals this small need hundreds of sites pooled. Steel is the exception, mainly in HH and the HH/HV ratio. NISAR’s 40 MHz resolution cell covers about 35 to 45 m², coarser than its 5 m pixel spacing, so a forest cell at −8 dB holds about +7 to +9 dBsm of clutter, and the canopy takes several more dB off anything under it. Only large hardware facing the right way, like a tank battery or pumpjack, would stand out on its own, best in leaf-off.")
 
 H2("The Site and What Is There")
-P("This paper builds on an earlier lidar study (Goodrich, 2026), where old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. The PA DEP records are a poor guide: on our training block in Venango County (nine tiles, 17TPF619593 to 17TPF622596), only 25% of DEP well points fall inside a drawn pad. So we drew the 506 pits and 650 pads by hand in QGIS, and those would be the targets.")
+P("This paper builds on an earlier lidar study, where old well sites stand out as pits, flat pads cut into the hillside, and the roads between them. The PA DEP records are a poor guide: on our training block in Venango County (nine tiles, 17TPF619593 to 17TPF622596), only 25% of DEP well points fall inside a drawn pad. So we drew the 506 pits and 650 pads by hand in QGIS, and those would be the targets.")
 
 # ------------------------------------------------------------------ Data
 H1("2. Data")
@@ -225,7 +225,6 @@ REFS = [
     [("De Zan, F., Zonno, M., & López-Dekker, P. (2015). Phase inconsistencies and multiple scattering in SAR interferometry. ", 0), ("IEEE Transactions on Geoscience and Remote Sensing, 53", 1), ("(12), 6608–6616. https://doi.org/10.1109/TGRS.2015.2444431", 0)],
     [("Ferretti, A., Prati, C., & Rocca, F. (2001). Permanent scatterers in SAR interferometry. ", 0), ("IEEE Transactions on Geoscience and Remote Sensing, 39", 1), ("(1), 8–20. https://doi.org/10.1109/36.898661", 0)],
     [("Ferretti, A., Fumagalli, A., Novali, F., Prati, C., Rocca, F., & Rucci, A. (2011). A new algorithm for processing interferometric data-stacks: SqueeSAR. ", 0), ("IEEE Transactions on Geoscience and Remote Sensing, 49", 1), ("(9), 3460–3470. https://doi.org/10.1109/TGRS.2011.2124465", 0)],
-    [("Goodrich, C. (2026). ", 0), ("Morphological characterization of orphaned oil and gas well pits using airborne LiDAR in western Pennsylvania", 1), (" [Unpublished manuscript]. University of Houston.", 0)],
     [("Google. (2026). ", 0), ("Google Earth Pro", 1), (" [Historical leaf-off imagery]. https://www.google.com/earth/", 0)],
     [("Hooper, A., Zebker, H., Segall, P., & Kampes, B. (2004). A new method for measuring deformation on volcanoes and other natural terrains using InSAR persistent scatterers. ", 0), ("Geophysical Research Letters, 31", 1), ("(23), L23611. https://doi.org/10.1029/2004GL021737", 0)],
     [("Jet Propulsion Laboratory. (2024). ", 0), ("Copernicus DEM for NISAR v1.2", 1), (" [Data set]. NASA ASF DAAC. https://doi.org/10.5067/NIDEM-1", 0)],
