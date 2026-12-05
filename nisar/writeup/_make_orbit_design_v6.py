@@ -230,6 +230,18 @@ p.paragraph_format.space_before = Pt(8)
 r = p.add_run("AI use. "); r.bold = True; r.font.size = Pt(10)
 r = p.add_run("Claude (Anthropic) assisted with processing code, figures and helping me edit this writeup down to something tolerable."); r.font.size = Pt(10)
 
+# Bonus product: full-page figure on its own page after the references, so the 3-page body is untouched.
+# Page made by nisar/code/s7_analysis/_nisar_product_page_9t.py (data, dates, processing and limits on the page).
+PRODUCT_PNG = HERE.parent / "docs" / "figures" / "nisar_product_page_9t.png"
+p = d.add_paragraph()
+p.paragraph_format.page_break_before = True
+p.alignment = 1
+p.add_run().add_picture(str(PRODUCT_PNG), width=Inches(6.4))
+p = d.add_paragraph()
+p.alignment = 1
+r = p.add_run("Bonus product. "); r.bold = True; r.font.size = Pt(9)
+r = p.add_run("Our own NISAR product over the training block, made from the data listed on the page."); r.font.size = Pt(9)
+
 # ------------------------------------------------------------------ layout only
 FIG_SCALE = 0.95
 for sec in d.sections:

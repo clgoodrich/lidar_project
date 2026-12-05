@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-04 — NISAR write-up v6: bonus product page inserted
+
+The full-page product figure (`nisar/docs/figures/nisar_product_page_9t.png`) is now on its own page after the references and AI line in `nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`, 6.4 in wide, with a one-line "Bonus product" caption below it. Why there: the 3-page body limit is firm, and references sit outside it. LibreOffice check: body is still pages 1–3, references 4–5, product page 6.
+
 ## 2026-12-01 - Web page: scroll-reveal for Tile 616591 pit and pad figures
 
 - Pit and pad probability figures on the web page now use the same scroll/drag reveal as the lidar-over-aerial figure: relief map (RRIM) over model probability, hand-drawn outlines in yellow with a black edge on both panels. Panels from `docs/presentation/v21_remotesensing/_fig_tile616591_slider_panels.py` into `docs/presentation/v21_remotesensing/figures/slider_{pit,pad}_{rrim,prob}.png`; same 400 m window as the deck figures. Slider JS generalised to every `.cmp` element in `_build_web_page_plain.py`. The deck's two-panel figures (`tileB_{pits,pads}_rrim_vs_prob.png`) are unchanged: outlines still only on the probability panel.
