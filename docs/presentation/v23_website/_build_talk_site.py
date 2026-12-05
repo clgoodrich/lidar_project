@@ -196,7 +196,7 @@ LAYER_FIGS = [
     (11, "slope", "<b>Slope.</b> How steep is it? Flat is dark, steep is bright. A pit is a flat floor ringed by steep walls, so it shows as a bright ring around a dark center."),
     (12, "roughness", "<b>Roughness.</b> Is it bumpy? How much the surface wobbles over a short distance (Riley et al., 1999). A silted pit floor is smooth."),
     (13, "tpi", "<b>Topographic position (TPI).</b> Is it higher or lower than its neighbors? (Weiss, 2001). Ridges are positive, hollows negative; a pit is a small patch of strong negative."),
-    (14, "lrm", "<b>Local relief (LRM), 25 m.</b> Are there odd bumps? The ground minus a smoothed copy of itself (Hesse, 2010). Hills cancel and the small man-made stuff is left."),
+    (14, "lrm", "<b>Local relief (LRM).</b> Are there odd bumps? The panel title's 25 is the window in cells, so 12.5 m. The ground minus a smoothed copy of itself (Hesse, 2010). Hills cancel and the small man-made stuff is left."),
     (15, "openness_pos", "<b>Positive openness.</b> Does it stick out? How much sky a point can see (Yokoyama et al., 2002). High on ridges, low in ditches."),
     (16, "openness_neg", "<b>Negative openness.</b> Is it down inside something? How enclosed a point is. Standing in a pit, most of the view is blocked. The single most useful layer for pits."),
     (17, "hillshade", "<b>Hillshade.</b> What if a sun shone on it? Shadows from a fake sun. Easy for the eye, but not data, and not given to the model."),
@@ -233,7 +233,7 @@ body["method"] = (
         "Slope (how red) and shape (how bright) stay separate to the eye, and red sits cleanly on top of ordinary topographic maps.")
     + FIG(img("v21:18_0", "method_rrim_recipe"), "How a red relief image map is built: positive and negative openness are differenced for brightness, and slope is added as red.")
     + FIG(img("poster:poster_channels_one_pit_9t.png", "method_seven_channels_one_pit"),
-          "The seven input layers around one pit: local relief at 25 m and 5 m, slope, topographic position, positive and negative openness, roughness.")
+          "The seven input layers around one pit: local relief with 12.5 m and 2.5 m windows (labelled 25 and 5, the window in cells), slope, topographic position, positive and negative openness, roughness.")
     + P("Window sizes come from the literature rather than guesses: TPI radii of 5, 15 and 25.5 m (Weiss, 2001; De Reu et al., 2013), "
         "local relief windows of 5 to 51 cells (Hesse, 2010), an 11 by 11 roughness kernel (Riley et al., 1999), and a 25 m openness radius (Yokoyama et al., 2002).")
     + TABLE(["Parameter", "Value", "Source"],
