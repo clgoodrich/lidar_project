@@ -22,6 +22,10 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 - NISAR write-up v9: five rubric gaps closed
+
+- `nisar/writeup/_make_orbit_design_v9.py` -> `nisar/writeup/Looking for Orphaned Wells from Orbit_v9.docx`. Added: Venango County; first/last date per track (from `nisar_slc_lidar_index_9t.csv`, good granules: 26 = 28 Jun-7 Nov, 90 = 20 Jun-11 Nov, 162 = 25 Jun-16 Nov); risk 1 noticed as low coherence at controls too; reason for dropping exploratory findings (8-12 dates per track); Goodrich (2026) linked to the class website. Body still ends on page 3 (LibreOffice, 722 pt).
+
 ## 2026-12-05 - NISAR write-up v8: outside reader's edits
 
 - Reader's tracked changes (`nisar/writeup/Looking for Orphaned Wells from Orbit_HFS_Edits.docx`, made on an older draft) checked against v7. Two still applied: para 2 rhetorical question replaced by why it matters; L-band "reaches/passes through" softened to "can". The other four were on sentences v7 had already rewritten or removed.
