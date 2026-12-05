@@ -924,3 +924,16 @@ Added for the time-series discussion behind the capstone design write-up. Revise
 - **Used for:** Proposed software for the SBAS slope and atmosphere check.
 
 Berardino et al. 2002 (above) is also cited in v4, now as the SBAS reference in Section 3.
+
+**v6 citation trim (2026-12-04).** The user asked to cut citations that were padding or misapplied. v6 (`nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`, built by `nisar/writeup/_make_orbit_design_v6.py`) no longer cites:
+- **Navarro-Sanchez 2010.** Its HH/HV clause is dropped. It was not a step in Table 2 or the plan.
+- **Ansari 2018.** It duplicated the distributed-scatterer citation; Ferretti 2011 stays, and MiaplPy covers the method.
+- **Touzi 1999.** It is a coherence-estimation paper and was misapplied to the bandwidth-split test. Ouchi 2004 replaces it.
+
+v5 is unchanged.
+
+### Ouchi et al. 2004 — sub-look (split-bandwidth) coherence for point targets
+- **Citation:** Ouchi, K., Tamaki, S., Yaguchi, H., & Iehara, M. (2004). "Ship detection based on coherence images derived from cross correlation of multilook SAR images." *IEEE Geoscience and Remote Sensing Letters* 1(3), 184–187. doi:10.1109/LGRS.2004.827462 (Crossref-checked 2026-12-04).
+- **About:** Splits the SAR spectrum into looks and cross-correlates them. A hard point target stays coherent between looks; clutter does not.
+- **Used for:** The v6 bandwidth-split check on steel candidates (Section 3). It is also the single-image fallback for the too-few-dates risk (Section 5).
+- **Generated:** `nisar/writeup/_make_orbit_design_v6.py`; `nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`. Cite-only (paywalled).
