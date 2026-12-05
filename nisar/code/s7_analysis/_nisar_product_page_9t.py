@@ -121,7 +121,7 @@ tax = fig.add_axes([0.07, 0.06, 0.25, 0.25 * 8.5 / 11])
 tax.imshow(hs, cmap="gray", extent=(b.left, b.right, b.bottom, b.top),
            vmin=np.nanpercentile(hs, 2), vmax=np.nanpercentile(hs, 98))
 S.map_axes(tax)
-tax.text(0, 1.03, "Lidar bare-earth hillshade, 1 m,\nsame square, for comparison", transform=tax.transAxes,
+tax.text(0, 1.03, "Lidar hillshade (1 m), same area", transform=tax.transAxes,
          fontsize=8, va="bottom")
 
 details = [
