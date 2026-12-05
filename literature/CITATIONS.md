@@ -946,8 +946,16 @@ These were added at the user's request: a flight alternative in "A Mission Built
 - **Saint-Vincent, P. M. B., Sams, J. I., Hammack, R. W., Veloski, G. A., & Pekney, N. J. (2020).** "Identifying abandoned well sites using database records and aeromagnetic surveys." *Environmental Science & Technology* 54(13), 8300–8309. doi:10.1021/acs.est.0c00044.
   - Used for: aeromagnetic surveys, not radar, are the tool for cut and buried casings.
 
-### Ouchi et al. 2004 — sub-look (split-bandwidth) coherence for point targets
+### Ouchi et al. 2004 — azimuth sub-look coherence for point targets
 - **Citation:** Ouchi, K., Tamaki, S., Yaguchi, H., & Iehara, M. (2004). "Ship detection based on coherence images derived from cross correlation of multilook SAR images." *IEEE Geoscience and Remote Sensing Letters* 1(3), 184–187. doi:10.1109/LGRS.2004.827462 (Crossref-checked 2026-12-04).
-- **About:** Splits the SAR spectrum into looks and cross-correlates them. A hard point target stays coherent between looks; clutter does not.
-- **Used for:** The v6 bandwidth-split check on steel candidates (Section 3). It is also the single-image fallback for the too-few-dates risk (Section 5).
-- **Generated:** `nisar/writeup/_make_orbit_design_v6.py`; `nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`. Cite-only (paywalled).
+- **About:** Splits the azimuth (along-track) spectrum into sub-looks and cross-correlates them. A hard point target stays coherent between looks; clutter does not.
+- **Used for:** v6 called this a range-bandwidth split, which was wrong. 2026-12-05 (v7, per the reviewer brief): an along-track split-look check on steel candidates, kept to open pads only, because halving along-track resolution adds about 3 dB of clutter and the test also fires on tree trunks (Sections 3 and 5).
+- **Generated:** `nisar/writeup/_make_orbit_design_v6.py`, `nisar/writeup/_make_orbit_design_v7.py`; `nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`, `..._v7.docx`. Cite-only (paywalled).
+
+## v7 write-up (2026-12-05): reviewer revision brief
+
+- **Ouchi et al. 2004** corrected to azimuth sub-looks (entry above).
+- **De Zan, Zonno & López-Dekker 2015** (entry above) now also backs the wrapped-loop soil-moisture closure check on hillslopes, kept separate from MintPy's unwrapped-loop jump check (Yunjun et al. 2019).
+- **Small 2011** now applied in radar geometry during geocoding (Table 2 steps 2 and 5 merged).
+- **Alaska Satellite Facility (2026a)**, NISAR Level-1 RSLC products, versions P05023 and P05036, https://search.asf.alaska.edu. Data-set entry added beside the Level-2 GSLC entry (now 2026b). We place the RSLC on the lidar ourselves (`nisar/code/s1_build/_fetch_nisar_rslc_window_9t.py`, `_nisar_regeocode_lidar_9t.py`).
+- Generated: `nisar/writeup/_make_orbit_design_v7.py`, `nisar/writeup/Looking for Orphaned Wells from Orbit_v7.docx`.

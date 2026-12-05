@@ -4,10 +4,12 @@ Why: the brief's bonus asks for one real SAR product over the site, made by us, 
 and dates and says what the product shows and what limits it. The user asked for a plainer page (no lidar
 thumbnail, no boxed notes) and a colour composite instead of a single grey channel.
 
-Product: dual-pol false colour, track 162 ascending, summer 2026 (8 dates, 25 Jun to 29 Sep).
-  red   = HH mean amplitude, dB (20 log10 of the mean |s|)
-  green = HV mean amplitude, dB
-  blue  = HH - HV in dB (the HH/HV ratio)
+Product: dual-pol colour image, track 162 ascending, summer 2026 (8 dates, 25 Jun to 29 Sep).
+  hue        = HH/HV ratio: HH minus HV, in dB, of the 8-date mean amplitudes (blue low, grey, orange high)
+  brightness = total echo, 10 log10(A_HH^2 + A_HV^2) of the mean amplitudes
+  white      = HV within 3 dB of the about -25 dB noise floor (ratio there is only a lower limit)
+2026-12-05 (later): RGB (HH, HV, ratio) replaced by hue/brightness per the reviewer brief, so the page
+carries no red-green pair; key shows the 2-98% stretch limits in dB.
 2026-12-05: switched from the season-mean power rasters to mean amplitude at the user's request. The page
 reads the 8 per-date complex images itself (nisar_slc_lidar_<date>_t162A_9t.tif, bands HH and HV, each placed
 on the 2019 lidar bare earth at 5 m by _nisar_regeocode_lidar_9t.py). |s| is beta-nought amplitude (NISAR
@@ -26,9 +28,9 @@ Writes
   nisar/writeup/nisar_product_page_9t.png   (300 dpi, for the Word document)
 Run
   python nisar/code/s7_analysis/_nisar_product_page_9t.py
-Colour: a continuous RGB composite of three measured channels, not categories, so there is no categorical
-colour pair to validate. The caption describes colours by what they mean and every reading is also tied to
-brightness, so it does not depend on telling red from green.
+Colour: diverging blue-grey-orange hue with brightness; validated all pairs (see the palette comment below).
+Caption readings checked on 2026-12-05: median ratio 6.9 dB in the brightest 20% of pixels (by total) against
+3.8 dB in the darkest 20%, so bright radar-facing slopes lean orange and dark open ground is not orange.
 """
 import sys
 import textwrap
@@ -91,13 +93,36 @@ with np.errstate(divide="ignore", invalid="ignore"):
 ext = (wt.c, wt.c + wt.a * hh.shape[1], wt.f + wt.e * hh.shape[0], wt.f)   # UTM 17N metres
 
 
-def stretch(a):
-    lo, hi = np.nanpercentile(a, [2, 98])
-    return np.clip((a - lo) / (hi - lo), 0, 1)
+# ---------------------------------------------------------------- colour: hue = HH/HV ratio, brightness = total
+# Diverging blue -> grey -> orange for the ratio (two hues and a neutral midpoint), brightness from the total
+# echo. Palette check: dataviz validate_palette.js "#1F5FA8,#8E959B,#D97706" --mode light --pairs all
+# (2026-12-05): worst all-pairs CVD dE 15.0 protan (orange vs grey), tritan 18.1, normal 16.9; all >= 3:1.
+# Its only FAIL is the chroma floor on the grey, which is the intended neutral midpoint. Blue and orange are
+# the repo's validated lost/found pair. Masked pixels are white, which the brightness scale never reaches.
+BLUE, GREY, ORANGE = "#1F5FA8", "#8E959B", "#D97706"
+from matplotlib.colors import LinearSegmentedColormap, to_rgb   # noqa: E402
+ramp = LinearSegmentedColormap.from_list("ratio", [BLUE, GREY, ORANGE])
+NOISE_FLOOR_DB, NOISE_MARGIN_DB = -25.0, 3.0      # NISAR HV noise-equivalent sigma0 requirement, about -25 dB
+
+ratio = hh - hv                                     # HH/HV of the 8-date mean amplitudes, dB
+total = 10 * np.log10(mean_amp[0] ** 2 + mean_amp[1] ** 2)
+noisy = hv < NOISE_FLOOR_DB + NOISE_MARGIN_DB
+n_noisy = int(np.nansum(noisy)); share_noisy = n_noisy / np.isfinite(hv).sum()
+r_lo, r_hi = np.nanpercentile(ratio, [2, 98])
+t_lo, t_hi = np.nanpercentile(total, [2, 98])
+V_MIN = 0.25                                        # darkest brightness, so hue stays readable
 
 
-rgb = np.dstack([stretch(hh), stretch(hv), stretch(hh - hv)])
-rgb[~np.isfinite(rgb)] = 1.0
+def colour(rat, tot):
+    h = np.clip((rat - r_lo) / (r_hi - r_lo), 0, 1)
+    v = V_MIN + (1 - V_MIN) * np.clip((tot - t_lo) / (t_hi - t_lo), 0, 1)
+    return ramp(h)[..., :3] * v[..., None]
+
+
+img = colour(ratio, total)
+img[noisy | ~np.isfinite(ratio)] = 1.0
+print(f"ratio 2-98%: {r_lo:.1f} to {r_hi:.1f} dB; total 2-98%: {t_lo:.1f} to {t_hi:.1f} dB; "
+      f"HV within 3 dB of floor: {n_noisy} px ({share_noisy:.2%})")
 
 # ---------------------------------------------------------------- page
 fig = plt.figure(figsize=(8.5, 11))
@@ -105,7 +130,7 @@ fig.text(0.10, 0.958, "NISAR dual-polarization image of the training block, summ
          fontsize=12.5, weight="bold", ha="left")
 
 ax = fig.add_axes([0.10, 0.315, 0.80, 0.80 * 8.5 / 11])
-ax.imshow(rgb, extent=ext, interpolation="nearest")
+ax.imshow(img, extent=ext, interpolation="nearest")
 ax.set_xlim(ext[0], ext[1]); ax.set_ylim(ext[2], ext[3])
 ticks_x = np.arange(np.ceil(ext[0] / 1000) * 1000, ext[1], 1000)
 ticks_y = np.arange(np.ceil(ext[2] / 1000) * 1000, ext[3], 1000)
@@ -123,22 +148,39 @@ nx, ny = ext[1] - 300, ext[3] - 650
 ax.annotate("", xy=(nx, ny + 400), xytext=(nx, ny), arrowprops=dict(arrowstyle="-|>", color="white", lw=1.2))
 ax.text(nx, ny + 430, "N", ha="center", va="bottom", fontsize=9, color="white", weight="bold")
 
+# colour key with the actual stretch limits
+kax = fig.add_axes([0.745, 0.115, 0.155, 0.13])
+rr, tt = np.meshgrid(np.linspace(r_lo, r_hi, 120), np.linspace(t_lo, t_hi, 120))
+kax.imshow(colour(rr, tt), origin="lower", extent=(r_lo, r_hi, t_lo, t_hi), aspect="auto")
+kax.set_xticks([r_lo, r_hi]); kax.set_xticklabels([f"{r_lo:.1f}", f"{r_hi:.1f}"], fontsize=7.5)
+kax.set_yticks([t_lo, t_hi]); kax.set_yticklabels([f"{t_lo:.1f}", f"{t_hi:.1f}"], fontsize=7.5)
+kax.set_xlabel("HH/HV ratio (dB)", fontsize=8)
+kax.set_ylabel("HH + HV (dB)", fontsize=8)
+kax.set_title("Key", fontsize=8.5, loc="left")
+
+mask_txt = (f"White marks the {share_noisy:.1%} of pixels where HV is within 3 dB of the noise floor "
+            f"(about −{abs(NOISE_FLOOR_DB):.0f} dB); there, the ratio is only a lower limit."
+            if n_noisy else
+            f"No pixel here has HV within 3 dB of the noise floor (about −{abs(NOISE_FLOOR_DB):.0f} dB), so none is masked.")
 caption = (
-    f"Figure. False-colour image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) "
-    f"over the training block in Venango County, Pennsylvania. Red is HH amplitude (sent "
-    f"and received horizontal) and green is HV amplitude (sent horizontal, received vertical): how strong the "
-    f"radar echo is in each polarization, from NISAR's calibrated (beta nought) images. No phase or coherence "
-    f"is used. Blue is the HH/HV ratio (HH minus HV in dB). Each channel is the average of {len(use)} passes on track 162 (ascending, frame {frame}, looking west at "
-    f"about 47° from vertical): {date_txt}. There are no passes from 27 Jul to 10 Aug, when the instrument was "
-    f"off. We used the Level-1 RSLC images (version {', '.join(proc)}) from the Alaska Satellite Facility, "
-    f"placed each date on the 2019 USGS lidar ground surface with our own geocoder at 5 m, and averaged the "
-    f"amplitudes before converting to dB. Forest shows as yellow-green, where both HH and HV are strong. Open fields, ponds, roads and "
-    f"pipelines show as dark blue and purple: with no canopy, HV drops and the HH/HV ratio takes over. Slopes facing the radar are "
-    f"brighter than slopes facing away. Limits: speckle and 5 m pixels hide single pits and most well pads, so "
-    f"those have to be averaged over many sites; leaves are on; slope brightness is not corrected; and this is "
-    f"one look direction from {len(use)} dates."
+    f"Figure. Colour image we made from NISAR L-band radar ({f_ghz:.3f} GHz, {bw_mhz:.0f} MHz bandwidth) over "
+    f"the training block in Venango County, Pennsylvania. Colour is the HH/HV ratio, from blue (low) through "
+    f"grey to orange (high), and brightness is the total echo, HH plus HV. HH is sent and received horizontal; "
+    f"HV is sent horizontal and received vertical. Both are amplitudes from NISAR's calibrated (beta nought) "
+    f"images, and no phase or coherence is used. The ratio is HH minus HV (in dB) of the {len(use)}-date mean "
+    f"amplitudes, not an average of each date's ratio. The key gives the stretch: 2nd to 98th percentile of "
+    f"each. Dates: {len(use)} passes on track 162 (ascending, frame {frame}, looking west at about 47° from "
+    f"vertical), {date_txt}; none from 27 Jul to 10 Aug, when the instrument was off. We used the Level-1 RSLC "
+    f"images (version {', '.join(proc)}) from the Alaska Satellite Facility, placed each date on the 2019 USGS "
+    f"lidar ground surface with our own geocoder, and averaged the amplitudes. Our analysis averages power "
+    f"instead, which reads about 1 dB higher everywhere. Most of the forest sits mid-scale, so it reads grey "
+    f"with speckle of both colours. Slopes facing the radar are brighter and more orange, because HH rises on "
+    f"them faster than HV. Ponds, fields and roads are dark, because both channels drop where there is no "
+    f"canopy. {mask_txt} Limits: pixels are 5 m apart, but each radar "
+    f"cell covers about 35 to 45 m² of ground and speckle adds noise on top, so single pits and most pads "
+    f"cannot be seen by eye; leaves are on; slope brightness is not corrected; one look direction, {len(use)} dates."
 )
-fig.text(0.10, 0.272, "\n".join(textwrap.wrap(caption, 112)), fontsize=9, va="top", linespacing=1.35)
+fig.text(0.10, 0.272, "\n".join(textwrap.wrap(caption, 92)), fontsize=8.6, va="top", linespacing=1.33)
 
 for ext_ in (".pdf", ".png"):
     fig.savefig(OUT.with_suffix(ext_), dpi=300)

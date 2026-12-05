@@ -22,6 +22,24 @@ result. Newest entries at the top. Per `Claude.md` reporting rule.
 
 
 
+## 2026-12-05 — NISAR write-up v7 and product page from the reviewer revision brief
+
+User pasted a consolidated revision brief and asked for it in the write-up and product, in their voice. v6 is untouched; v7 is a fork (`nisar/writeup/_make_orbit_design_v7.py` -> `nisar/writeup/Looking for Orphaned Wells from Orbit_v7.docx`).
+
+Checked before writing:
+- Frames from the stack index: track 26 = 68, 90 = 22, 162 = 23 (now in Table 1).
+- P05023 -> P05036: first P05036 date in our stack is 23 Oct 2026 (track 162). The brief said 21 Oct, so the paper keeps 23 Oct.
+- Datum chain: `_nisar_regeocode_lidar_9t.py` already converts NAVD88 to the ellipsoid with Geoid12B (about -33 m) and NAD83(2011) to ITRF/WGS84. The paper now says so.
+- Pads: 650 in 20.25 km², so 32 per km², which matches the brief.
+- Extent: 619.5–624.0 km E is right; the tile names truncate 619.5 to 619.
+- Buildings: `nisar_building_checks_points_9t.gpkg` has 21 points, only 1 classed (outside the lidar tile). The square has almost no buildings, so the paper says leveling uses buildings just outside it.
+
+Paper: the brief's text rewritten plainly and cut to fit. LibreOffice shows body pages 1–3 (about 1.5 lines spare on page 3), references 4–5, product page 6. Not filled: tile IDs for the second and held-out blocks, which have not been chosen, so none are named. Canopy-height stratification is excluded, per the brief.
+
+Product page (`nisar/writeup/nisar_product_page_9t.pdf`/`.png`): hue = HH/HV ratio of the mean amplitudes (blue, grey, orange; validator all pairs: worst CVD ΔE 15.0 protan, normal 16.9), brightness = HH + HV total, white = HV within 3 dB of the −25 dB noise floor (875 px, 0.11%). The key shows stretch limits: ratio −1.0 to 11.3 dB, total −11.5 to −0.3 dB. The caption notes the preview averages amplitude while the analysis averages power (about 1 dB), and that 5 m posting is not 5 m resolution (35–45 m² cells). Colour reading checked against the data: median ratio is 6.9 dB in the brightest 20% of pixels against 3.8 dB in the darkest 20%, so the caption says radar-facing slopes lean orange and dark open ground is not orange. A first draft claimed the reverse and was corrected before publishing.
+
+Talk deck not changed: it records the 1 Dec oral as given.
+
 ## 2026-12-05 — NISAR product page: mean amplitude instead of mean power
 
 At the user's request the composite now uses amplitude. `_nisar_product_page_9t.py` reads the 8 per-date complex images on track 162 (`nisar/derived/9t/nisar_slc_lidar_5m/nisar_slc_lidar_<date>_t162A_9t.tif`, HH and HV), averages |s| per pixel (0 = no sample, skipped), and converts to dB as 20 log10. Red = HH, green = HV, blue = HH−HV dB. Values are beta-nought amplitude; no phase or coherence. Mean amplitude sits about 1 dB below mean power for speckled data (π/4), nearly uniform, and the 2–98% stretch absorbs it, so the picture barely changes. Caption updated to say amplitude. Rebuilt the page and the v6 docx.
