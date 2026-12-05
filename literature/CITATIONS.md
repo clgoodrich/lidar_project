@@ -932,6 +932,20 @@ Berardino et al. 2002 (above) is also cited in v4, now as the SBAS reference in 
 
 v5 is unchanged.
 
+### v6 airborne-flight sentence (2026-12-04): UAVSAR, BIOMASS, aeromagnetic surveys
+These were added at the user's request: a flight alternative in "A Mission Built for Finding Wells". DOIs and author lists were checked against Crossref on 2026-12-04. All three are cite-only. Generated: `nisar/writeup/_make_orbit_design_v6.py`; `nisar/writeup/Looking for Orphaned Wells from Orbit_v6.docx`.
+
+- **Rosen, P. A., et al. (2006).** "UAVSAR: A new NASA airborne SAR system for science and technology research." *2006 IEEE Conference on Radar*, 22–29. doi:10.1109/RADAR.2006.1631770.
+  - Used for: an airborne L-band radar with full polarization (HH, HV, VH, VV) and repeat passes.
+  - Checked: uavsar.jpl.nasa.gov (technology index and PolSAR format pages) confirms the four polarizations, repeat-pass interferometry, and a P-band radar for sub-canopy imaging.
+  - Not confirmed: the site did not state bandwidth or resolution, so the paper gives no numbers for UAVSAR.
+- **Quegan, S., et al. (2019).** "The European Space Agency BIOMASS mission: Measuring forest above-ground biomass from space." *Remote Sensing of Environment* 227, 44–60. doi:10.1016/j.rse.2019.03.032.
+  - Used for: P-band (435 MHz, about 70 cm) may not image North America from orbit, which is why it has to fly.
+  - Confirmed in secondary sources only: the Wikipedia BIOMASS article says no coverage of North and Central America, Europe or parts of the Arctic, so as not to interfere with US DoD space-object tracking radars. eoPortal gives 435 MHz and a 6 MHz ITU bandwidth.
+  - Not confirmed: the paper's own text could not be fetched (Elsevier blocked automated access). Check the SOTR statement in the PDF.
+- **Saint-Vincent, P. M. B., Sams, J. I., Hammack, R. W., Veloski, G. A., & Pekney, N. J. (2020).** "Identifying abandoned well sites using database records and aeromagnetic surveys." *Environmental Science & Technology* 54(13), 8300–8309. doi:10.1021/acs.est.0c00044.
+  - Used for: aeromagnetic surveys, not radar, are the tool for cut and buried casings.
+
 ### Ouchi et al. 2004 — sub-look (split-bandwidth) coherence for point targets
 - **Citation:** Ouchi, K., Tamaki, S., Yaguchi, H., & Iehara, M. (2004). "Ship detection based on coherence images derived from cross correlation of multilook SAR images." *IEEE Geoscience and Remote Sensing Letters* 1(3), 184–187. doi:10.1109/LGRS.2004.827462 (Crossref-checked 2026-12-04).
 - **About:** Splits the SAR spectrum into looks and cross-correlates them. A hard point target stays coherent between looks; clutter does not.
