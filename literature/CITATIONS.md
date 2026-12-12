@@ -44,7 +44,10 @@ is the source of record.
 | ISCE3 developers | 2024 | ISCE3 InSAR Scientific Computing Environment (software), github.com/isce-framework/isce3 | Conventions reproduced in the NISAR re-placement: zero-Doppler geometry, Doppler deramp/reramp around sinc interpolation, 6 x 6 spline "biquintic" DEM interpolation | `nisar/code/s1_build/_nisar_geometry.py` | cite-only (software) |
 | Fattahi, Agram & Simons | 2017 | Network-based enhanced spectral diversity for TOPS time series (IEEE TGRS 55(2):777) | **Adopted 2026-10-13** — one offset per date solved by least squares from every date pair, to line up the NISAR dates of each 9t track | `nisar/code/s1_build/_nisar_geometry.py`; `nisar/code/s1_build/_nisar_regeocode_lidar_9t.py`; `nisar/results/9t/nisar_slc_date_offsets_9t.csv` | ✓ `fattahi_2017_network_esd_tops_coregistration.pdf` (author copy) |
 | NGS / IOGP EPSG | 2014–2016 | EPSG:8970 ITRF2014 to NAD83(2011) (time-dependent Helmert) and NOAA NGS GEOID12B | Lidar NAVD88 heights to the radar's ellipsoid and frame (2026-10-12), and the radar-to-lidar grid offset removed in check V3 (2026-10-13) | `nisar/code/s1_build/_nisar_regeocode_lidar_9t.py`; `nisar/code/s5_eval/_nisar_lidar_sim_match_9t.py` | data / standard |
-| Zakšek et al. | 2011 | Sky-View Factor | *Candidate* — new channel, pending redundancy check vs `openness_pos` | `docs/iterations/pit_refinement_options.md` | cite-only |
+| Zakšek, Oštir & Kokalj | 2011 | Sky-View Factor | **Adopted 2026-12-09** as an optional layer (not a model input) | `notebooks/wellsight_v2/s1_build/_build_derivatives.py`; `svf_<area>.tif` | cite-only (open access, not downloaded) |
+| Jasiewicz & Stepinski | 2013 | Geomorphons landform classes | **Adopted 2026-12-09** as an optional layer | `notebooks/wellsight_v2/s1_build/_build_derivatives.py`; `geomorphons_<area>.tif` | cite-only |
+| Lindsay | 2016 | Hybrid breach and fill of depressions | **Adopted 2026-12-09** for the optional `dem_breached` layer | `notebooks/wellsight_v2/s1_build/_build_derivatives.py`; `dem_breached_<area>.tif` | cite-only |
+| Florinsky | 2016 | Third-order 5x5 partial derivatives of a DEM | The `slope` model channel (method inherited from WhiteboxTools) | `notebooks/wellsight_v2/s1_build/_build_derivatives.py` (`slope_florinsky`) | cite-only (book) |
 | Guyot et al. | 2018 | Multi-visualization CNN for buried structures | *Candidate* — supports the channel-stack approach | `docs/iterations/pit_refinement_options.md` | cite-only |
 | Verschoof-van der Vaart & Lambers | 2019 | WODAN, R-CNN on lidar | Benchmark context | `docs/iterations/benchmark_context_what_counts_as_good.md` | cite-only |
 | Verschoof-van der Vaart & Lambers | 2022 | Evaluation measures; curated-vs-random test gap | **The cherry-picking argument** — curated test regions inflate 20–50 pts | `docs/iterations/benchmark_context_what_counts_as_good.md` | cite-only |
@@ -70,6 +73,13 @@ is the source of record.
 ---
 
 ## Detailed entries
+
+### Derivative builder, 2026-12-09
+Added with the builder rework. The three DOIs were checked against Crossref on 2026-12-09; no PDFs downloaded yet.
+- **Zakšek, K., Oštir, K., & Kokalj, Ž. (2011).** "Sky-view factor as a relief visualization technique." *Remote Sensing* 3(2), 398–415. doi:10.3390/rs3020398. Used for the optional `svf` layer.
+- **Jasiewicz, J., & Stepinski, T. F. (2013).** "Geomorphons — a pattern recognition approach to classification and mapping of landforms." *Geomorphology* 182, 147–156. doi:10.1016/j.geomorph.2012.11.005. Used for the optional `geomorphons` layer.
+- **Lindsay, J. B. (2016).** "Efficient hybrid breaching-filling sink removal methods for flow path enforcement in digital elevation models." *Hydrological Processes* 30(6), 846–857. doi:10.1002/hyp.10648. Used for the optional `dem_breached` layer.
+- **Florinsky, I. V. (2016).** *Digital Terrain Analysis in Soil Science and Geology*, 2nd ed. Academic Press. The 5x5 formulas behind WhiteboxTools slope, reproduced in `slope_florinsky` (matches WhiteboxTools 2.4.0 output exactly on 9t). Not checked against the book itself.
 
 ### Yokoyama, Shirasawa & Pike 2002 — Topographic openness
 - **Citation:** Yokoyama, R., Shirasawa, M., Pike, R.J. (2002). "Visualizing topography by openness: A new application of image processing to digital elevation models." *Photogrammetric Engineering & Remote Sensing* 68(3): 257–265.
@@ -959,3 +969,8 @@ These were added at the user's request: a flight alternative in "A Mission Built
 - **Small 2011** now applied in radar geometry during geocoding (Table 2 steps 2 and 5 merged).
 - **Alaska Satellite Facility (2026a)**, NISAR Level-1 RSLC products, versions P05023 and P05036, https://search.asf.alaska.edu. Data-set entry added beside the Level-2 GSLC entry (now 2026b). We place the RSLC on the lidar ourselves (`nisar/code/s1_build/_fetch_nisar_rslc_window_9t.py`, `_nisar_regeocode_lidar_9t.py`).
 - Generated: `nisar/writeup/_make_orbit_design_v7.py`, `nisar/writeup/Looking for Orphaned Wells from Orbit_v7.docx`.
+
+### Class-site sources added 2026-12-09
+- Pennsylvania DEP, "Abandoned and Orphan Wells", https://www.pa.gov/agencies/dep/programs-and-services/oil-and-gas/legacy-wells.html (read 2026-12-09, cite-only): "hundreds of thousands" of wells drilled since 1859; orphan-well definition (58 Pa.C.S. 3203).
+- Infrastructure Investment and Jobs Act, Pub. L. 117-58, section 40601 (2021), cite-only: the $4.7 billion orphaned-well authorization.
+- Both used in `docs/presentation/v23_website/_build_talk_site.py`, with the Saint-Vincent 2021, Sams and Gorantla entries above.

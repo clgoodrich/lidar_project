@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results - Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;font-weight:bold}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem;font-weight:bold}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+li{margin:.35rem 0}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+table{border-collapse:collapse;margin:1rem 0 0;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+td,th{border:1px solid #bbb;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#eee}
+.cmp{position:relative;overflow:hidden;border:1px solid #ccc;max-width:36rem;margin:0 auto}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:50%}
+.rng{display:block;width:100%;max-width:36rem;margin:.4rem auto 0}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</h1>
+  <p class="by">Colton Goodrich, University of Houston, Cullen College of Engineering, and the National Center for Airborne Laser Mapping (NCALM)</p>
+</header>
+<nav><a href="index.html">Background</a><a href="method.html">Method</a><b>Results</b><a href="limits.html">Limits and conclusions</a><a href="references.html">References</a><a href="agu_poster_lidar_wells.pdf">AGU poster</a></nav>
+
+<h2 id="testing">Testing tile</h2>
+<figure>
+  <a href="img/results_tile616591_locator.png"><img src="img/results_tile616591_locator.png" alt="Map showing Tile 616591 located 1.5 km west of the training block." style="max-width:36rem"></a>
+  <figcaption>Figure 1. Tile 616591 relative to the training block.</figcaption>
+</figure>
+
+<p>Everything up to here was trained and cross-validated on the training block. Tile 616591 sits 1.5 km west of it, and no model saw any part of it. We picked it because it had the most hand-drawn pads in that area: 86 pads and 62 pits.</p>
+
+<p>All five fold models ran on it unchanged, using the cutoffs from the training block, and their probabilities were averaged. Changing the cutoffs here would have meant tuning to the test.</p>
+
+<h2 id="pits">Tile 616591: pits</h2>
+<figure>
+  <div class="cmp" style="aspect-ratio:1/1">
+    <img src="img/slider_pit_prob.png" alt="Ensemble pit probability map shaded from black at 0 to white at 0.5.">
+    <img class="over" src="img/slider_pit_rrim.jpg" alt="Red relief image map with hand-drawn pits outlined in yellow.">
+    <div class="bar"></div>
+  </div>
+  <input class="rng" type="range" min="0" max="100" value="50" aria-label="Compare model pit probability on the left with red relief image map on the right">
+  <figcaption>Figure 2. A 400 m window of Tile 616591: the model's pit probability (left; mean of the five fold models, black 0 to white 0.5) and the red relief image map with hand-drawn pits outlined in yellow (right). Drag the slider.</figcaption>
+</figure>
+
+<p>The models found 61 of the 62 drawn pits (98%), and 94% at the stricter overlap test explained below, while flagging just 0.14% of the tile.</p>
+
+<h2 id="pads">Tile 616591: pads</h2>
+<figure>
+  <div class="cmp" style="aspect-ratio:1/1">
+    <img src="img/slider_pad_prob.png" alt="Ensemble pad probability map shaded from black at 0 to white at 1.">
+    <img class="over" src="img/slider_pad_rrim.jpg" alt="Red relief image map with hand-drawn pads outlined in yellow.">
+    <div class="bar"></div>
+  </div>
+  <input class="rng" type="range" min="0" max="100" value="50" aria-label="Compare model pad probability on the left with red relief image map on the right">
+  <figcaption>Figure 3. The same window with the model's pad probability (left; black 0 to white 1) and the red relief image map with hand-drawn pads outlined in yellow (right). Drag the slider.</figcaption>
+</figure>
+
+<p>The models found 76 of the 86 drawn pads (88%), and 67% at the stricter test. Pads score lower on the strict test because where a pad ends and a wide road begins is a judgment call, so the model often finds the pad while drawing the edge differently.</p>
+
+<p>Precision is 52% for pits and 54% for pads, though both numbers may be underestimated: some of the extra flags with no drawing under them could be real features we missed when labeling.</p>
+
+<h2 id="found">Tile 616591: what was found</h2>
+<figure>
+  <a href="img/results_tile616591_found.jpg"><img src="img/results_tile616591_found.jpg" alt="Northern 750 m of Tile 616591 comparing hand-drawn pads and pits with predictions from the five-fold ensemble."></a>
+  <figcaption>Figure 4. The northern 750 m of Tile 616591. (a) Red relief image map with hand-drawn pads (yellow dashed) and pits. (b) Pads and pits predicted by the five fold models.</figcaption>
+</figure>
+
+<ul>
+  <li>Pits: 118 predicted against 62 drawn, recall 98% at a cutoff of 0.41. The five single models average 96% (standard deviation 2 points), so the ensemble is not hiding one lucky model.</li>
+  <li>Pads: 142 predicted against 86 drawn, recall 88% at a cutoff of 0.54. Single models average 86% (standard deviation 1 point).</li>
+</ul>
+
+<h2 id="numbers">What the numbers say</h2>
+<p>Every score here is on ground the models did not train on. Here is how to read them:</p>
+<ul>
+  <li><b>Recall</b> is the share of the features we drew that the model found. Finding 61 of 62 drawn pits is 98%.</li>
+  <li><b>Precision</b> is the share of the model's flags that match something we drew. A flag with no drawing under it counts against precision even if it is real, so these numbers may be underestimated in both areas.</li>
+  <li><b>Found</b> means the model's outline overlaps the drawn one by at least 30% (intersection over union, IoU, of 0.3). The stricter column uses 0.5.</li>
+  <li><b>Flagged</b> is the share of all the ground above the cutoff, which is the area a person would have to go and check.</li>
+</ul>
+
+<table>
+  <tr><th>Feature</th><th>Recall</th><th>Recall at IoU 0.5</th><th>Precision</th><th>Flagged</th></tr>
+  <tr><td colspan="5"><i>Training block, cross-validation</i></td></tr>
+  <tr><td>Pits (503)</td><td>93%</td><td>82%</td><td>63%</td><td>0.13%</td></tr>
+  <tr><td>Pads (650)</td><td>91%</td><td>77%</td><td>59%</td><td>10%</td></tr>
+  <tr><td>Roads (735 segments)</td><td>98%</td><td>&ndash;</td><td>&ndash;</td><td>5.0%</td></tr>
+  <tr><td colspan="5"><i>Tile 616591, never trained on</i></td></tr>
+  <tr><td>Pits (62)</td><td>98%</td><td>94%</td><td>52%</td><td>0.14%</td></tr>
+  <tr><td>Pads (86)</td><td>88%</td><td>67%</td><td>54%</td><td>11%</td></tr>
+</table>
+<p class="cap">Table 1. Detection scores. Roads are cut into 40 m segments and scored only where the whole road was held out, so there is no precision for them.</p>
+
+<p>Pits are our strongest result: the models find nearly every drawn pit while flagging only about a tenth of a percent of the map. Pads are found almost as often, but the pad model flags about a tenth of the ground. Nature rarely makes a circular pit, whereas flat patches of ground are everywhere, so the pad model has a lot more look-alikes to sort through.</p>
+
+<h2 id="curves">Precision against recall</h2>
+<p>A single cutoff shows one trade-off. These curves show all of them on Tile 616591: walk down the model's outlines from most to least confident, and track how much has been found (recall) and how many flags match a drawing (precision). AP, the area under the curve, sums it up.</p>
+
+<figure>
+  <a href="img/results_tile616591_pr_curves.png"><img src="img/results_tile616591_pr_curves.png" alt="Precision-recall curves for pit and pad detection on Tile 616591 by the five-model ensemble."></a>
+  <figcaption>Figure 5. Precision-recall for the five-model ensemble on Tile 616591. The two pit curves coincide. The curves rank outlines cut at a lower fixed cutoff, so the dot (the cutoff used) need not sit on the line. This pad analysis drops outlines under 100 m&sup2;, as in cross-validation; the pad counts above drop those under 50 m&sup2;, which is why the dot reads 55% precision and not 54%.</figcaption>
+</figure>
+
+<h2 id="dep">How close are the pits to DEP well records?</h2>
+<p>The scores above compare the model with our drawings rather than with confirmed wells. To check that angle, we measured how often each DEP record in Tile 616591 has a predicted pit nearby, and did the same for random points.</p>
+
+<table>
+  <tr><th>Distance</th><th>All 184 records</th><th>By chance</th><th>29 orphan or abandoned records</th><th>By chance</th></tr>
+  <tr><td>10 m</td><td>9 (5%)</td><td>3%</td><td>4 (14%)</td><td>3%</td></tr>
+  <tr><td>25 m</td><td>17 (9%)</td><td>12%</td><td>6 (21%)</td><td>12%</td></tr>
+  <tr><td>50 m</td><td>72 (39%)</td><td>39%</td><td>14 (48%)</td><td>39%</td></tr>
+</table>
+<p class="cap">Table 2. DEP records (April 2026 file) with a predicted pit within the distance. Chance is the average over 2,000 sets of random points.</p>
+
+<p>Overall, the predicted pits sit no closer to DEP records than random points do. The one clear exception is orphan and abandoned records within 10 m, though 4 of 29 is too few to lean on. If many of these are reserve pits, as we suspect, each would sit some distance from its well anyway, and older wells are also often out of place from georeferencing errors on historic paper maps. So this neither proves the pits are well sites nor rules it out: the DEP file cannot confirm them, and a field check is still needed.</p>
+
+<h2 id="extra">Extra checks: optical and radar</h2>
+<p>We also ran two quick checks on other data sources that aren't fed into the model yet.</p>
+
+<h3>Leaf-off optical imagery</h3>
+<figure>
+  <a href="img/results_leaf_off_google_earth.jpg"><img src="img/results_leaf_off_google_earth.jpg" alt="Leaf-off aerial imagery of the study area with hand-drawn roads in red and pits in white."></a>
+  <figcaption>Figure 6. Leaf-off imagery of the study area with hand-drawn roads (red) and pits (white). Imagery &copy; Google Earth, April 5, 2014.</figcaption>
+</figure>
+
+<p>With the leaves down, pads, roads, and some pits can be seen in an ordinary aerial photo like this one. Leaf-off photos are free and taken often, so they could help confirm or date what the lidar finds .</p>
+
+<h3>NISAR radar</h3>
+<figure>
+  <a href="img/results_nisar_polarizations.jpg"><img src="img/results_nisar_polarizations.jpg" alt="NISAR L-band radar mosaic over the training block showing HH, HV, and a composite image."></a>
+  <figcaption>Figure 7. NISAR L-band over the training block, summer 2026 mean, 5 m. (a) HH. (b) HV. (c) Composite of HH, HV, and their difference. Track 162, bar 1 km.</figcaption>
+</figure>
+
+<p>NISAR is a new NASA and Indian Space Research Organisation (ISRO) radar satellite. Its L-band signal partly gets through vegetation, and it passes over the same ground every 12 days. We used dates from June 2026 on.</p>
+
+<p>Averaged over hundreds of features, pits read about 0.2 dB brighter than matched control spots in summer, and pads about 0.13 dB darker in fall after the leaves drop. Those differences are small, but they held under every control we tried, giving weak support that the drawn features really differ from the ground around them.</p>
+
+<p>NISAR cannot flag a single well on its own. A pit floor is about 6 m across, smaller than the radar's ground cell, and some of what first looked like a signal at pads turned out to be hillsides facing the radar.</p>
+
+<div class="pn"><span>&larr; <a href="method.html">Method</a></span><span><a href="limits.html">Limits and conclusions</a> &rarr;</span></div>
+<footer>Features shown are candidates, not confirmed wells. Lidar from USGS 3DEP; well records from Pennsylvania DEP.</footer>
+</div>
+<script>
+document.querySelectorAll('figure').forEach(function(f){
+  var r=f.querySelector('.rng'); if(!r) return;
+  var o=f.querySelector('.over'), b=f.querySelector('.bar');
+  function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)'; b.style.left=v+'%';}
+  set(50); r.addEventListener('input',function(){set(+r.value);});
+});
+</script>
+</body>
+</html>

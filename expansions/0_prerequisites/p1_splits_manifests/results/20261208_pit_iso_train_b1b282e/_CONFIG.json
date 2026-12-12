@@ -1,0 +1,23 @@
+{
+  "audit_file": "None",
+  "batch": "16",
+  "blocks": "None",
+  "buffer_json": "None",
+  "buffer_m": "0.0",
+  "dry_run": "False",
+  "epochs": "40",
+  "features": "None",
+  "folds": "5",
+  "labels": "None",
+  "lr": "0.001",
+  "manifest": "None",
+  "measure_epoch": "False",
+  "norm_read_px": "32",
+  "norm_windows": "5000",
+  "only_folds": "",
+  "out_dir": "data\\9t\\models\\pit\\unet_iso_cv5",
+  "split_sha256": "e5fc74fe514e7c1ef5487f7835c5714f6b5497c0cf202b7123a3678a976b2fef",
+  "splits": "data\\9t\\results\\wp1_rescore\\splits\\cv_splits_future_9t_v1.json",
+  "torch_seed": "20261208",
+  "workers": "0"
+}

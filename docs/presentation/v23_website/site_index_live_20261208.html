@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;font-weight:bold}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem;font-weight:bold}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+p.intro{font-style:italic;color:#444}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.two{display:flex;gap:.6rem;align-items:center}
+.two a{flex:1} .two img{width:100%}
+table{border-collapse:collapse;margin:1rem 0 0;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+td,th{border:1px solid #bbb;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#eee}
+ol.refs li{margin:.4rem 0;font-size:.92rem}
+.cmp{position:relative;overflow:hidden;border:1px solid #ccc;max-width:36rem;margin:0 auto}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.cmp .bar{position:absolute;top:0;bottom:0;width:2px;background:#fff;left:50%}
+.rng{display:block;width:100%;max-width:36rem;margin:.4rem auto 0}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1rem;margin:1rem 0}
+.grid figure{margin:0} .grid figcaption{font-size:.78rem}
+.tables{display:flex;gap:1.2rem;align-items:flex-start;flex-wrap:wrap}
+.tables>div{flex:1;min-width:16rem}
+@media(max-width:600px){.two{flex-direction:column}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</h1><p class="by">Colton Goodrich, University of Houston, Cullen College of Engineering, and the National Center for Airborne Laser Mapping (NCALM)</p></header>
+<nav><b>Background</b><a href="method.html">Method</a><a href="results.html">Results</a><a href="limits.html">Limits and conclusions</a><a href="references.html">References</a><a href="talk/">Talk page</a></nav>
+<p class="intro">These pages go with my 10-minute talk for the remote sensing class. They follow the slides in order. Under each one is the part I did not have time to say: where the numbers come from, why we made each choice, and what the figures show. The talk page itself is still at <a href="talk/">talk/</a>.</p><p>In short, what we did:</p><ul><li>Drew the pits (inside and outside edge), pads, roads and drainage by hand on bare-earth lidar.</li><li>Trained U-Net models on one block and used them to predict in an area next to it they had never seen.</li><li>Tested the new NISAR radar data (L-band) as a side check.</li></ul><h2 id="problem">The problem</h2><figure><a href="img/problem_oilfield_1800s.png"><img src="img/problem_oilfield_1800s.png" alt="An oil field in western Pennsylvania in the 1800s." style="max-width:34rem"></a><figcaption>Figure 1. An oil field in western Pennsylvania in the 1800s.</figcaption></figure><p>The first American oil wells were drilled in Pennsylvania in the mid-1800s. At its peak the state produced about 77% of the world's oil.</p><p>There was no real regulation. When a well stopped paying, the operator walked away, and that was legal. More than 350,000 wells are documented statewide, and the number actually drilled is higher, because for most of that time nobody had to write it down.</p><p>The Pennsylvania Department of Environmental Protection (DEP) splits old wells into two groups. An <i>abandoned</i> well has not produced for 12 months, and its operator still has to plug it. An <i>orphaned</i> well was abandoned before 1985 and has no responsible operator left, so the cost of plugging it falls on the public.</p><p>Unplugged wells leak methane, a strong greenhouse gas (Kang et al., 2014), and can let brine and oil reach groundwater. The 2021 Infrastructure Act set aside $4.7 billion to plug them. The hard part is finding them. Most are decades old and sit under forest that has grown back over them.</p><figure><a href="img/problem_documented_wells_pa.jpg"><img src="img/problem_documented_wells_pa.jpg" alt="Documented wells in western Pennsylvania (yellow) on satellite imagery. Each dot is a DEP well record."></a><figcaption>Figure 2. Documented wells in western Pennsylvania (yellow) on satellite imagery. Each dot is a DEP well record.</figcaption></figure><h3>What does an orphaned well look like?</h3><figure><a href="img/problem_exposed_wellhead.jpg"><img src="img/problem_exposed_wellhead.jpg" alt="An exposed wellhead in overgrown brush. Photograph: Scott Detrow / StateImpact Pennsylvania, 2012." style="max-width:30rem"></a><figcaption>Figure 3. An exposed wellhead in overgrown brush. Photograph: Scott Detrow / StateImpact Pennsylvania, 2012.</figcaption></figure><p>Sometimes it is a pipe sticking out of the brush, like this one. More often it is nothing you can see from the air: a dip in the ground under the trees. There are more than 35,000 of these wells in Pennsylvania, and they are hazardous: gas escapes, they pollute groundwater, and an open casing is easy to trip in.</p><h2 id="lidar">Why lidar?</h2><p>Lidar is a laser on an aircraft. It fires pulses at the ground and times each return, which gives a distance and so a height. Some pulses find gaps in the leaves and reach the dirt. If we keep only those ground returns, we get a map of the bare earth under the trees. Roads, pads and collapse pits show up on it. At 0.5 m cells, features wider than about 1 m can be resolved.</p><figure><div class="cmp" style="aspect-ratio:1192/883"><img src="img/why_lidar_ground_rrim.jpg" alt=""><img class="over" src="img/why_lidar_forest_aerial.jpg" alt=""><div class="bar"></div></div><input class="rng" type="range" min="0" max="100" value="50" aria-label="slider"><figcaption>Figure 4. The same place as an aerial photograph (forest canopy) and as a lidar red relief image map (the ground beneath). Drag the slider.</figcaption></figure><h2 id="study">Study area</h2><p>Venango and McKean counties sit on the Appalachian Plateau: moderate to steep slopes, deeply cut stream valleys, and dense deciduous and mixed forest. The area has more than 150 years of coal, oil and gas extraction behind it.</p><p>All of the training and cross-validation is in one 4.5 by 4.5 km block in Venango County (nine 1.5 km lidar tiles). Tile 616591, a 1.5 km tile to the west, is the test tile, and no model trained on it.</p><figure><div class="two"><a href="img/study_training_block_wells.jpg"><img src="img/study_training_block_wells.jpg" alt=""></a><a href="img/study_counties_pa.png"><img src="img/study_counties_pa.png" alt=""></a></div><figcaption>Figure 5. Left: the 4.5 km training block in Venango County with DEP well records. Right: the study counties in Pennsylvania.</figcaption></figure><table><tr><th></th><th></th></tr><tr><td>Lidar</td><td>USGS 3D Elevation Program (3DEP), quality level 2 (QL2)</td></tr><tr><td>Flown</td><td>Leaf-off, November 2019 to March 2020, Leica ALS80, 1,400 to 2,400 m above ground</td></tr><tr><td>Ground points</td><td>About 2.7 per m&sup2;</td></tr><tr><td>Elevation model</td><td>Bare earth, 0.5 m cells</td></tr></table><p class="cap">Table 1. The survey. QL2 is a USGS grade that sets a minimum point density and vertical accuracy (USGS, 2025).</p><p>What QL2 asks for, next to what we measured. The left table is what a QL2 collection typically looks like, not the logged values for this flight.</p><div class="tables"><div><table><tr><th>Parameter</th><th>Typical value</th></tr><tr><td>Sensor</td><td>Leica ALS80</td></tr><tr><td>Laser</td><td>Nd:YAG, 1064 nm (near infrared)</td></tr><tr><td>Pulse rate</td><td>200 to 400 kHz</td></tr><tr><td>Flying height</td><td>1,400 to 2,400 m above ground</td></tr><tr><td>Airspeed</td><td>100 to 130 knots</td></tr><tr><td>Swath width</td><td>750 to 1,500 m</td></tr><tr><td>Swath overlap</td><td>30 to 60%</td></tr><tr><td>Footprint</td><td>0.25 to 0.50 m across</td></tr><tr><td>Beam divergence</td><td>0.22 to 0.30 mrad</td></tr><tr><td>Platform</td><td>Fixed-wing (e.g. Cessna Caravan)</td></tr></table><p class="cap">Table 2. Typical 3DEP QL2 collection.</p></div><div><table><tr><th>QL2 requirement</th><th>Value</th></tr><tr><td>Nominal pulse spacing</td><td>&le; 0.71 m</td></tr><tr><td>Point density</td><td>&ge; 2.0 pts/m&sup2;</td></tr><tr><td>DEM cell size</td><td>1.0 m</td></tr><tr><td>Vertical accuracy</td><td>RMSE &le; 0.10 m</td></tr><tr><td>Relative accuracy</td><td>&le; 0.06 m (smooth ground)</td></tr><tr><td>Returns per pulse</td><td>&ge; 3</td></tr><tr><td>Season</td><td>Leaf-off preferred, snow-free required</td></tr><tr><td>Format</td><td>LAS 1.4, point formats 6 to 10</td></tr><tr><td><b>Our ground density</b></td><td><b>About 2.7 ground pts/m&sup2;</b></td></tr></table><p class="cap">Table 3. QL2 requirements (USGS, 2025). Our ground-point density alone is above the 2.0 minimum for all points.</p></div></div>
+<div class="pn"><span></span><span><a href="method.html">Method</a> &rarr;</span></div>
+<footer>Features shown are candidates, not confirmed wells. Lidar from USGS 3DEP; well records from Pennsylvania DEP.</footer>
+</div>
+<script>
+document.querySelectorAll('figure').forEach(function(f){
+  var r=f.querySelector('.rng'); if(!r) return;
+  var o=f.querySelector('.over'), b=f.querySelector('.bar');
+  function set(v){o.style.clipPath='inset(0 0 0 '+v+'%)'; b.style.left=v+'%';}
+  set(50); r.addEventListener('input',function(){set(+r.value);});
+});
+</script>
+</body>
+</html>

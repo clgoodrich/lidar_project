@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limits and conclusions - Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;font-weight:bold}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem;font-weight:bold}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+li{margin:.4rem 0}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</h1>
+  <p class="by">Colton Goodrich, University of Houston, Cullen College of Engineering, and the National Center for Airborne Laser Mapping (NCALM)</p>
+</header>
+<nav><a href="index.html">Background</a><a href="method.html">Method</a><a href="results.html">Results</a><b>Limits and conclusions</b><a href="references.html">References</a><a href="agu_poster_lidar_wells.pdf">AGU poster</a></nav>
+
+<h2 id="limits">Limitations</h2>
+<ul>
+  <li>None of these are confirmed wells yet. We haven't checked them in the field, and predicted pits sit no closer to DEP records than random points, so every detection is still just a candidate.</li>
+  <li>One person drew every label, so these scores measure how well the models match one person's eye.</li>
+  <li>Precision may be underestimated in both the training block and Tile 616591, since some unlabeled flags could be real features we missed.</li>
+  <li>Two areas in one county from a single lidar survey aren't enough to prove this holds up across the whole region.</li>
+</ul>
+
+<h2 id="next">Next steps</h2>
+<ul>
+  <li>Field-check a sample of candidates to see how many of our flags are real wells, rather than only scoring against our own drawings.</li>
+  <li>Try the method in other oil and gas fields with a different lidar survey.</li>
+  <li>Tie detections to methane emissions so candidates can be ranked by how much they leak.</li>
+  <li>Test leaf-off optical imagery next to the lidar to describe the features better.</li>
+</ul>
+
+<h3>More ground</h3>
+<ul>
+  <li><b>More of Pennsylvania.</b> McKean County has QL1 lidar (about twice the point density), and we already have it. It's a cleaner delivery, too: the vendor's 18&deg; scan-angle cut, which throws away ground returns at the swath edges, hits 6 of 7 Venango tiles we checked and none of the 7 McKean tiles. That means the striping we fought belongs to that one flight block rather than to lidar itself.</li>
+  <li><b>Older fields.</b> In the DEP export for Venango County, 8,054 of 20,108 wells carry a placeholder drilling date and another 1,553 have no date at all. The wells with the worst records are the old, shallow ones this method is for.</li>
+</ul>
+
+<h3>A better model</h3>
+<ul>
+  <li>Right now the models only see seven bare-earth layers. We already built canopy height and return intensity rasters, so feeding them in would give the network vegetation and surface cues alongside terrain shape.</li>
+  <li>Adding a class for common look-alikes (ponds, old cellars, and quarry scrapes) lets the model learn to reject them during training instead of relying on cleanup filters afterward.</li>
+  <li>Both changes only swap input layers or labels on the same split, so neither one needs a new network.</li>
+</ul>
+
+<h3>Watching what we found</h3>
+<figure>
+  <a href="img/limits_pit_vs_nisar_pixel.png"><img src="img/limits_pit_vs_nisar_pixel.png" alt="Four drawn pits averaging 32 square meters on 0.5 m lidar overlaid with the 10 m NISAR image grid and one 80 by 80 m InSAR ground-motion pixel." style="max-width:36rem"></a>
+  <figcaption>Figure 1. A pit is a third of one NISAR pixel. Four drawn pits (mean 32 m&sup2;) on 0.5 m lidar, with the 10 m NISAR image grid and one 80 m by 80 m ground-motion (InSAR) pixel. 200 m window in the training block.</figcaption>
+</figure>
+
+<p>Lidar shows where the candidate sites are, while NISAR is simply too coarse to spot an individual pit: a pit floor is about 6 m across, compared with a 10 m NISAR image pixel and an 80 m ground-motion pixel.</p>
+
+<p>Where NISAR could still help is watching those candidates over time. Because it's free and covers the same ground every 12 days, it could check whether the ground over a candidate area is settling, help bump those sites up the field-visit list, and flag wider areas without lidar yet where flying a survey might be worth the money. Snow, freeze-thaw cycles, and summer leaves all degrade the signal, so it will need leaf-off, snow-free pairs. For now, that's a next step we want to test rather than a finished result.</p>
+
+<h2 id="conclusions">Conclusions</h2>
+<figure>
+  <a href="img/limits_tile616591_four_panel.jpg"><img src="img/limits_tile616591_four_panel.jpg" alt="Four-panel view of a 400 m window in Tile 616591 showing leaf-on aerial imagery, bare-earth lidar RRIM, pad probability, and pit probability."></a>
+  <figcaption>Figure 2. One 400 m window of Tile 616591, unseen in training. (a) Leaf-on aerial photograph (NAIP, June 2022, 0.6 m). (b) Red relief image map from bare-earth lidar. (c) Pad probability with hand-drawn pads (yellow dashed). (d) Pit probability with hand-drawn pits, black to white at 0.5. Mean of the five fold models. Bar 100 m, north up.</figcaption>
+</figure>
+
+<ol>
+  <li>In cross-validation on the training block, the models found 93% of hand-drawn pits (while flagging just 0.13% of the ground), 91% of pads, and 98% of road segments.</li>
+  <li>On Tile 616591, which no model saw in training, they found 98% of pits and 88% of pads.</li>
+  <li>Lidar terrain layers and U-Nets can pick out, under forest canopy, the pits and pads a person would draw, with pits needing the smallest search area.</li>
+  <li>These are candidates, not confirmed wells. The results rest on one lidar survey and one annotator, with no field check yet.</li>
+</ol>
+
+<div class="pn"><span>&larr; <a href="results.html">Results</a></span><span><a href="references.html">References</a> &rarr;</span></div>
+<footer>Features shown are candidates, not confirmed wells. Lidar from USGS 3DEP; well records from Pennsylvania DEP.</footer>
+</div>
+</body>
+</html>

@@ -148,6 +148,7 @@ def main(argv=None) -> int:
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--workers", type=int, default=0)
+    ap.add_argument("--torch-seed", type=int, default=20261208, help="weights and loader shuffle, plus fold")
     ap.add_argument("--norm-windows", type=int, default=20_000)
     ap.add_argument("--norm-read-px", type=int, default=32, help="each norm window read at this size")
     ap.add_argument("--buffer-m", type=float, default=None,
@@ -232,6 +233,7 @@ def main(argv=None) -> int:
         import torch
         from torch.utils.data import DataLoader
         from _dl import UNet, FocalCE, train_loop, predict_full_tile
+        torch.manual_seed(a.torch_seed + k)
         model = UNet(in_ch=n_ch, n_classes=pit.N_CLASSES, base=32)
         t0 = time.time()
         train_loop(model=model,

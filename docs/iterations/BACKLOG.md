@@ -3,11 +3,22 @@
 Live list of deferred ideas and open follow-ups. Check this before proposing new directions. Recreated 2026-06-03 (the prior file was missing from disk).
 
 
+## Derivative builder (added 2026-12-09)
+From `docs/iterations/deriv_builder_rework.md`.
+- Tune the breach cost cap (50, chosen without a test) and the geomorphon flatness angle (1 degree), on 9t only.
+- `--ml-only` is dominated by single-threaded PDAL triangulation. Tiling the TIN would be faster but changes tie-breaking.
+- `roughness_11_clean` is ready for a deliberate retrain.
+- Measure `depth_in_sink` and `geomorphons` false positives over the full tile before promoting either to the model stack.
+
+## Publication remediation (added 2026-12-08)
+
+The live list is `docs/plans/publication_remediation_tracker.md`. Open WP1 fixes: per-fold normalization (measure drift, or retrain); re-infer 9t OOF with Hann blending; re-score Tile 616591 pads at 100 m² min area; AP/PR, calibration and calibrated ensemble cutoff on Tile 616591; road 5-fold with the cutoff chosen in inner CV.
+
 ## US county derivatives (added 2026-12-03)
 
 From `docs/iterations/us_county_derivatives_1m.md`.
 - Re-download the 37 tiles in `H:\lidar\failed_downloads.txt` (mostly Ohio, HTTP 429). Then rerun the county; only the missing blocks are rebuilt.
-- The PA models consume `roughness_11`, which the builder does not emit (same gap as Oil Creek). Add it before running inference on these counties.
+- ~~The PA models consume `roughness_11`, which the builder does not emit.~~ Fixed 2026-12-09: the builder now writes it. County stacks built before that date still lack it, and they are 1 m, not the 0.5 m the models trained on.
 - `.venv/pyvenv.cfg` still points at the old base Python path (`AppData\...\Python313`). Recreate the venv or edit `home`, so that `multiprocessing` works without the workaround.
 
 ## Plan documents (added 2026-11-04)
@@ -710,3 +721,7 @@ Source. `docs/plans/adversarial_codex_review_revised_20261104.md`, checked in `d
 - Archival rebuild of the operating-point sweep from the per-fold object tables (3.0).
 - Quantify the leakage from full-window reads and shared normalisation by an isolated pit retrain (P1).
 - Specify distinct-well accounting for 5.4.
+
+- **Wells-PDF ingest (added 2026-12-09)**: five increments in `docs/plans/knowledge_ingest_architecture_wells_pdf.md` section 8: claims ledger; test the 1960–85 era claim on 9t DEP spud dates; DEP AML overlay; Carter hearths over State Game Lands 72; Landsat pilot on 9t. Also ablate the macro-slope channel and class-balanced batches (chat heuristic, unbenchmarked). Bradford roadside bump-outs deferred until verified.
+
+- 2026-12-09: Test whether DEP-to-pit offsets are systematic, as map georeferencing error would give (`docs/iterations/tile616591_dep_distance.md`).

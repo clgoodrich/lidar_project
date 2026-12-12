@@ -1,0 +1,8 @@
+{
+  "buffer_m_by_task": {
+    "pad": 0.0,
+    "pit": 0.0
+  },
+  "n": 20000,
+  "tasks": "pit,pad"
+}

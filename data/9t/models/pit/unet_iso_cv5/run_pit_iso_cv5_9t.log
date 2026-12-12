@@ -1,0 +1,312 @@
+buffer 0.0 m from explicit --buffer-m
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:35: RuntimeWarning: Could not detect GDAL data files.  Set GDAL_DATA environment variable to the correct path.
+  _init_gdal_data()
+fold 0: train 72 / val 18 / held 25 blocks, norm on 5000 windows, mu [0.0010000000474974513, 0.0, 8.598999977111816, 0.0, 87.22799682617188, 87.35600280761719, 0.22300000488758087]
+C:\Users\colto\Documents\GitHub\lidar_project\notebooks\wellsight_v2\_dl.py:318: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  total += float(loss)
+ep   1/40  tr_loss=0.0109 va_loss=0.0057  va_iou bg=0.990  floor=0.125  wall=0.074  score=0.099  40.1s
+    -> new best (score=0.099), saved
+ep   2/40  tr_loss=0.0032 va_loss=0.0026  va_iou bg=0.993  floor=0.411  wall=0.447  score=0.429  30.0s
+    -> new best (score=0.429), saved
+ep   3/40  tr_loss=0.0019 va_loss=0.0021  va_iou bg=0.984  floor=0.198  wall=0.307  score=0.253  30.9s
+ep   4/40  tr_loss=0.0015 va_loss=0.0046  va_iou bg=0.955  floor=0.006  wall=0.136  score=0.071  28.6s
+ep   5/40  tr_loss=0.0016 va_loss=0.0015  va_iou bg=0.995  floor=0.506  wall=0.534  score=0.520  28.1s
+    -> new best (score=0.520), saved
+ep   6/40  tr_loss=0.0014 va_loss=0.0022  va_iou bg=0.989  floor=0.284  wall=0.359  score=0.322  29.0s
+ep   7/40  tr_loss=0.0013 va_loss=0.0020  va_iou bg=0.995  floor=0.487  wall=0.528  score=0.508  30.1s
+ep   8/40  tr_loss=0.0011 va_loss=0.0011  va_iou bg=0.990  floor=0.319  wall=0.396  score=0.358  36.4s
+ep   9/40  tr_loss=0.0011 va_loss=0.0011  va_iou bg=0.992  floor=0.405  wall=0.459  score=0.432  30.5s
+ep  10/40  tr_loss=0.0011 va_loss=0.0019  va_iou bg=0.996  floor=0.509  wall=0.564  score=0.536  73.1s
+    -> new best (score=0.536), saved
+ep  11/40  tr_loss=0.0009 va_loss=0.0009  va_iou bg=0.991  floor=0.448  wall=0.409  score=0.429  84.0s
+ep  12/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.993  floor=0.442  wall=0.453  score=0.447  67.9s
+ep  13/40  tr_loss=0.0009 va_loss=0.0010  va_iou bg=0.990  floor=0.403  wall=0.415  score=0.409  61.1s
+ep  14/40  tr_loss=0.0009 va_loss=0.0014  va_iou bg=0.983  floor=0.217  wall=0.290  score=0.253  59.9s
+ep  15/40  tr_loss=0.0009 va_loss=0.0009  va_iou bg=0.992  floor=0.430  wall=0.466  score=0.448  52.3s
+ep  16/40  tr_loss=0.0008 va_loss=0.0010  va_iou bg=0.988  floor=0.377  wall=0.398  score=0.387  48.6s
+ep  17/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.975  floor=0.211  wall=0.256  score=0.234  58.1s
+ep  18/40  tr_loss=0.0008 va_loss=0.0012  va_iou bg=0.994  floor=0.520  wall=0.521  score=0.521  72.6s
+ep  19/40  tr_loss=0.0007 va_loss=0.0011  va_iou bg=0.994  floor=0.595  wall=0.506  score=0.551  62.6s
+    -> new best (score=0.551), saved
+ep  20/40  tr_loss=0.0008 va_loss=0.0015  va_iou bg=0.993  floor=0.472  wall=0.465  score=0.468  44.3s
+ep  21/40  tr_loss=0.0007 va_loss=0.0012  va_iou bg=0.993  floor=0.451  wall=0.461  score=0.456  44.9s
+ep  22/40  tr_loss=0.0008 va_loss=0.0012  va_iou bg=0.993  floor=0.459  wall=0.485  score=0.472  48.7s
+ep  23/40  tr_loss=0.0007 va_loss=0.0012  va_iou bg=0.991  floor=0.538  wall=0.452  score=0.495  53.2s
+ep  24/40  tr_loss=0.0008 va_loss=0.0010  va_iou bg=0.990  floor=0.427  wall=0.412  score=0.419  44.8s
+ep  25/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.993  floor=0.521  wall=0.485  score=0.503  29.9s
+ep  26/40  tr_loss=0.0007 va_loss=0.0009  va_iou bg=0.995  floor=0.561  wall=0.531  score=0.546  26.6s
+ep  27/40  tr_loss=0.0007 va_loss=0.0008  va_iou bg=0.993  floor=0.556  wall=0.523  score=0.540  24.1s
+ep  28/40  tr_loss=0.0007 va_loss=0.0012  va_iou bg=0.992  floor=0.532  wall=0.487  score=0.510  22.6s
+ep  29/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.994  floor=0.477  wall=0.518  score=0.497  22.8s
+ep  30/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.993  floor=0.540  wall=0.526  score=0.533  22.7s
+ep  31/40  tr_loss=0.0006 va_loss=0.0009  va_iou bg=0.992  floor=0.518  wall=0.470  score=0.494  22.7s
+ep  32/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.994  floor=0.530  wall=0.514  score=0.522  21.9s
+ep  33/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.993  floor=0.491  wall=0.476  score=0.484  22.7s
+ep  34/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.993  floor=0.484  wall=0.480  score=0.482  22.8s
+ep  35/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.994  floor=0.581  wall=0.537  score=0.559  23.8s
+    -> new best (score=0.559), saved
+ep  36/40  tr_loss=0.0006 va_loss=0.0009  va_iou bg=0.993  floor=0.522  wall=0.492  score=0.507  24.1s
+ep  37/40  tr_loss=0.0006 va_loss=0.0010  va_iou bg=0.994  floor=0.491  wall=0.492  score=0.492  23.8s
+ep  38/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.994  floor=0.583  wall=0.544  score=0.563  24.5s
+    -> new best (score=0.563), saved
+ep  39/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.993  floor=0.537  wall=0.501  score=0.519  23.4s
+ep  40/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.993  floor=0.517  wall=0.500  score=0.509  21.7s
+
+Best score: 0.563. Outputs in data\9t\models\pit\unet_iso_cv5\fold0
+Inference grid: 47 x 47 = 2209 patches
+  inference done in 37.6s
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+fold 1: train 71 / val 18 / held 26 blocks, norm on 5000 windows, mu [0.0, 0.0, 9.10099983215332, 0.0, 87.06700134277344, 87.20500183105469, 0.23800000548362732]
+ep   1/40  tr_loss=0.0124 va_loss=0.0091  va_iou bg=0.961  floor=0.030  wall=0.095  score=0.062  29.6s
+    -> new best (score=0.062), saved
+ep   2/40  tr_loss=0.0052 va_loss=0.0039  va_iou bg=0.979  floor=0.082  wall=0.265  score=0.173  29.4s
+    -> new best (score=0.173), saved
+ep   3/40  tr_loss=0.0026 va_loss=0.0030  va_iou bg=0.964  floor=0.085  wall=0.164  score=0.124  26.8s
+ep   4/40  tr_loss=0.0019 va_loss=0.0014  va_iou bg=0.991  floor=0.425  wall=0.456  score=0.441  24.8s
+    -> new best (score=0.441), saved
+ep   5/40  tr_loss=0.0017 va_loss=0.0019  va_iou bg=0.969  floor=0.213  wall=0.198  score=0.206  23.7s
+ep   6/40  tr_loss=0.0015 va_loss=0.0012  va_iou bg=0.994  floor=0.530  wall=0.526  score=0.528  25.9s
+    -> new best (score=0.528), saved
+ep   7/40  tr_loss=0.0014 va_loss=0.0012  va_iou bg=0.993  floor=0.429  wall=0.487  score=0.458  27.8s
+ep   8/40  tr_loss=0.0012 va_loss=0.0011  va_iou bg=0.988  floor=0.287  wall=0.373  score=0.330  23.9s
+ep   9/40  tr_loss=0.0012 va_loss=0.0011  va_iou bg=0.995  floor=0.551  wall=0.545  score=0.548  23.4s
+    -> new best (score=0.548), saved
+ep  10/40  tr_loss=0.0012 va_loss=0.0013  va_iou bg=0.979  floor=0.256  wall=0.248  score=0.252  24.0s
+ep  11/40  tr_loss=0.0012 va_loss=0.0009  va_iou bg=0.992  floor=0.427  wall=0.440  score=0.433  27.7s
+ep  12/40  tr_loss=0.0011 va_loss=0.0014  va_iou bg=0.983  floor=0.239  wall=0.293  score=0.266  25.2s
+ep  13/40  tr_loss=0.0010 va_loss=0.0011  va_iou bg=0.985  floor=0.291  wall=0.326  score=0.308  23.4s
+ep  14/40  tr_loss=0.0010 va_loss=0.0007  va_iou bg=0.991  floor=0.472  wall=0.397  score=0.435  24.8s
+ep  15/40  tr_loss=0.0010 va_loss=0.0007  va_iou bg=0.992  floor=0.488  wall=0.460  score=0.474  24.4s
+ep  16/40  tr_loss=0.0009 va_loss=0.0009  va_iou bg=0.990  floor=0.470  wall=0.424  score=0.447  24.2s
+ep  17/40  tr_loss=0.0009 va_loss=0.0009  va_iou bg=0.991  floor=0.330  wall=0.414  score=0.372  26.7s
+ep  18/40  tr_loss=0.0008 va_loss=0.0007  va_iou bg=0.995  floor=0.595  wall=0.556  score=0.576  26.6s
+    -> new best (score=0.576), saved
+ep  19/40  tr_loss=0.0008 va_loss=0.0008  va_iou bg=0.991  floor=0.398  wall=0.432  score=0.415  26.3s
+ep  20/40  tr_loss=0.0009 va_loss=0.0006  va_iou bg=0.995  floor=0.534  wall=0.541  score=0.537  25.4s
+ep  21/40  tr_loss=0.0008 va_loss=0.0010  va_iou bg=0.994  floor=0.476  wall=0.542  score=0.509  25.2s
+ep  22/40  tr_loss=0.0007 va_loss=0.0009  va_iou bg=0.992  floor=0.428  wall=0.453  score=0.440  25.7s
+ep  23/40  tr_loss=0.0008 va_loss=0.0009  va_iou bg=0.994  floor=0.497  wall=0.531  score=0.514  28.1s
+ep  24/40  tr_loss=0.0008 va_loss=0.0008  va_iou bg=0.995  floor=0.539  wall=0.538  score=0.538  28.6s
+ep  25/40  tr_loss=0.0007 va_loss=0.0009  va_iou bg=0.987  floor=0.319  wall=0.372  score=0.346  27.4s
+ep  26/40  tr_loss=0.0007 va_loss=0.0009  va_iou bg=0.993  floor=0.467  wall=0.509  score=0.488  25.3s
+ep  27/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.995  floor=0.572  wall=0.589  score=0.580  25.1s
+    -> new best (score=0.580), saved
+ep  28/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.994  floor=0.495  wall=0.519  score=0.507  25.0s
+ep  29/40  tr_loss=0.0007 va_loss=0.0008  va_iou bg=0.995  floor=0.514  wall=0.546  score=0.530  24.0s
+ep  30/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.994  floor=0.536  wall=0.525  score=0.531  23.6s
+ep  31/40  tr_loss=0.0006 va_loss=0.0010  va_iou bg=0.993  floor=0.519  wall=0.513  score=0.516  25.4s
+ep  32/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.995  floor=0.569  wall=0.551  score=0.560  25.9s
+ep  33/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.994  floor=0.496  wall=0.505  score=0.500  24.6s
+ep  34/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.995  floor=0.554  wall=0.531  score=0.543  23.9s
+ep  35/40  tr_loss=0.0006 va_loss=0.0009  va_iou bg=0.994  floor=0.485  wall=0.498  score=0.492  23.5s
+ep  36/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.995  floor=0.563  wall=0.537  score=0.550  27.2s
+ep  37/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.994  floor=0.541  wall=0.526  score=0.534  25.9s
+ep  38/40  tr_loss=0.0006 va_loss=0.0010  va_iou bg=0.994  floor=0.548  wall=0.545  score=0.546  27.3s
+ep  39/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.994  floor=0.582  wall=0.535  score=0.558  25.5s
+ep  40/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.994  floor=0.476  wall=0.518  score=0.497  26.7s
+
+Best score: 0.580. Outputs in data\9t\models\pit\unet_iso_cv5\fold1
+Inference grid: 47 x 47 = 2209 patches
+  inference done in 40.6s
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+fold 2: train 76 / val 19 / held 20 blocks, norm on 5000 windows, mu [-0.0, -0.0, 8.472999572753906, -0.0, 87.20099639892578, 87.36900329589844, 0.21899999678134918]
+ep   1/40  tr_loss=0.0080 va_loss=0.0102  va_iou bg=0.919  floor=0.007  wall=0.090  score=0.048  30.5s
+    -> new best (score=0.048), saved
+ep   2/40  tr_loss=0.0019 va_loss=0.0018  va_iou bg=0.990  floor=0.500  wall=0.413  score=0.457  27.7s
+    -> new best (score=0.457), saved
+ep   3/40  tr_loss=0.0015 va_loss=0.0015  va_iou bg=0.993  floor=0.476  wall=0.504  score=0.490  27.3s
+    -> new best (score=0.490), saved
+ep   4/40  tr_loss=0.0012 va_loss=0.0014  va_iou bg=0.991  floor=0.441  wall=0.433  score=0.437  26.4s
+ep   5/40  tr_loss=0.0012 va_loss=0.0013  va_iou bg=0.987  floor=0.397  wall=0.392  score=0.394  24.4s
+ep   6/40  tr_loss=0.0009 va_loss=0.0015  va_iou bg=0.992  floor=0.426  wall=0.439  score=0.432  25.3s
+ep   7/40  tr_loss=0.0010 va_loss=0.0016  va_iou bg=0.994  floor=0.515  wall=0.520  score=0.518  24.9s
+    -> new best (score=0.518), saved
+ep   8/40  tr_loss=0.0010 va_loss=0.0010  va_iou bg=0.992  floor=0.405  wall=0.468  score=0.437  26.8s
+ep   9/40  tr_loss=0.0010 va_loss=0.0014  va_iou bg=0.993  floor=0.475  wall=0.472  score=0.474  25.7s
+ep  10/40  tr_loss=0.0008 va_loss=0.0011  va_iou bg=0.992  floor=0.424  wall=0.473  score=0.448  26.8s
+ep  11/40  tr_loss=0.0009 va_loss=0.0016  va_iou bg=0.995  floor=0.471  wall=0.540  score=0.505  25.3s
+ep  12/40  tr_loss=0.0009 va_loss=0.0015  va_iou bg=0.980  floor=0.335  wall=0.275  score=0.305  26.6s
+ep  13/40  tr_loss=0.0008 va_loss=0.0008  va_iou bg=0.991  floor=0.387  wall=0.453  score=0.420  25.6s
+ep  14/40  tr_loss=0.0008 va_loss=0.0008  va_iou bg=0.995  floor=0.534  wall=0.527  score=0.530  27.0s
+    -> new best (score=0.530), saved
+ep  15/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.994  floor=0.506  wall=0.517  score=0.511  26.4s
+ep  16/40  tr_loss=0.0008 va_loss=0.0009  va_iou bg=0.992  floor=0.561  wall=0.467  score=0.514  27.5s
+ep  17/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.994  floor=0.530  wall=0.507  score=0.518  27.7s
+ep  18/40  tr_loss=0.0007 va_loss=0.0010  va_iou bg=0.994  floor=0.568  wall=0.515  score=0.542  24.2s
+    -> new best (score=0.542), saved
+ep  19/40  tr_loss=0.0007 va_loss=0.0008  va_iou bg=0.994  floor=0.587  wall=0.559  score=0.573  26.6s
+    -> new best (score=0.573), saved
+ep  20/40  tr_loss=0.0007 va_loss=0.0008  va_iou bg=0.994  floor=0.450  wall=0.506  score=0.478  25.4s
+ep  21/40  tr_loss=0.0007 va_loss=0.0012  va_iou bg=0.995  floor=0.503  wall=0.524  score=0.514  26.9s
+ep  22/40  tr_loss=0.0007 va_loss=0.0017  va_iou bg=0.994  floor=0.488  wall=0.496  score=0.492  27.6s
+ep  23/40  tr_loss=0.0007 va_loss=0.0006  va_iou bg=0.994  floor=0.595  wall=0.539  score=0.567  26.5s
+ep  24/40  tr_loss=0.0006 va_loss=0.0014  va_iou bg=0.983  floor=0.285  wall=0.339  score=0.312  27.3s
+ep  25/40  tr_loss=0.0007 va_loss=0.0011  va_iou bg=0.988  floor=0.372  wall=0.403  score=0.387  27.1s
+ep  26/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.993  floor=0.493  wall=0.468  score=0.481  28.5s
+ep  27/40  tr_loss=0.0006 va_loss=0.0009  va_iou bg=0.995  floor=0.544  wall=0.533  score=0.539  26.2s
+ep  28/40  tr_loss=0.0005 va_loss=0.0012  va_iou bg=0.996  floor=0.527  wall=0.587  score=0.557  28.3s
+ep  29/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.994  floor=0.549  wall=0.550  score=0.550  26.4s
+ep  30/40  tr_loss=0.0006 va_loss=0.0010  va_iou bg=0.994  floor=0.544  wall=0.544  score=0.544  28.2s
+ep  31/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.995  floor=0.531  wall=0.562  score=0.547  29.9s
+ep  32/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.994  floor=0.540  wall=0.560  score=0.550  29.0s
+ep  33/40  tr_loss=0.0006 va_loss=0.0013  va_iou bg=0.994  floor=0.536  wall=0.540  score=0.538  27.7s
+ep  34/40  tr_loss=0.0006 va_loss=0.0011  va_iou bg=0.994  floor=0.560  wall=0.525  score=0.542  25.8s
+ep  35/40  tr_loss=0.0005 va_loss=0.0013  va_iou bg=0.994  floor=0.546  wall=0.550  score=0.548  24.3s
+ep  36/40  tr_loss=0.0005 va_loss=0.0016  va_iou bg=0.994  floor=0.500  wall=0.509  score=0.505  26.0s
+ep  37/40  tr_loss=0.0005 va_loss=0.0012  va_iou bg=0.994  floor=0.571  wall=0.540  score=0.555  27.4s
+ep  38/40  tr_loss=0.0005 va_loss=0.0008  va_iou bg=0.994  floor=0.574  wall=0.537  score=0.556  26.0s
+ep  39/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.995  floor=0.604  wall=0.542  score=0.573  26.4s
+    -> new best (score=0.573), saved
+ep  40/40  tr_loss=0.0005 va_loss=0.0009  va_iou bg=0.995  floor=0.559  wall=0.535  score=0.547  22.7s
+
+Best score: 0.573. Outputs in data\9t\models\pit\unet_iso_cv5\fold2
+Inference grid: 47 x 47 = 2209 patches
+  inference done in 41.0s
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+fold 3: train 74 / val 18 / held 23 blocks, norm on 5000 windows, mu [0.0, 0.0, 8.430999755859375, 0.0, 87.197998046875, 87.34200286865234, 0.21699999272823334]
+ep   1/40  tr_loss=0.0087 va_loss=0.0193  va_iou bg=0.800  floor=0.034  wall=0.038  score=0.036  33.3s
+    -> new best (score=0.036), saved
+ep   2/40  tr_loss=0.0025 va_loss=0.0019  va_iou bg=0.993  floor=0.360  wall=0.460  score=0.410  26.4s
+    -> new best (score=0.410), saved
+ep   3/40  tr_loss=0.0018 va_loss=0.0015  va_iou bg=0.984  floor=0.292  wall=0.318  score=0.305  30.0s
+ep   4/40  tr_loss=0.0015 va_loss=0.0012  va_iou bg=0.989  floor=0.393  wall=0.392  score=0.393  29.3s
+ep   5/40  tr_loss=0.0013 va_loss=0.0012  va_iou bg=0.991  floor=0.420  wall=0.422  score=0.421  26.6s
+    -> new best (score=0.421), saved
+ep   6/40  tr_loss=0.0011 va_loss=0.0020  va_iou bg=0.965  floor=0.188  wall=0.186  score=0.187  28.4s
+ep   7/40  tr_loss=0.0012 va_loss=0.0008  va_iou bg=0.991  floor=0.438  wall=0.441  score=0.439  27.8s
+    -> new best (score=0.439), saved
+ep   8/40  tr_loss=0.0009 va_loss=0.0009  va_iou bg=0.992  floor=0.456  wall=0.490  score=0.473  27.5s
+    -> new best (score=0.473), saved
+ep   9/40  tr_loss=0.0009 va_loss=0.0012  va_iou bg=0.988  floor=0.294  wall=0.369  score=0.332  27.2s
+ep  10/40  tr_loss=0.0008 va_loss=0.0013  va_iou bg=0.982  floor=0.309  wall=0.319  score=0.314  28.2s
+ep  11/40  tr_loss=0.0009 va_loss=0.0010  va_iou bg=0.988  floor=0.387  wall=0.387  score=0.387  28.0s
+ep  12/40  tr_loss=0.0008 va_loss=0.0006  va_iou bg=0.993  floor=0.546  wall=0.501  score=0.524  28.1s
+    -> new best (score=0.524), saved
+ep  13/40  tr_loss=0.0008 va_loss=0.0008  va_iou bg=0.989  floor=0.434  wall=0.393  score=0.413  27.6s
+ep  14/40  tr_loss=0.0008 va_loss=0.0008  va_iou bg=0.992  floor=0.393  wall=0.463  score=0.428  28.7s
+ep  15/40  tr_loss=0.0008 va_loss=0.0006  va_iou bg=0.993  floor=0.494  wall=0.497  score=0.495  28.3s
+ep  16/40  tr_loss=0.0008 va_loss=0.0007  va_iou bg=0.995  floor=0.535  wall=0.575  score=0.555  25.7s
+    -> new best (score=0.555), saved
+ep  17/40  tr_loss=0.0007 va_loss=0.0008  va_iou bg=0.990  floor=0.363  wall=0.431  score=0.397  26.0s
+ep  18/40  tr_loss=0.0007 va_loss=0.0006  va_iou bg=0.992  floor=0.522  wall=0.474  score=0.498  29.4s
+ep  19/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.991  floor=0.495  wall=0.458  score=0.477  26.4s
+ep  20/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.994  floor=0.552  wall=0.537  score=0.545  27.3s
+ep  21/40  tr_loss=0.0006 va_loss=0.0009  va_iou bg=0.995  floor=0.551  wall=0.583  score=0.567  26.5s
+    -> new best (score=0.567), saved
+ep  22/40  tr_loss=0.0007 va_loss=0.0007  va_iou bg=0.992  floor=0.499  wall=0.468  score=0.484  28.9s
+ep  23/40  tr_loss=0.0007 va_loss=0.0006  va_iou bg=0.994  floor=0.562  wall=0.549  score=0.556  24.6s
+ep  24/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.991  floor=0.496  wall=0.489  score=0.492  26.6s
+ep  25/40  tr_loss=0.0006 va_loss=0.0008  va_iou bg=0.994  floor=0.509  wall=0.546  score=0.528  26.8s
+ep  26/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.993  floor=0.502  wall=0.509  score=0.505  28.3s
+ep  27/40  tr_loss=0.0006 va_loss=0.0006  va_iou bg=0.993  floor=0.494  wall=0.509  score=0.502  27.6s
+ep  28/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.995  floor=0.589  wall=0.606  score=0.597  27.5s
+    -> new best (score=0.597), saved
+ep  29/40  tr_loss=0.0006 va_loss=0.0005  va_iou bg=0.995  floor=0.547  wall=0.580  score=0.564  27.5s
+ep  30/40  tr_loss=0.0005 va_loss=0.0006  va_iou bg=0.993  floor=0.509  wall=0.511  score=0.510  26.5s
+ep  31/40  tr_loss=0.0006 va_loss=0.0007  va_iou bg=0.994  floor=0.557  wall=0.532  score=0.545  25.5s
+ep  32/40  tr_loss=0.0005 va_loss=0.0005  va_iou bg=0.995  floor=0.591  wall=0.564  score=0.577  27.5s
+ep  33/40  tr_loss=0.0006 va_loss=0.0005  va_iou bg=0.996  floor=0.593  wall=0.599  score=0.596  28.0s
+ep  34/40  tr_loss=0.0005 va_loss=0.0006  va_iou bg=0.994  floor=0.555  wall=0.535  score=0.545  28.2s
+ep  35/40  tr_loss=0.0005 va_loss=0.0006  va_iou bg=0.994  floor=0.529  wall=0.539  score=0.534  30.7s
+ep  36/40  tr_loss=0.0005 va_loss=0.0005  va_iou bg=0.995  floor=0.558  wall=0.582  score=0.570  34.5s
+ep  37/40  tr_loss=0.0005 va_loss=0.0005  va_iou bg=0.995  floor=0.565  wall=0.588  score=0.577  30.1s
+ep  38/40  tr_loss=0.0005 va_loss=0.0005  va_iou bg=0.995  floor=0.568  wall=0.586  score=0.577  29.4s
+ep  39/40  tr_loss=0.0005 va_loss=0.0005  va_iou bg=0.995  floor=0.583  wall=0.593  score=0.588  29.0s
+ep  40/40  tr_loss=0.0005 va_loss=0.0006  va_iou bg=0.994  floor=0.575  wall=0.549  score=0.562  30.4s
+
+Best score: 0.597. Outputs in data\9t\models\pit\unet_iso_cv5\fold3
+Inference grid: 47 x 47 = 2209 patches
+  inference done in 36.8s
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+fold 4: train 75 / val 19 / held 21 blocks, norm on 5000 windows, mu [0.0010000000474974513, 0.0, 8.861000061035156, 0.0, 87.14299774169922, 87.2750015258789, 0.23100000619888306]
+ep   1/40  tr_loss=0.0106 va_loss=0.0111  va_iou bg=0.935  floor=0.056  wall=0.109  score=0.083  42.0s
+    -> new best (score=0.083), saved
+ep   2/40  tr_loss=0.0029 va_loss=0.0034  va_iou bg=0.971  floor=0.063  wall=0.187  score=0.125  23.6s
+    -> new best (score=0.125), saved
+ep   3/40  tr_loss=0.0018 va_loss=0.0021  va_iou bg=0.989  floor=0.200  wall=0.371  score=0.285  26.1s
+    -> new best (score=0.285), saved
+ep   4/40  tr_loss=0.0016 va_loss=0.0015  va_iou bg=0.988  floor=0.445  wall=0.383  score=0.414  25.7s
+    -> new best (score=0.414), saved
+ep   5/40  tr_loss=0.0013 va_loss=0.0018  va_iou bg=0.993  floor=0.490  wall=0.473  score=0.481  29.5s
+    -> new best (score=0.481), saved
+ep   6/40  tr_loss=0.0013 va_loss=0.0015  va_iou bg=0.994  floor=0.470  wall=0.542  score=0.506  29.0s
+    -> new best (score=0.506), saved
+ep   7/40  tr_loss=0.0010 va_loss=0.0015  va_iou bg=0.992  floor=0.464  wall=0.483  score=0.473  28.3s
+ep   8/40  tr_loss=0.0011 va_loss=0.0020  va_iou bg=0.993  floor=0.407  wall=0.462  score=0.435  28.7s
+ep   9/40  tr_loss=0.0010 va_loss=0.0013  va_iou bg=0.989  floor=0.419  wall=0.386  score=0.402  29.6s
+ep  10/40  tr_loss=0.0010 va_loss=0.0011  va_iou bg=0.990  floor=0.489  wall=0.445  score=0.467  28.6s
+ep  11/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.993  floor=0.461  wall=0.458  score=0.460  27.2s
+ep  12/40  tr_loss=0.0009 va_loss=0.0017  va_iou bg=0.991  floor=0.318  wall=0.450  score=0.384  29.5s
+ep  13/40  tr_loss=0.0008 va_loss=0.0013  va_iou bg=0.992  floor=0.427  wall=0.473  score=0.450  26.7s
+ep  14/40  tr_loss=0.0008 va_loss=0.0010  va_iou bg=0.995  floor=0.571  wall=0.537  score=0.554  25.1s
+    -> new best (score=0.554), saved
+ep  15/40  tr_loss=0.0008 va_loss=0.0015  va_iou bg=0.992  floor=0.482  wall=0.462  score=0.472  28.9s
+ep  16/40  tr_loss=0.0008 va_loss=0.0010  va_iou bg=0.992  floor=0.537  wall=0.474  score=0.505  29.6s
+ep  17/40  tr_loss=0.0008 va_loss=0.0013  va_iou bg=0.993  floor=0.522  wall=0.486  score=0.504  29.1s
+ep  18/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.990  floor=0.499  wall=0.446  score=0.473  30.7s
+ep  19/40  tr_loss=0.0008 va_loss=0.0013  va_iou bg=0.992  floor=0.472  wall=0.484  score=0.478  28.1s
+ep  20/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.982  floor=0.348  wall=0.318  score=0.333  29.3s
+ep  21/40  tr_loss=0.0007 va_loss=0.0011  va_iou bg=0.991  floor=0.476  wall=0.447  score=0.461  30.7s
+ep  22/40  tr_loss=0.0008 va_loss=0.0007  va_iou bg=0.995  floor=0.542  wall=0.534  score=0.538  28.8s
+ep  23/40  tr_loss=0.0008 va_loss=0.0014  va_iou bg=0.994  floor=0.458  wall=0.523  score=0.491  30.8s
+ep  24/40  tr_loss=0.0007 va_loss=0.0011  va_iou bg=0.992  floor=0.518  wall=0.476  score=0.497  30.5s
+ep  25/40  tr_loss=0.0007 va_loss=0.0016  va_iou bg=0.994  floor=0.475  wall=0.548  score=0.512  29.5s
+ep  26/40  tr_loss=0.0007 va_loss=0.0013  va_iou bg=0.990  floor=0.491  wall=0.442  score=0.467  29.6s
+ep  27/40  tr_loss=0.0007 va_loss=0.0012  va_iou bg=0.992  floor=0.492  wall=0.494  score=0.493  26.2s
+ep  28/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.995  floor=0.568  wall=0.549  score=0.559  26.3s
+    -> new best (score=0.559), saved
+ep  29/40  tr_loss=0.0007 va_loss=0.0012  va_iou bg=0.994  floor=0.517  wall=0.539  score=0.528  25.8s
+ep  30/40  tr_loss=0.0006 va_loss=0.0014  va_iou bg=0.992  floor=0.498  wall=0.489  score=0.494  27.2s
+ep  31/40  tr_loss=0.0006 va_loss=0.0010  va_iou bg=0.993  floor=0.535  wall=0.504  score=0.519  27.3s
+ep  32/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.992  floor=0.490  wall=0.462  score=0.476  26.5s
+ep  33/40  tr_loss=0.0006 va_loss=0.0016  va_iou bg=0.993  floor=0.515  wall=0.486  score=0.500  27.9s
+ep  34/40  tr_loss=0.0006 va_loss=0.0013  va_iou bg=0.992  floor=0.512  wall=0.470  score=0.491  26.2s
+ep  35/40  tr_loss=0.0005 va_loss=0.0012  va_iou bg=0.993  floor=0.557  wall=0.519  score=0.538  26.9s
+ep  36/40  tr_loss=0.0005 va_loss=0.0010  va_iou bg=0.992  floor=0.533  wall=0.478  score=0.505  28.8s
+ep  37/40  tr_loss=0.0005 va_loss=0.0016  va_iou bg=0.993  floor=0.482  wall=0.474  score=0.478  25.8s
+ep  38/40  tr_loss=0.0006 va_loss=0.0012  va_iou bg=0.992  floor=0.504  wall=0.474  score=0.489  25.8s
+ep  39/40  tr_loss=0.0006 va_loss=0.0010  va_iou bg=0.993  floor=0.562  wall=0.518  score=0.540  27.9s
+ep  40/40  tr_loss=0.0006 va_loss=0.0016  va_iou bg=0.992  floor=0.506  wall=0.521  score=0.514  26.1s
+
+Best score: 0.559. Outputs in data\9t\models\pit\unet_iso_cv5\fold4
+Inference grid: 47 x 47 = 2209 patches
+  inference done in 37.7s
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+done. outputs in data\9t\models\pit\unet_iso_cv5
+run record C:\Users\colto\Documents\GitHub\lidar_project\expansions\0_prerequisites\p1_splits_manifests\results\20261208_pit_iso_train_b1b282e

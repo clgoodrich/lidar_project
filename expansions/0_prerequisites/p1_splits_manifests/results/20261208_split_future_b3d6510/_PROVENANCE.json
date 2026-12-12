@@ -1,0 +1,39 @@
+{
+  "written": "2026-12-08T20:39:33",
+  "commit": "977f1f4ab6626401d4d99d024a73369ccf871d0f",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "C:\\Users\\colto\\miniconda3\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "argv": [
+    "expansions/0_prerequisites/p1_splits_manifests/src/_split_future_write_9t.py",
+    "--out-dir",
+    "data/9t/results/wp1_rescore/splits",
+    "--no-buffer"
+  ],
+  "params": {
+    "content_sha256": "0e53a4fd8175755ea50cbd80a8d2aef355105be3f29106d75970d385bb408c40"
+  },
+  "seeds": {},
+  "inputs": [
+    {
+      "path": "data/9t/derived/05/pit_dataset_manifest.csv",
+      "bytes": 38550,
+      "mtime": "2026-09-04T10:51:18",
+      "sha256": "d630805555309d25ad3cba5d3082668c5d1a0cddc1d68edc75eb0fd421eb27e3"
+    },
+    {
+      "path": "data/9t/derived/05/pad_dataset_manifest.csv",
+      "bytes": 68911,
+      "mtime": "2026-09-04T10:52:24",
+      "sha256": "2146c4a927ed6e47eb4476a8fa02f5c8e36f85528ae47e88d65a6ff5f161c999"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/9t/results/wp1_rescore/splits/cv_splits_future_9t_v1.json",
+      "bytes": 19445,
+      "mtime": "2026-12-08T20:39:33.589748",
+      "sha256": "e5fc74fe514e7c1ef5487f7835c5714f6b5497c0cf202b7123a3678a976b2fef"
+    }
+  ]
+}

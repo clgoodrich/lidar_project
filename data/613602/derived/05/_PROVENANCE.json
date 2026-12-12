@@ -1,0 +1,43 @@
+{
+  "builds": {
+    "613602_05:extras": {
+      "git_sha": "c046e33b7fbe0223a7f9fac6c13a5605d52326a2",
+      "git_dirty": true,
+      "built": "2026-12-10T15:54:02",
+      "argv": [
+        "notebooks/wellsight_v2/s1_build/_build_derivatives.py",
+        "--extras-only",
+        "--with-extras",
+        "--suffix",
+        "613602_05",
+        "--out-dir",
+        "data/613602/derived/05"
+      ],
+      "dem": "data\\613602\\derived\\05\\dem_613602_05.tif",
+      "res": 0.5,
+      "extras": [
+        "hydro",
+        "svf",
+        "geomorphons"
+      ],
+      "breach_dist_m": 50.0,
+      "breach_dist_cells": 100,
+      "breach_max_cost": 50.0,
+      "breach_min_dist": true,
+      "breach_flat_increment": 0.001,
+      "breach_fill": true,
+      "fill_fix_flats": false,
+      "geomorphons_search_cells": 50,
+      "geomorphons_threshold_deg": 1.0,
+      "geomorphons_forms": true,
+      "svf_r_m": 25.0,
+      "svf_dirs": 16,
+      "svf_openness_r": 25.0,
+      "svf_openness_r_all": 0.8329255818995763,
+      "svf_openness_r_concave": 0.9586691861826193,
+      "svf_concave_cells": 850550,
+      "svf_inner_margin_m": 100.0,
+      "wall_s": 174.8
+    }
+  }
+}

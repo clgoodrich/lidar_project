@@ -89,6 +89,41 @@ The post-proc row is a **point-level metric** (6 m centroid tolerance), val-tune
 and test-frozen. It was not part of the 07-27 reeval and is not row-comparable.
 See [[pit_optimize]].
 
+### WP1 re-score, pit and pad CV5, ann712: Hungarian matching, fold SD, block CIs, FP/km² (2026-12-08)
+
+Same OOF rasters and frozen F1/F2 cutoffs as the ann712 tables below. Only the scoring is new. Hungarian-optimal 1:1 matching gives exactly the same TP count as the greedy rule in every fold, at both IoU thresholds. 95% CI = block bootstrap over 375 m held-out blocks, B = 2000. Doc: `docs/iterations/wp1_stats_calibration_audit.md`.
+
+| task | cutoff | R@0.3 [95% CI] | fold SD | P@0.3 [95% CI] | R@0.5 | FP/km² (SD) | ground flagged |
+|---|---|---|---|---|---|---|---|
+| pit | F2 | 0.928 [0.905, 0.950] | 0.023 | 0.633 [0.580, 0.684] | 0.823 | 16.8 (5.0) | 0.13% |
+| pit | F1 | 0.861 [0.829, 0.892] | 0.045 | 0.686 [0.640, 0.731] | 0.700 | 12.2 (3.9) | 0.08% |
+| pad | F2 | 0.914 [0.898, 0.945] | 0.020 | 0.588 [0.546, 0.630] | 0.774 | 23.0 (3.9) | 9.91% |
+| pad | F1 | 0.888 [0.863, 0.923] | 0.051 | 0.597 [0.554, 0.635] | 0.749 | 21.5 (2.8) | 8.31% |
+
+**Correction, same day.** These are the original models, whose training windows could reach held-out ground, so the rows are optimistic. The pad F2 0.914 is a blob-clipping artifact; 0.912 (593/650) is right. Isolated rows follow.
+
+### WP1 leak-free models: original vs isolated sampler, pit and pad CV5, ann712 (2026-12-08)
+
+Isolated = every training window wholly inside training blocks, fold-local normalisation (pit: new run `data/9t/models/pit/unet_iso_cv5/`; pad: `data/9t/models/pad/unet_cv5_iso/`). F2 cutoff picked on inner val, greedy 1:1 at IoU 0.3, no blob clipping, block bootstrap B = 2000; paired difference uses the same resampled blocks for both. Script `notebooks/wellsight_v2/s5_eval/_wp1_rescore_pit_pad_9t.py`, outputs `data/9t/results/wp1_rescore/`.
+
+| task | models | R@0.3 [95% CI] | P@0.3 | FP/km² | isolated − original, R [95% CI] |
+|---|---|---|---|---|---|
+| pit | original | 0.928 [0.906, 0.950] | 0.633 | 16.8 | |
+| pit | **isolated** | **0.924 [0.904, 0.944]** | 0.656 | 15.1 | −0.004 [−0.023, +0.014] |
+| pad | original | 0.912 [0.887, 0.935] | 0.587 | 23.0 | |
+| pad | **isolated** | **0.891 [0.861, 0.918]** | 0.564 | 24.6 | −0.022 [−0.045, +0.003] |
+
+Tile 616591 (independent tile, 62 pits / 86 pads; `data/613590/results/tile616591/pit_pad_pr_metrics_tile616591.csv`), R@0.3:
+
+| task | models | single folds, mean (SD) | 5-fold ensemble | ensemble P@0.3 | ensemble AP@0.3 |
+|---|---|---|---|---|---|
+| pit | original | 0.961 (0.024) | 0.984 | 0.517 | 0.842 |
+| pit | isolated | 0.926 (0.052) | 0.952 | 0.546 | 0.844 |
+| pad | original | 0.863 (0.015) | 0.884 | 0.551 | 0.733 |
+| pad | isolated | 0.819 (0.033) | 0.826 | 0.555 | 0.686 |
+
+Use the isolated rows from now on. The leak cost pits almost nothing; pads lose about 2 points of recall on 9t and about 5 on Tile 616591.
+
 ### Threshold-free ranking, pit and pad CV5, ann712 — 2026-09-23
 
 **Use this table to compare models.** It needs no cutoff. Candidates are each fold's blobs at a proposal cutoff chosen for recall alone, leave-one-fold-out (on the other four folds' held-out blocks; inner val is not reproducible, see the write-up). They are ranked by score. AP is the area under the held-out precision-recall curve (VOC envelope). Brackets are the 95% block bootstrap. Full write-up: `docs/iterations/cv5_threshold_free_pr_and_calibration_pit_pad_9t.md`.

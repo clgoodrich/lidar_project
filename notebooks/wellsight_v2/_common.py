@@ -333,38 +333,12 @@ def make_profile(
         "tiled": tiled,
         "blockxsize": blocksize,
         "blockysize": blocksize,
+        "num_threads": "all_cpus",
     }
     if bigtiff:
         profile["BIGTIFF"] = "YES"
     return profile
 
-
-# def write_tif(
-#     path: Path,
-#     arr: np.ndarray,
-#     *,
-#     transform: Affine,
-#     crs: str | rasterio.crs.CRS,
-#     dtype: str | None = None,
-#     nodata: float | int | None = -9999.0,
-#     **extra: Any,
-# ) -> None:
-#     """Write a 2-D array as a single-band GeoTIFF with project-standard
-#     compression. Float arrays have NaNs replaced with ``nodata`` automatically.
-#     """
-#     if dtype is None:
-#         dtype = str(arr.dtype)
-#     out = arr.astype(dtype, copy=False)
-#     if dtype.startswith("float") and nodata is not None:
-#         out = np.where(np.isnan(out), nodata, out).astype(dtype, copy=False)
-#     profile = make_profile(
-#         width=out.shape[1], height=out.shape[0],
-#         transform=transform, crs=crs,
-#         dtype=dtype, nodata=nodata,
-#         **extra,
-#     )
-#     with rasterio.open(path, "w", **profile) as ds:
-#         ds.write(out, 1)
 
 def write_tif(
     path: Path,
@@ -416,35 +390,3 @@ def write_tif(
         with rasterio.open(path, "w", **profile) as ds:
             for b in range(3):
                 ds.write(out[:, :, b], b + 1)
-
-
-
-# def write_rgb_tif(
-#     path: Path,
-#     rgb: np.ndarray,
-#     *,
-#     transform: Affine,
-#     crs: str | rasterio.crs.CRS,
-#     **extra: Any,
-# ) -> None:
-#     """Write an ``(H, W, 3)`` uint8 array as a 3-band RGB GeoTIFF.
-#
-#     ``write_tif`` is single-band only (it ends in ``ds.write(arr, 1)``), and its
-#     default ``nodata=-9999`` is out of range for uint8, so colour products like
-#     the RRIM need this instead. Bands are written one at a time to avoid
-#     materialising a band-first copy of a full-tile array.
-#     """
-#     if rgb.ndim != 3 or rgb.shape[2] != 3:
-#         raise ValueError(f"expected an (H, W, 3) array, got {rgb.shape}")
-#     out = rgb.astype("uint8", copy=False)
-#     profile = make_profile(
-#         width=out.shape[1], height=out.shape[0],
-#         transform=transform, crs=crs,
-#         dtype="uint8", nodata=None, count=3, predictor=2,
-#         **extra,
-#     )
-#     # Without this QGIS opens the file as three grey bands instead of a colour image.
-#     profile["photometric"] = "RGB"
-#     with rasterio.open(path, "w", **profile) as ds:
-#         for b in range(3):
-#             ds.write(out[:, :, b], b + 1)

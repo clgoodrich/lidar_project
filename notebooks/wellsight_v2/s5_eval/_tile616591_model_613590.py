@@ -83,4 +83,5 @@ def main():
     (OUT / "summary_tile616591.json").write_text(json.dumps(summary, indent=2))
 
 
-main()
+if __name__ == "__main__":   # 2026-12-09: guard added; importing read_feats re-ran the whole script
+    main()

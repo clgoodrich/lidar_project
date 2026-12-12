@@ -1,0 +1,136 @@
+{
+  "splits": "data\\9t\\results\\wp1_rescore\\splits\\cv_splits_future_9t_v1.json",
+  "splits_sha256": "e5fc74fe514e7c1ef5487f7835c5714f6b5497c0cf202b7123a3678a976b2fef",
+  "buffer_m_by_task": {
+    "pit": 0.0,
+    "pad": 0.0
+  },
+  "buffer_source": "explicit --buffer-m",
+  "tasks": {
+    "pit": {
+      "0": {
+        "n_windows": 20000,
+        "patch_px": 256,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 43,
+        "historical_no_window": 0,
+        "historical_leaking": 4277,
+        "historical_share": 0.21385,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "1": {
+        "n_windows": 20000,
+        "patch_px": 256,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 44,
+        "historical_no_window": 0,
+        "historical_leaking": 4718,
+        "historical_share": 0.2359,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "2": {
+        "n_windows": 20000,
+        "patch_px": 256,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 39,
+        "historical_no_window": 0,
+        "historical_leaking": 3701,
+        "historical_share": 0.18505,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "3": {
+        "n_windows": 20000,
+        "patch_px": 256,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 41,
+        "historical_no_window": 0,
+        "historical_leaking": 4418,
+        "historical_share": 0.2209,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "4": {
+        "n_windows": 20000,
+        "patch_px": 256,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 40,
+        "historical_no_window": 0,
+        "historical_leaking": 4341,
+        "historical_share": 0.21705,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      }
+    },
+    "pad": {
+      "0": {
+        "n_windows": 20000,
+        "patch_px": 384,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 45,
+        "historical_no_window": 0,
+        "historical_leaking": 7274,
+        "historical_share": 0.3637,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "1": {
+        "n_windows": 20000,
+        "patch_px": 384,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 47,
+        "historical_no_window": 0,
+        "historical_leaking": 6275,
+        "historical_share": 0.31375,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "2": {
+        "n_windows": 20000,
+        "patch_px": 384,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 47,
+        "historical_no_window": 0,
+        "historical_leaking": 7017,
+        "historical_share": 0.35085,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "3": {
+        "n_windows": 20000,
+        "patch_px": 384,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 47,
+        "historical_no_window": 0,
+        "historical_leaking": 7072,
+        "historical_share": 0.3536,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      },
+      "4": {
+        "n_windows": 20000,
+        "patch_px": 384,
+        "buffer_m": 0.0,
+        "n_forbidden_blocks": 46,
+        "historical_no_window": 0,
+        "historical_leaking": 6662,
+        "historical_share": 0.3331,
+        "isolated_no_window": 0,
+        "isolated_leaking": 0,
+        "isolated_share": 0.0
+      }
+    }
+  },
+  "gate": "pass"
+}

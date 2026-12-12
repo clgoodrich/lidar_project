@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method - Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</title>
+<style>
+body{margin:0;background:#fbfaf7;color:#222;font:18px/1.6 Georgia,"Times New Roman",serif}
+.wrap{max-width:46rem;margin:0 auto;padding:1.5rem 1.2rem 3rem}
+header h1{font-size:1.55rem;line-height:1.3;margin:1rem 0 .3rem;font-weight:normal}
+header .by{margin:0;color:#555;font-size:.95rem}
+nav{margin:1rem 0 0;padding:.5rem 0;border-top:1px solid #bbb;border-bottom:1px solid #bbb;font-size:.95rem}
+nav a{color:#1F5FA8;margin-right:1.1rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+nav b{margin-right:1.1rem;font-weight:bold}
+a{color:#1F5FA8}
+h2{font-size:1.3rem;margin:2.4rem 0 .6rem;font-weight:bold}
+h3{font-size:1.05rem;margin:1.6rem 0 .4rem}
+figure{margin:1.3rem 0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #ccc}
+figcaption,.cap{font-size:.85rem;color:#555;margin:.4rem 0 0;font-family:Arial,Helvetica,sans-serif;line-height:1.45}
+.two{display:flex;gap:.6rem;align-items:center}
+.two a{flex:1} .two img{width:100%}
+table{border-collapse:collapse;margin:1rem 0 0;font-size:.9rem;font-family:Arial,Helvetica,sans-serif}
+td,th{border:1px solid #bbb;padding:.3rem .55rem;text-align:left;vertical-align:top}
+th{background:#eee}
+.pn{margin-top:2.5rem;font-size:.95rem;display:flex;justify-content:space-between}
+footer{margin-top:2rem;padding-top:.6rem;border-top:1px solid #bbb;font-size:.82rem;color:#666}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem 1rem;margin:1rem 0}
+.grid figure{margin:0} .grid figcaption{font-size:.78rem}
+@media(max-width:600px){.two{flex-direction:column}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Predicting orphaned oil and gas well sites from airborne lidar with machine learning in western Pennsylvania</h1>
+  <p class="by">Colton Goodrich, University of Houston, Cullen College of Engineering, and the National Center for Airborne Laser Mapping (NCALM)</p>
+</header>
+<nav><a href="index.html">Background</a><b>Method</b><a href="results.html">Results</a><a href="limits.html">Limits and conclusions</a><a href="references.html">References</a><a href="agu_poster_lidar_wells.pdf">AGU poster</a></nav>
+
+<h2 id="pipeline">Pipeline overview</h2>
+<figure>
+  <a href="img/method_pipeline.png"><img src="img/method_pipeline.png" alt="Flowchart of the processing pipeline from bare-earth lidar to candidate outlines."></a>
+  <figcaption>Figure 1. Processing pipeline, from lidar to candidate outlines.</figcaption>
+</figure>
+
+<p>Here is how the whole workflow runs: we start with 0.5 m bare-earth lidar, build seven terrain layers, and draw pit, pad, and road labels by hand. We split the block by area rather than by individual feature, train a U-Net for each feature type across five folds, and use a probability cutoff to turn predictions into candidate outlines, holding Tile 616591 back until the very end.</p>
+
+<h2 id="derivatives">Step 1: terrain derivatives</h2>
+<figure>
+  <a href="img/method_terrain_eleven.jpg"><img src="img/method_terrain_eleven.jpg" alt="Eleven terrain derivative views of one hillside, with blue borders marking the seven U-Net inputs."></a>
+  <figcaption>Figure 2. Eleven views of one hillside. Blue borders mark the seven layers fed to the U-Net. These panels were drawn from 1 m layers, so local relief reads 5 and 25 m and roughness uses a 5-cell window. The model reads 0.5 m layers: local relief 2.5 and 12.5 m, roughness 11 cells.</figcaption>
+</figure>
+
+<p>A derivative asks one question about the shape of the ground at every cell and draws the answer as an image. No single one separates a pit from everything else, so the model reads seven at once. Each is shown below on the same small window of the training block (scale bar 50 m), with the question it answers.</p>
+
+<div class="grid">
+  <figure><a href="img/method_layer_slope.png"><img src="img/method_layer_slope.png" alt="Slope layer showing flat ground dark and steep walls bright."></a><figcaption><b>Slope.</b> How steep is it? Flat is dark, steep is bright. A pit is a flat floor ringed by steep walls, so it shows as a bright ring around a dark center.</figcaption></figure>
+  <figure><a href="img/method_layer_roughness.png"><img src="img/method_layer_roughness.png" alt="Roughness layer computed over an 11 by 11 cell window."></a><figcaption><b>Roughness.</b> Is it bumpy? How much the height varies over a short distance: the standard deviation in an 11 by 11 cell window. A silted pit floor is smooth.</figcaption></figure>
+  <figure><a href="img/method_layer_tpi.png"><img src="img/method_layer_tpi.png" alt="Topographic position index layer highlighting ridges and hollows."></a><figcaption><b>Topographic position (TPI).</b> Is it higher or lower than its neighbors? (Weiss, 2001). Ridges are positive, hollows negative; a pit is a small patch of strong negative.</figcaption></figure>
+  <figure><a href="img/method_layer_lrm.png"><img src="img/method_layer_lrm.png" alt="Local relief model layer isolating small human-made earthworks."></a><figcaption><b>Local relief (LRM).</b> Are there odd bumps? The panel title's 25 is the window in cells, so 12.5 m. The ground minus a smoothed copy of itself (Hesse, 2010). Hills cancel and the small man-made stuff is left.</figcaption></figure>
+  <figure><a href="img/method_layer_openness_pos.png"><img src="img/method_layer_openness_pos.png" alt="Positive openness layer high on ridges and low in ditches."></a><figcaption><b>Positive openness.</b> Does it stick out? How much sky a point can see (Yokoyama et al., 2002). High on ridges, low in ditches.</figcaption></figure>
+  <figure><a href="img/method_layer_openness_neg.png"><img src="img/method_layer_openness_neg.png" alt="Negative openness layer emphasizing enclosed pits."></a><figcaption><b>Negative openness.</b> Is it down inside something? How enclosed a point is. Standing in a pit, most of the view is blocked. The single most useful layer for pits.</figcaption></figure>
+  <figure><a href="img/method_layer_hillshade.png"><img src="img/method_layer_hillshade.png" alt="Hillshade rendering illuminated from a fixed sun angle."></a><figcaption><b>Hillshade.</b> What if a sun shone on it? Shadows from a fake sun. Easy for the eye, though it depends on sun angle and is not given to the model.</figcaption></figure>
+  <figure><a href="img/method_layer_rrim.jpg"><img src="img/method_layer_rrim.jpg" alt="Red relief image map encoding slope in red and openness in brightness."></a><figcaption><b>Red relief image map (RRIM).</b> Shape without a fake sun (Chiba et al., 2008). Red is slope, brightness is openness.</figcaption></figure>
+</div>
+
+<p>Most maps on this site are red relief image maps, so here is how they work. Hillshade invents a sun direction, so anything lined up with that direction washes out. The RRIM uses no sun. It puts slope in as red and the difference between positive and negative openness in as brightness, so shape reads the same from every direction (Chiba et al., 2008). Teal is a dip (a valley, road bed, or pit floor), bright yellow-white is a rim or ridge, gray is flat, and red is steep.</p>
+
+<p>Why red? It has a long, obvious ramp from white to full color, and Chiba found it gave the strongest 3D impression. Slope (how red) and shape (how bright) stay separate to the eye, and red sits cleanly on top of ordinary topographic maps.</p>
+
+<figure>
+  <a href="img/method_rrim_recipe.jpg"><img src="img/method_rrim_recipe.jpg" alt="Diagram showing positive and negative openness differenced for brightness and combined with slope in red."></a>
+  <figcaption>Figure 3. How a red relief image map is built: positive and negative openness are differenced for brightness, and slope is added as red.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/method_seven_channels_one_pit.png"><img src="img/method_seven_channels_one_pit.png" alt="Seven U-Net input layers shown side by side around a single pit."></a>
+  <figcaption>Figure 4. The seven input layers around one pit: local relief with 12.5 m and 2.5 m windows (labeled 25 and 5, the window in cells), slope, topographic position, positive and negative openness, and roughness.</figcaption>
+</figure>
+
+<p>Most window sizes start from the literature: TPI radii of 5, 15, and 25 m (Weiss, 2001; De Reu et al., 2013), local relief windows of 5 to 51 cells (Hesse, 2010), and a 25 m openness radius (Yokoyama et al., 2002). The 11 by 11 roughness window is our own choice.</p>
+
+<table>
+  <tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+  <tr><td>DEM cell size</td><td>0.5 m</td><td>Hesse (2010); Doneus (2013)</td></tr>
+  <tr><td>TPI radii</td><td>5 / 15 / 25 m</td><td>Weiss (2001); De Reu et al. (2013)</td></tr>
+  <tr><td>Local relief windows</td><td>5 to 51 cells</td><td>Hesse (2010); Bofinger et al. (2006)</td></tr>
+  <tr><td>Roughness window</td><td>11 &times; 11 cells</td><td>Our choice</td></tr>
+  <tr><td>Openness radius</td><td>25 m</td><td>Yokoyama et al. (2002)</td></tr>
+</table>
+<p class="cap">Table 1. Layer settings and where each came from.</p>
+
+<h2 id="labels">Why we drew our own labels</h2>
+<figure>
+  <a href="img/method_dep_records_rrim.jpg"><img src="img/method_dep_records_rrim.jpg" alt="Red relief image map with blue dots for DEP well records and two yellow dashed rings showing records with no nearby pit." style="max-width:36rem"></a>
+  <figcaption>Figure 5. DEP well records (blue dots) on a red relief image map from bare-earth lidar. The two yellow dashed rings mark records with no pit within 50 m.</figcaption>
+</figure>
+
+<p>The obvious answer key would be the state's well list, but it doesn't work here. Where older wells are out of place, the usual culprit is georeferencing error from fitting large historic paper maps to the ground. Some records have no pit under them at all, and plenty of clear pits have no record.</p>
+
+<p>A model trained on those points would just learn to reproduce bad coordinates, so every label was drawn by hand on the lidar instead.</p>
+
+<figure>
+  <a href="img/method_dep_offsets_hillshade.jpg"><img src="img/method_dep_offsets_hillshade.jpg" alt="Close-up hillshade comparing red DEP well coordinates with white stars on visible pits." style="max-width:34rem"></a>
+  <figcaption>Figure 6. A closer look on hillshade: DEP well records (red dots) and the pits we could see (white stars). Many dots sit off the pits, and some pits have no dot.</figcaption>
+</figure>
+
+<p>One terrain layer is not enough either. Local relief and topographic position on their own also light up natural hollows, which is why the model reads seven.</p>
+
+<h2 id="drawn">What we drew by hand</h2>
+<figure>
+  <a href="img/method_label_overview.jpg"><img src="img/method_label_overview.jpg" alt="Red relief image map of a 1.2 km window in the training block overlaid with hand-drawn pits, pads, roads, and drainage." style="max-width:36rem"></a>
+  <figcaption>Figure 7. Hand-drawn pits, pads, roads, and drainage on the red relief image map, a 1.2 km window of the 4.5 km training block.</figcaption>
+</figure>
+
+<p>Here is each layer on its own, along with the totals for the full training block. Each map shows a window of it.</p>
+
+<div class="grid">
+  <figure><a href="img/method_drawn_roads.jpg"><img src="img/method_drawn_roads.jpg" alt="Hand-drawn roads and non-road negative lines on the training block window."></a><figcaption><b>Roads.</b> 206.1 km in the training block, 1,358 lines, median 106 m and mean 152 m long. Plus 61 lines (7.0 km) drawn as <i>not</i> road: things that look like roads and are not, so the model learns to reject them.</figcaption></figure>
+  <figure><a href="img/method_drawn_drainage.jpg"><img src="img/method_drawn_drainage.jpg" alt="Hand-drawn drainage lines and streams on the training block window."></a><figcaption><b>Drainage.</b> 45.0 km, training block only. 594 lines cut into 1,791 training segments (median 21 m): 27.5 km stream, 1.9 km short channels, and 15.6 km unlabeled. Not a target, because from above a ditch looks like a road and the road model kept mixing them up.</figcaption></figure>
+  <figure><a href="img/method_drawn_pads.jpg"><img src="img/method_drawn_pads.jpg" alt="Hand-drawn well pad polygons on the training block window."></a><figcaption><b>Pads.</b> 650 pads, 1.15 km&sup2; in total. Median 1,645 m&sup2; (about 40 m on a side), mean 1,771 m&sup2;; the middle 80% fall between 1,029 and 2,614 m&sup2;.</figcaption></figure>
+  <figure><a href="img/method_drawn_pit_rims.jpg"><img src="img/method_drawn_pit_rims.jpg" alt="Hand-drawn outer pit rim outlines on the training block window."></a><figcaption><b>Pit rims (outside).</b> 506 outlines, 96,600 m&sup2;. Median 183 m&sup2;, mean 191 m&sup2;; middle 80% between 121 and 267 m&sup2;. 503 pair with a floor, giving 81,500 m&sup2; of measurable wall.</figcaption></figure>
+  <figure><a href="img/method_drawn_pit_floors.jpg"><img src="img/method_drawn_pit_floors.jpg" alt="Hand-drawn inner pit floor polygons on the training block window."></a><figcaption><b>Pit floors (inside).</b> 503 floors, 14,700 m&sup2;. Median 26 m&sup2;, mean 29 m&sup2;; middle 80% between 14 and 47 m&sup2;. A floor is only 15% of its rim's area; the rest is wall.</figcaption></figure>
+  <figure><a href="img/method_rim_floor_matching.png"><img src="img/method_rim_floor_matching.png" alt="Diagram showing overlap matching between outer pit rims and inner pit floors."></a><figcaption><b>Matching rims to floors.</b> Each pit was drawn twice, and nothing linked the two drawings. Code paired each floor with the rim it overlaps most: 503 floors and 506 rims gave 503 pairs, leaving 4 rims with no floor.</figcaption></figure>
+</div>
+
+<p>Rim and floor are drawn as separate layers because they look completely different to the laser: one is flat and the other is sloped. The wall between them is where most of the shape information is.</p>
+
+<h2 id="morphology">Measured pit morphology</h2>
+<figure>
+  <a href="img/method_pit_cross_section.png"><img src="img/method_pit_cross_section.png" alt="True-scale cross-section of the median pit."></a>
+  <figcaption>Figure 8. Cross-section of the median pit, true scale.</figcaption>
+</figure>
+
+<figure>
+  <a href="img/method_pit_plan.png"><img src="img/method_pit_plan.png" alt="Top-down view of the median pit showing outer rim in blue and floor in orange." style="max-width:34rem"></a>
+  <figcaption>Figure 9. The median pit from above. Blue: outer rim. Orange: floor.</figcaption>
+</figure>
+
+<p>Measured over the 503 pits that have both a rim and a floor, the median pit is 0.54 m deep, 15.3 m across the rim, and 5.8 m across the floor. That is half a meter of depth spread over fifteen meters, so a pit is a shallow dish, not a hole. That is why cell size and vertical accuracy matter so much, and why the model learns the floor and the wall as two separate classes.</p>
+
+<p>What are these pits? Our working hypothesis is that many are reserve (slush or mud) pits dug beside a well, or collapsed cellars, rather than the open well itself. We have not checked this on the ground.</p>
+
+<h2 id="split">Preprocessing: the spatial block split</h2>
+<figure>
+  <a href="img/method_block_split.png"><img src="img/method_block_split.png" alt="Training block grid of 375 m squares assigned whole to train, validation, test, or unused." style="max-width:32rem"></a>
+  <figcaption>Figure 10. The training block cut into 375 m squares. Each square is assigned whole to train, validation, test, or unused.</figcaption>
+</figure>
+
+<p>The training block is cut into a 12 by 12 grid of 375 m squares. Whole squares go to training, validation, or testing, so individual pits are never split.</p>
+
+<p>If we split pit by pit, a training pit could sit 30 m from a test pit on the same hillside in the same terrain. The model would be recognizing the hillside, and the score would look great and mean nothing.</p>
+
+<p>To score every feature, the squares are dealt into five groups and five models are trained. Each one trains on three groups, uses one to pick when to stop and where to set the cutoff, and is scored on the last, so every pit is scored once by a model that never saw it. Pits, pads, and roads share the same squares, so no square is test ground for one and training ground for another.</p>
+
+<figure>
+  <a href="img/method_cv_folds.png"><img src="img/method_cv_folds.png" alt="Five small maps showing the held-out blue test squares for each cross-validation fold."></a>
+  <figcaption>Figure 11. The five held-out sets of squares. Blue squares are the test blocks of each fold.</figcaption>
+</figure>
+
+<h2 id="network">Model building: the network</h2>
+<figure>
+  <a href="img/method_unet.png"><img src="img/method_unet.png" alt="U-Net architecture diagram taking seven terrain layers and outputting background, pit floor, and pit wall." style="max-width:40rem"></a>
+  <figcaption>Figure 12. U-Net: seven terrain layers in, three classes out (background, pit floor, pit wall).</figcaption>
+</figure>
+
+<p>We use a standard U-Net (Ronneberger et al., 2015). Seven terrain layers go in, and for every half-meter cell the model returns a probability for each class. It is U-shaped because it zooms out to see a hollow in context on a hillside, then zooms back in to place the edge cleanly.</p>
+
+<p>Pits cover about 0.2% of the ground, so a model that says "no pit" everywhere is 99.8% correct and useless. Focal loss (Lin et al., 2017) fixes that: it weights background at 0.05 against 0.475 each for floor and wall, and spends most of its effort on the hard cells near pit edges.</p>
+
+<p>Training uses 128 m patches (256 cells) around drawn pits. Each patch center is shifted by up to 30 m so the pit is not always in the middle, and shifted patches are clipped so they cannot reach into a held-out square.</p>
+
+<p>The network works in levels. The top level holds 32 filtered copies of the image (channels), and each level down doubles that (32, 64, 128, 256) while halving the image size before climbing back up.</p>
+
+<h2 id="output">What the model outputs, and committing to an answer</h2>
+<figure>
+  <div class="two">
+    <a href="img/method_pit_probability.jpg"><img src="img/method_pit_probability.jpg" alt="Pit-floor probability map shaded from white at 0 to dark blue at 1."></a>
+    <a href="img/method_pit_argmax.jpg"><img src="img/method_pit_argmax.jpg" alt="Thresholded pit classification map with floors in yellow and walls in cyan."></a>
+  </div>
+  <figcaption>Figure 13. Left: pit-floor probability for every half-meter cell, 0 (white) to 1 (dark blue). Right: what the model commits to, floor in yellow and wall in cyan.</figcaption>
+</figure>
+
+<p>The model doesn't just hand back a yes or no; it gives every half-meter cell a probability from 0 to 1, where 0.9 means it's confident and 0.1 means it barely sees anything. That is much more useful than a hard verdict, because you can decide how cautious to be afterward.</p>
+
+<p>A cutoff turns those probabilities into outlines. Lower it and you catch more real pits along with more junk; raise it and the map gets cleaner, but you miss fainter sites. The right cutoff depends on what you plan to do next. We pick ours on the validation squares using the F2 score, which cares more about catching real features than avoiding extra flags.</p>
+
+<div class="pn"><span>&larr; <a href="index.html">Background</a></span><span><a href="results.html">Results</a> &rarr;</span></div>
+<footer>Features shown are candidates, not confirmed wells. Lidar from USGS 3DEP; well records from Pennsylvania DEP.</footer>
+</div>
+</body>
+</html>

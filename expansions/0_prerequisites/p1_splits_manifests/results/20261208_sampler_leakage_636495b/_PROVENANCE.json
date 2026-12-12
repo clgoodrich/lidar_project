@@ -1,0 +1,36 @@
+{
+  "written": "2026-12-08T20:42:02",
+  "commit": "977f1f4ab6626401d4d99d024a73369ccf871d0f",
+  "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 16:37:03) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "C:\\Users\\colto\\miniconda3\\python.exe",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "argv": [
+    "expansions/0_prerequisites/p1_splits_manifests/src/_split_sampler_leakage_9t.py",
+    "--splits",
+    "data/9t/results/wp1_rescore/splits/cv_splits_future_9t_v1.json",
+    "--buffer-m",
+    "0",
+    "--n",
+    "20000",
+    "--out-dir",
+    "data/9t/results/wp1_rescore/splits"
+  ],
+  "params": {},
+  "seeds": {},
+  "inputs": [
+    {
+      "path": "data/9t/results/wp1_rescore/splits/cv_splits_future_9t_v1.json",
+      "bytes": 19445,
+      "mtime": "2026-12-08T20:39:33.589748",
+      "sha256": "e5fc74fe514e7c1ef5487f7835c5714f6b5497c0cf202b7123a3678a976b2fef"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "data/9t/results/wp1_rescore/splits/sampler_leakage_test_9t.json",
+      "bytes": 3837,
+      "mtime": "2026-12-08T20:42:02.140040",
+      "sha256": "79410f869ae2ffe7c3fa22bc1a4d0cf904572bc9fcaa6771be771a6c37514723"
+    }
+  ]
+}

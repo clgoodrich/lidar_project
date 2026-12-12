@@ -1,0 +1,59 @@
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:35: RuntimeWarning: Could not detect GDAL data files.  Set GDAL_DATA environment variable to the correct path.
+  _init_gdal_data()
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+pit original 0 f1 thr 0.55 pred 133 gt 103
+pit original 0 f2 thr 0.35 pred 171 gt 103
+pit original 1 f1 thr 0.60 pred 109 gt 100
+pit original 1 f2 thr 0.45 pred 125 gt 100
+pit original 2 f1 thr 0.45 pred 140 gt 99
+pit original 2 f2 thr 0.45 pred 140 gt 99
+pit original 3 f1 thr 0.60 pred 125 gt 100
+pit original 3 f2 thr 0.40 pred 157 gt 100
+pit original 4 f1 thr 0.50 pred 124 gt 101
+pit original 4 f2 thr 0.40 pred 145 gt 101
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+pit isolated 0 f1 thr 0.55 pred 129 gt 103
+pit isolated 0 f2 thr 0.30 pred 170 gt 103
+pit isolated 1 f1 thr 0.65 pred 118 gt 100
+pit isolated 1 f2 thr 0.50 pred 136 gt 100
+pit isolated 2 f1 thr 0.55 pred 116 gt 99
+pit isolated 2 f2 thr 0.55 pred 116 gt 99
+pit isolated 3 f1 thr 0.45 pred 121 gt 100
+pit isolated 3 f2 thr 0.30 pred 151 gt 100
+pit isolated 4 f1 thr 0.40 pred 130 gt 101
+pit isolated 4 f2 thr 0.35 pred 136 gt 101
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+pad original 0 f1 thr 0.60 pred 177 gt 130
+pad original 0 f2 thr 0.55 pred 179 gt 130
+pad original 1 f1 thr 0.55 pred 202 gt 129
+pad original 1 f2 thr 0.55 pred 202 gt 129
+pad original 2 f1 thr 0.55 pred 209 gt 129
+pad original 2 f2 thr 0.55 pred 209 gt 129
+pad original 3 f1 thr 0.65 pred 180 gt 132
+pad original 3 f2 thr 0.50 pred 221 gt 132
+pad original 4 f1 thr 0.55 pred 199 gt 130
+pad original 4 f2 thr 0.55 pred 199 gt 130
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\core.py:130: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_list_layers(get_vsi_path_or_buffer(path_or_buffer))
+C:\Users\colto\miniconda3\Lib\site-packages\pyogrio\raw.py:198: RuntimeWarning: This version of GeoPackage user_version=0x000028A0 (10400, v1.4.0) on 'C:\Users\colto\Documents\GitHub\lidar_project\qgis\annotations\annotations_proj.gpkg' may only be partially supported
+  return ogr_read(
+pad isolated 0 f1 thr 0.55 pred 170 gt 130
+pad isolated 0 f2 thr 0.50 pred 184 gt 130
+pad isolated 1 f1 thr 0.60 pred 194 gt 129
+pad isolated 1 f2 thr 0.50 pred 211 gt 129
+pad isolated 2 f1 thr 0.60 pred 207 gt 129
+pad isolated 2 f2 thr 0.60 pred 207 gt 129
+pad isolated 3 f1 thr 0.65 pred 184 gt 132
+pad isolated 3 f2 thr 0.55 pred 207 gt 132
+pad isolated 4 f1 thr 0.50 pred 203 gt 130
+pad isolated 4 f2 thr 0.45 pred 217 gt 130
+wrote C:\Users\colto\Documents\GitHub\lidar_project\data\9t\results\wp1_rescore

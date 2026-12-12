@@ -1,0 +1,214 @@
+{
+  "note": "frozen 9t 0.5 m training inputs; band order = CHANNELS",
+  "channels": [
+    "lrm_25",
+    "lrm_5",
+    "slope",
+    "tpi_05",
+    "openness_pos",
+    "openness_neg",
+    "roughness_11"
+  ],
+  "rasters": {
+    "lrm_25": {
+      "file": "data/9t/derived/05/lrm_25_9t_05.tif",
+      "sha256": "a952d703746de11bf2eab0cd5a23b36fbdc716a613845c6305533b66e1f0effc",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 0.00012181614588985822,
+      "sd": 0.15664583263887955,
+      "p01": -0.4998779296875,
+      "p50": -0.001678466796875,
+      "p99": 0.483123779296875
+    },
+    "lrm_5": {
+      "file": "data/9t/derived/05/lrm_5_9t_05.tif",
+      "sha256": "3d2b088517af2ab448224381268288e9dcbc2da060b881096b947f7ecf7776bd",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 2.184730974187248e-06,
+      "sd": 0.03189783780877298,
+      "p01": -0.084869384765625,
+      "p50": -0.00189208984375,
+      "p99": 0.1072998046875
+    },
+    "slope": {
+      "file": "data/9t/derived/05/slope_9t_05.tif",
+      "sha256": "015a0aa8544cf1b523cc1ec9ce3987109923e7694484cdbe6ad1adb3029dfb27",
+      "crs": "COMPD_CS[\"NAD83(2011) / UTM zone 17N + NAVD88 height - Geoid12B (m)\",PROJCS[\"NAD83(2011) / UTM zone 17N\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-81],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6346\"]],VERT_CS[\"NAVD88 height\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"5703\"]]]",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 9.13016915732513,
+      "sd": 7.091283542299178,
+      "p01": 0.6869853138923645,
+      "p50": 7.202296495437622,
+      "p99": 33.75564655303947
+    },
+    "tpi_05": {
+      "file": "data/9t/derived/05/tpi_05_9t_05.tif",
+      "sha256": "b7d472183cbce385ee8e1c4d198b289cf096169439cc70aa5ad788a76665fd7e",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 5.641118446289445e-05,
+      "sd": 0.11688160704158712,
+      "p01": -0.3590109252929672,
+      "p50": -0.003326416015625,
+      "p99": 0.377655029296875
+    },
+    "openness_pos": {
+      "file": "data/9t/derived/05/openness_pos_9t_05.tif",
+      "sha256": "266211014d49724ba9db0f6e27c294ab97ef3ea5d1b9eacae36cebae1723a3bf",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 87.17502094927079,
+      "sd": 2.365387657757691,
+      "p01": 77.95841819763184,
+      "p50": 87.8546142578125,
+      "p99": 90.0058822631836
+    },
+    "openness_neg": {
+      "file": "data/9t/derived/05/openness_neg_9t_05.tif",
+      "sha256": "404c61db48f85f7d3a8c1a15e61bce87ff8b975a27c152cc5a4b08ea2b734d0b",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 87.31354435360473,
+      "sd": 2.3971801725078175,
+      "p01": 78.30322265625,
+      "p50": 88.00434112548828,
+      "p99": 90.10662078857422
+    },
+    "roughness_11": {
+      "file": "data/9t/derived/05/roughness_11_9t_05.tif",
+      "sha256": "c28a8f14f187b21cbc8f94702014a79455f8e323f342215fbc71d16a734f1a41",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0001,
+      "mean": 0.2400737893393341,
+      "sd": 0.20341565899837113,
+      "p01": 0.0,
+      "p50": 0.18257419764995575,
+      "p99": 0.9574271440505981
+    },
+    "dem": {
+      "file": "data/9t/derived/05/dem_9t_05.tif",
+      "sha256": "1dc6c96a5fd628dc5bc71a86f5ad3f8a068737558cbce1e4c9e2665d81a5ef7d",
+      "crs": "EPSG:6346",
+      "transform": [
+        0.5,
+        0.0,
+        619500.0,
+        0.0,
+        -0.5,
+        4597500.0
+      ],
+      "shape": [
+        9000,
+        9000
+      ],
+      "dtype": "float32",
+      "nodata": -9999.0,
+      "nan_pct": 0.0,
+      "mean": 454.6241176252854,
+      "sd": 33.929943100287915,
+      "p01": 352.5059814453125,
+      "p50": 463.2373962402344,
+      "p99": 498.2776794433594
+    }
+  }
+}
