@@ -150,7 +150,7 @@ def main():
     else:
         commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         changed = subprocess.run(["git", "status", "--porcelain", "--"] + [s for _, s in SOURCES], cwd=ROOT,
-                                 capture_output=True, text=True).stdout.strip()
+                                 capture_output=True, text=True).stdout.rstrip()  # rstrip: lstrip ate the first status column, so l[3:] lost a letter
         dirty = (" plus uncommitted changes in: " + ", ".join(f"`{l[3:]}`" for l in changed.splitlines())) if changed else ""
         out = OUT
     parts = [HEAD.format(date=dt.date.today().isoformat(), commit=commit, dirty=dirty)]

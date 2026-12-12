@@ -1,6 +1,6 @@
 # WellSight detection pipeline: from terrain rasters to scored detections
 
-Generated 2026-12-09 by `tools/build_detection_handoff.py` from git commit `c046e33` plus uncommitted changes in: `xpansions/0_prerequisites/p1_splits_manifests/src/_pit_unet_iso_train_9t.py`, `notebooks/wellsight_v2/s5_eval/_tile616591_model_613590.py`, `notebooks/wellsight_v2/s5_eval/_tile616591_pr_613590.py`, `notebooks/wellsight_v2/s5_eval/_wp1_rescore_pit_pad_9t.py`. **Do not edit by hand**; re-run the builder.
+Generated 2026-12-12 by `tools/build_detection_handoff.py` from git commit `47ab50f3`. **Do not edit by hand**; re-run the builder.
 Companion to `docs/handoff/lidar_laz_to_rrim_pipeline.md` (download → DEM → derivatives → RRIM). Code sections at the end are
 verbatim copies of the scripts the project runs. Written for an outside agent to review.
 
@@ -2167,7 +2167,7 @@ def predict_array(
 ```
 
 ### D2. Shared helpers (v2): paths, layers, I/O
-`notebooks/wellsight_v2/_common.py` (450 lines, sha1 b14c1258ac)
+`notebooks/wellsight_v2/_common.py` (392 lines, sha1 1ff085b8fb)
 
 ```python
 """Shared utilities for active WellSight scripts.
@@ -2505,38 +2505,12 @@ def make_profile(
         "tiled": tiled,
         "blockxsize": blocksize,
         "blockysize": blocksize,
+        "num_threads": "all_cpus",
     }
     if bigtiff:
         profile["BIGTIFF"] = "YES"
     return profile
 
-
-# def write_tif(
-#     path: Path,
-#     arr: np.ndarray,
-#     *,
-#     transform: Affine,
-#     crs: str | rasterio.crs.CRS,
-#     dtype: str | None = None,
-#     nodata: float | int | None = -9999.0,
-#     **extra: Any,
-# ) -> None:
-#     """Write a 2-D array as a single-band GeoTIFF with project-standard
-#     compression. Float arrays have NaNs replaced with ``nodata`` automatically.
-#     """
-#     if dtype is None:
-#         dtype = str(arr.dtype)
-#     out = arr.astype(dtype, copy=False)
-#     if dtype.startswith("float") and nodata is not None:
-#         out = np.where(np.isnan(out), nodata, out).astype(dtype, copy=False)
-#     profile = make_profile(
-#         width=out.shape[1], height=out.shape[0],
-#         transform=transform, crs=crs,
-#         dtype=dtype, nodata=nodata,
-#         **extra,
-#     )
-#     with rasterio.open(path, "w", **profile) as ds:
-#         ds.write(out, 1)
 
 def write_tif(
     path: Path,
@@ -2588,38 +2562,6 @@ def write_tif(
         with rasterio.open(path, "w", **profile) as ds:
             for b in range(3):
                 ds.write(out[:, :, b], b + 1)
-
-
-
-# def write_rgb_tif(
-#     path: Path,
-#     rgb: np.ndarray,
-#     *,
-#     transform: Affine,
-#     crs: str | rasterio.crs.CRS,
-#     **extra: Any,
-# ) -> None:
-#     """Write an ``(H, W, 3)`` uint8 array as a 3-band RGB GeoTIFF.
-#
-#     ``write_tif`` is single-band only (it ends in ``ds.write(arr, 1)``), and its
-#     default ``nodata=-9999`` is out of range for uint8, so colour products like
-#     the RRIM need this instead. Bands are written one at a time to avoid
-#     materialising a band-first copy of a full-tile array.
-#     """
-#     if rgb.ndim != 3 or rgb.shape[2] != 3:
-#         raise ValueError(f"expected an (H, W, 3) array, got {rgb.shape}")
-#     out = rgb.astype("uint8", copy=False)
-#     profile = make_profile(
-#         width=out.shape[1], height=out.shape[0],
-#         transform=transform, crs=crs,
-#         dtype="uint8", nodata=None, count=3, predictor=2,
-#         **extra,
-#     )
-#     # Without this QGIS opens the file as three grey bands instead of a colour image.
-#     profile["photometric"] = "RGB"
-#     with rasterio.open(path, "w", **profile) as ds:
-#         for b in range(3):
-#             ds.write(out[:, :, b], b + 1)
 ```
 
 ### E1. Pit trainer, original 5-fold CV (constants imported by E2)

@@ -1,6 +1,6 @@
 # WellSight lidar pipeline: from `.laz` download to RRIM
 
-Generated 2026-12-09 by `tools/build_laz_rrim_handoff.py` from git commit `c046e33` plus uncommitted changes in: `otebooks/wellsight/fetch/_fetch_pa_laz.py`, `notebooks/wellsight_v2/_common.py`, `notebooks/wellsight_v2/s1_build/_build_derivatives.py`, `notebooks/wellsight_v2/s1_build/_make_rrim.py`, `notebooks/wellsight_v2/s1_build/_run_lidar_to_rrim.py`, `tools/fetch_lidar_aws_pa.py`. **Do not edit by hand**; re-run the builder.
+Generated 2026-12-12 by `tools/build_laz_rrim_handoff.py` from git commit `47ab50f3`. **Do not edit by hand**; re-run the builder.
 Written for an outside agent to review. The code sections at the end are verbatim copies of the scripts the project runs.
 
 ## 0. What this pipeline is for
@@ -889,7 +889,7 @@ def write_tif(
 ```
 
 ### 3. LAZ -> DEM, DSM, CHM and the derivative stack (incl. openness)
-`notebooks/wellsight_v2/s1_build/_build_derivatives.py` (1052 lines, sha1 4d0b33d7c0)
+`notebooks/wellsight_v2/s1_build/_build_derivatives.py` (1066 lines, sha1 669c888e10)
 
 ```python
 """Generic LAZ -> derivative-stack builder.
@@ -945,7 +945,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import matplotlib
@@ -1590,8 +1590,9 @@ def build_extras(extras, dem: np.ndarray, *, out, res, transform, crs,
                            *args, "-v=false", "--compress_rasters=False"]
                     if tool_name == "breach_depressions_least_cost":
                         cmd.append("--max_procs=1")   # threaded breaching is not repeatable
-                    return subprocess.run(cmd, cwd=self.exe_path,
-                                          capture_output=True).returncode
+                    r = subprocess.run(cmd, cwd=self.exe_path, capture_output=True)
+                    self.last_output = (r.stdout + r.stderr).decode("utf8", "replace")
+                    return r.returncode
 
             # Plain uncompressed input: WBT does not read every GeoTIFF predictor.
             prof = make_profile(width=dem.shape[1], height=dem.shape[0], transform=transform,
@@ -1608,7 +1609,8 @@ def build_extras(extras, dem: np.ndarray, *, out, res, transform, crs,
                 dst = td / f"{name}.tif"
                 rc = getattr(wbt, tool)(str(dem_in), str(dst), **kw)
                 if rc != 0 or not dst.exists():
-                    raise RuntimeError(f"WhiteboxTools {name} failed (rc={rc})")
+                    raise RuntimeError(f"WhiteboxTools {name} failed (rc={rc})\n"
+                                       f"{getattr(wbt, 'last_output', '').strip()[-800:]}")
                 return read_tif(dst)
 
         t0 = time.time()
@@ -1636,21 +1638,33 @@ def build_extras(extras, dem: np.ndarray, *, out, res, transform, crs,
                         geomorphons_threshold_deg=GEOMORPH_FLAT_DEG,
                         geomorphons_forms=True)
 
-        if jobs:                                   # independent processes: run together
-            with ThreadPoolExecutor(len(jobs)) as pool:
-                done = {name: pool.submit(run, tool, name, **kw)
-                        for name, (tool, kw) in jobs.items()}
-                got = {name: f.result() for name, f in done.items()}
-            if "breached" in got:
-                save("dem_breached", got["breached"])
-                save("dem_filled", got["filled"])
-                sink = np.maximum(got["filled"] - dem, 0.0).astype(np.float32)
-                save("depth_in_sink", sink)
-            if "geomorphons" in got:
-                gm = got["geomorphons"]
-                gm = np.where(np.isfinite(dem) & np.isfinite(gm), gm, 0)
-                save("geomorphons", gm.astype(np.uint8), dtype="uint8", nodata=0)
-            print(f"  {', '.join(jobs)}  ({time.time() - t0:.0f}s)")
+        if jobs:                                   # independent processes
+            # each result is written as it arrives, so one failure keeps the others
+            workers = int(os.environ.get("WELLSIGHT_WBT_WORKERS", len(jobs)))
+            failed = {}
+            with ThreadPoolExecutor(max(1, workers)) as pool:
+                futures = {pool.submit(run, tool, name, **kw): name
+                           for name, (tool, kw) in jobs.items()}
+                for f in as_completed(futures):
+                    name = futures[f]
+                    try:
+                        got = f.result()
+                    except Exception as exc:             # noqa: BLE001
+                        failed[name] = str(exc)
+                        print(f"  WARNING: {exc}")
+                        continue
+                    if name == "breached":
+                        save("dem_breached", got)
+                    elif name == "filled":
+                        save("dem_filled", got)
+                        sink = np.maximum(got - dem, 0.0).astype(np.float32)
+                        save("depth_in_sink", sink)
+                    else:
+                        got = np.where(np.isfinite(dem) & np.isfinite(got), got, 0)
+                        save("geomorphons", got.astype(np.uint8), dtype="uint8", nodata=0)
+            if failed:
+                info["extras_failed"] = failed
+            print(f"  {', '.join(n for n in jobs if n not in failed)}  ({time.time() - t0:.0f}s)")
 
     if "svf" in extras:
         t0 = time.time()
@@ -1872,7 +1886,7 @@ def build(
     print(f"=== {sfx} DONE in {time.time() - t_start:.0f}s ===\n")
 
 
-def extras_from_existing(out_dir: Path, sfx: str, extras) -> None:
+def extras_from_existing(out_dir: Path, sfx: str, extras) -> list[str]:
     """Add extra layers beside an existing stack; touches none of its rasters."""
     t_start = time.time()
     out = lambda stem, ext="tif": out_dir / f"{stem}_{sfx}.{ext}"
@@ -1887,6 +1901,7 @@ def extras_from_existing(out_dir: Path, sfx: str, extras) -> None:
         "argv": sys.argv, "dem": str(out("dem")), "res": res, "extras": list(extras), **info,
         "wall_s": round(time.time() - t_start, 1)})
     print(f"=== {sfx} extras DONE in {time.time() - t_start:.0f}s ===")
+    return list(info.get("extras_failed", {}))
 
 
 def main() -> int:
@@ -1921,8 +1936,7 @@ def main() -> int:
     if args.extras_only:
         if not (extras and args.out_dir):
             ap.error("--extras-only needs --out-dir and --extras or --with-extras")
-        extras_from_existing(Path(args.out_dir), args.suffix, extras)
-        return 0
+        return 1 if extras_from_existing(Path(args.out_dir), args.suffix, extras) else 0
     if not (args.tiles and args.bbox):
         ap.error("--tiles and --bbox are required")
 

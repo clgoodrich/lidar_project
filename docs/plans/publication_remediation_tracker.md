@@ -52,7 +52,7 @@ Each finding comes from reading the code that produced the headline numbers. The
 | 613590 pits/pads | **IN REPO / partial** | Pit transfer recall 0.911 (153 floors). Annotation covers only 70% of the tile, so precision is invalid there. Pads are unscored. |
 | Negative-control tiles | **CLAUDE (selection + compute) / USER (sign-off)** | 3DEP LAZ download plus the derivative build can run here. The user should approve the tiles chosen (charcoal hearth terrain, coal prospect terrain, steep hollows outside DEP pools). |
 | Warren cross-survey | **IN REPO / partial** | `transfer_warren_prereg.md` is pre-registered. Check whether the Warren LAZ is on disk. |
-| Point thinning 2.6→0.5 pts/m² | **CLAUDE** | Unblocked 2026-12-08: the LAZ is on C: in `data/_source/lidar/westernpa/` (616591 and neighbours) and its `OTHER_DATA/` (nine 9t tiles). Brief §0 is stale on this. |
+| Point thinning 2.6→0.5 pts/m² | **CLAUDE** | Unblocked 2026-12-08: the LAZ for 616591 and its neighbours is in `data/_source/lidar/westernpa/`, and the nine 9t tiles are in `data/OTHER_DATA/`. On the laptop, since 2026-12-11, `westernpa` is a link to `H:\Colton\_BACKUPS\lidar_project_MIRROR\data\_source\lidar\westernpa` (197 tiles), so H: must be plugged in. Brief §0 is stale on this. |
 
 ### Concern 3: multi-feature integration and baselines
 | Step | Status | Notes |
@@ -95,7 +95,7 @@ The spec content is in the WP1 audit table above and in `lidar_methodology_brief
 1. **Put the current manuscript in the repo**, e.g. `docs/publication/natcomm_draft.docx` or `.md`. Every wording, figure-label, title and [TODO] fix waits on it.
 2. **How Tile 616591 was chosen: block 613590 chosen at random (user); choice of the tile inside it not recorded by the user.** User, 2026-12-08: "chosen at random", then clarified that this meant the 4.5 km **613590 block**. The user did not recognise 616591 as a separate tile. The poster, v21 talk, website and quick reference say it was chosen because it had the most hand-drawn pads in the region. Label history: on 2026-11-06 (commit 6aed32b) the tile already held 61 of the 155 drawn pits and 27 of the 32 drawn pads in the 613590 block, the most of its nine tiles. The other 59 pads were added by 2026-11-27. Pit models were first run over the block on 2026-09-20. In the paper, "random" may describe the block only, not the tile.
    **Annotation files:** `qgis/annotations/pad.shp` in git is the 2026-10-28 save (27 pads in the tile). The current one (1,086 rows, 86 in the tile) and `pit_inside.shp` (715 rows, 62 in the tile) are in `E:/Colton/_BACKUPS/lidar_project_MIRROR/qgis/annotations/`, saved or synced 2026-12-03, and need committing.
-3. ~~Attach the drive holding the raw LAZ.~~ Not needed, it is on C:.
+3. ~~Attach the drive holding the raw LAZ.~~ Not needed on the desktop. On the laptop the WesternPA LAZ is reached through a link to H: (2026-12-11), so H: must be plugged in.
    **New: say whether Tile 616591 was drawn without seeing model output.** The records do not say.
 4. **Digitize roads on Tile 616591** without looking at model output, using the 9t protocol.
 5. **Penn Pilot audit**: classify the 150 blinded chips Claude prepares into the 5 classes. Better still, have a second person do it as well.
@@ -117,3 +117,16 @@ The spec content is in the WP1 audit table above and in `lidar_methodology_brief
 - 2026-12-08: Penn Pilot aerials located. 67 photos from 1938-39, 52 from about 1950, 49 from about 1958 and 46 from about 1968 reach 9t or the random tiles. Index `data/_source/imagery/penn_pilot/penn_pilot_index_test_areas.csv`, script `notebooks/wellsight_v2/s1_build/_fetch_penn_pilot_aerials.py`. Low-resolution previews of two photos near the centre of 9t (2 July 1939 and 17 October 1950) show nearly closed forest with leaves on, so most pits and pads there would be judged "indeterminate".
 
 - 2026-12-09: CORRECTION. The note that the random tiles can use `roughness_5` as `roughness_11` was wrong. The training channel `roughness_11` is a std over an 11 x 11 window (5.5 m at 0.5 m); `roughness_5` is 5 x 5 and about half as large. The random tiles need a true 11 x 11 roughness before inference.
+- 2026-12-09 to 2026-12-10: Derivative builder reworked so new tiles are built the same way as the training block. Design: `docs/iterations/deriv_builder_rework.md`; full pipeline with verbatim scripts: `docs/handoff/lidar_laz_to_rrim_pipeline.md` (regenerated 2026-12-12 from 47ab50f3). Changes:
+  - `notebooks/wellsight/fetch/_fetch_pa_laz.py` rejects truncated downloads. It also stopped looping on HTTP 416 and now writes to `data/_source/lidar/<area>/`.
+  - `tools/fetch_lidar_aws_pa.py` keeps the CRS, which is stored in an extended header block. The AWS copy matches the USGS original on all 17,067,160 points.
+  - `roughness_11` and `roughness_5` are locked to the legacy float32 formula, which reproduces the 9t training channel bit-for-bit. `roughness_11_clean` is written beside them.
+  - `notebooks/wellsight_v2/s1_build/_build_derivatives.py`:
+    - crops each source tile in parallel, adds a 20 m buffer and drops Withheld points
+    - writes `features_<sfx>.tif` and has an `--ml-only` mode
+    - slope is the 5x5 Florinsky fit, matching training
+    - reads COPC tiles single-threaded, so point order and the DEM are reproducible
+    - optional extra layers, with failures recorded in `extras_failed`
+  - Extras built for all six areas, and `roughness_11` built for the four random tiles. All 7 model channels now exist there; nothing has been run on them yet.
+- 2026-12-11: On the laptop, six large untracked folders (17.3 GB) moved to `H:\lidar_project_offload\` with links left at the same paths: `nisar/sentinel1/source`, `nisar/derived/9t/nisar_features_5m`, `nisar/derived/warren`, `data/9t/derived/smrf05`, `data/_source/lidar/warren_sheffield`, `data/warren/derived`. They now exist only on H:.
+- 2026-12-12: Handoff builders (`tools/build_laz_rrim_handoff.py`, `tools/build_detection_handoff.py`) were dropping the first letter of the paths in their header ("otebooks"). Fixed, and both handoff docs regenerated.
