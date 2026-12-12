@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "script": "notebooks/wellsight_v2/s5_eval/_pad_fp_on_roads_9t.py",
+    "run": "2026-12-12",
+    "models": "pad unet_cv5_iso, F2 cutoff per fold",
+    "road_half_width_m": 4.0,
+    "share_cutoff": 0.3,
+    "iou": 0.3
+  },
+  "n_pred": 1026,
+  "n_tp": 579,
+  "n_fp": 447,
+  "fp_by_class": {
+    "other": 272,
+    "road": 129,
+    "near_pad": 45,
+    "drainage": 1
+  },
+  "fp_share_by_class": {
+    "other": 0.6085011185682326,
+    "road": 0.28859060402684567,
+    "near_pad": 0.10067114093959731,
+    "drainage": 0.0022371364653243847
+  },
+  "median_road_share": {
+    "tp": 0.15226147408957108,
+    "fp": 0.232636777133656
+  },
+  "any_road_contact": {
+    "tp": 0.9205526770293609,
+    "fp": 0.8210290827740492
+  }
+}
